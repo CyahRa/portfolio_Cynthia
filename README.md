@@ -17,7 +17,7 @@ La scène autonome se trouve dans `public/atelier/` et s’ouvre localement à `
 npm run build
 ```
 
-Vite copie la scène et ses médias dans `dist/atelier/`. La configuration Vercel la sert à la racine du site. La version React précédente reste accessible à `/home`, `/about`, `/projects` et `/tools`.
+Vite copie la scène et ses médias dans `dist/atelier/`. Le plugin `atelier-production-entry` conserve l’entrée React dans `dist/classic.html`, puis place l’index de la scène à la racine du site. La version React précédente reste accessible à `/home`, `/about`, `/projects` et `/tools`.
 
 ## Modifier le portfolio
 
