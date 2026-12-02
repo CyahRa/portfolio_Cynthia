@@ -1,0 +1,962 @@
+{
+  "profile": {
+    "name": "Cynthia Rakotoarison",
+    "fullName": "Rakotoarison Holiarisoa Cynthia",
+    "role": "Développeuse web · Designer UX/UI",
+    "about": [
+      "Je m’appelle Rakotoarison Holiarisoa Cynthia, jeune diplômée de l’Institut Supérieure Polytechnique de Madagascar dans le domaine de l’Informatique de Gestion Génie logiciel et Intelligence Artificielle, j’ai un fort intérêt pour l’UX/UI et le design interactif.",
+      "J’ai exploré  d’avantage les interactions homme-machine, le design d’expérience afin de pouvoir me perfectionner dans ce domaine dans le but de créer des interfaces intuitives et concevoir des expériences digitales qui marquent les esprits."
+    ],
+    "portrait": "assets/portrait-home.webp",
+    "introduction": "Passionné par la création d'expériences numériques, j'allie design et développement pour donner vie à des interfaces intuitives et engageantes. Chaque projet est une opportunité de repousser mes limites et d'explorer de nouvelles approches.",
+    "goal": "Transformer des idées en solutions concrètes, en mettant l'accent sur l'ergonomie, l'accessibilité et l'innovation. Que ce soit pour concevoir un site web, une application ou un prototype interactif, je mets mon expertise au service de vos ambitions."
+  },
+  "projects": [
+    {
+      "id": 1,
+      "title": "IINB — Immobilier Nosy Be",
+      "description": "Interface pour un service d'accompagnement immobilier à Madagascar, facilitant l'achat, la gestion locative et la revente de biens d'exception.",
+      "technologies": [
+        "Figma",
+        "Marketing Digital"
+      ],
+      "link": "https://www.figma.com/design/KwOv83GdPCfQG26Dm051Gg/Untitled?node-id=0-1&p=f&t=0NzwkQubwTzNUcYR-0",
+      "sourceCategory": "UX/UI",
+      "categories": [
+        "UX/UI"
+      ],
+      "linkType": "figma",
+      "sourceImages": [
+        "assets/images/images/projets/IINB.jpg"
+      ],
+      "image": "assets/project-01-1.webp",
+      "images": [
+        {
+          "assetId": "project-01-1",
+          "path": "assets/project-01-1.webp",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Diafrique",
+      "description": "Plateforme pensée pour un grossiste de produits naturels africains destinée aux professionnels, avec un parcours de demande de devis en ligne.",
+      "technologies": [
+        "Figma",
+        "Design Graphique"
+      ],
+      "link": "https://www.figma.com/design/PXZKAQipVM8xsUpBj149v7/Untitled?node-id=0-1&p=f&t=ruzi10E6jWoiiZT4-0",
+      "sourceCategory": "UX/UI",
+      "categories": [
+        "UX/UI"
+      ],
+      "linkType": "figma",
+      "sourceImages": [
+        "assets/images/images/projets/Afric.jpg"
+      ],
+      "image": "assets/project-02-1.webp",
+      "images": [
+        {
+          "assetId": "project-02-1",
+          "path": "assets/project-02-1.webp",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "SDR — Application de rencontre",
+      "description": "Conception d'une plateforme moderne et intuitive pensée pour favoriser des rencontres authentiques au sein de la population malgache.",
+      "technologies": [
+        "MongoDB",
+        "Express",
+        "React",
+        "Node.js",
+        "TypeScript",
+        "Tailwind",
+        "Figma"
+      ],
+      "link": "https://www.figma.com/design/Wla11mPOouuAV8YLzNjMkc/Untitled?node-id=0-1&t=SBQvOZUu3XUs1kn5-1",
+      "sourceCategory": "UX/UI",
+      "categories": [
+        "UX/UI"
+      ],
+      "linkType": "figma",
+      "sourceImages": [
+        "assets/images/images/projets/SDR.jpg"
+      ],
+      "image": "assets/project-03-1.webp",
+      "images": [
+        {
+          "assetId": "project-03-1",
+          "path": "assets/project-03-1.webp",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "RetailSpot",
+      "description": "Optimisation de l'expérience utilisateur d'un dashboard d'administration commerciale pour simplifier la gestion des points de vente et des données denses.",
+      "technologies": [
+        "Figma"
+      ],
+      "link": "https://www.figma.com/design/HAtptZWNZOAulX9doKOTEP/retailspot?t=VxKtMhLRQ6DwkbCh-0",
+      "sourceCategory": "UX/UI",
+      "categories": [
+        "UX/UI"
+      ],
+      "linkType": "figma",
+      "sourceImages": [
+        "assets/images/images/projets/retailspot.jpg"
+      ],
+      "image": "assets/project-04-1.webp",
+      "images": [
+        {
+          "assetId": "project-04-1",
+          "path": "assets/project-04-1.webp",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Conectim",
+      "description": "Refonte de l'interface d'une application de mise en relation de sportifs afin d'améliorer la lisibilité, la navigation et l'expérience globale.",
+      "technologies": [
+        "Figma"
+      ],
+      "link": "https://www.figma.com/design/NLKyCkeXz1oivVYiUu5d3x/Untitled?node-id=0-1&p=f&t=T1VZuk0gtWSa6Ad1-0",
+      "sourceCategory": "UX/UI",
+      "categories": [
+        "UX/UI"
+      ],
+      "linkType": "figma",
+      "sourceImages": [
+        "assets/images/images/projets/conectim.jpg"
+      ],
+      "image": "assets/project-05-1.webp",
+      "images": [
+        {
+          "assetId": "project-05-1",
+          "path": "assets/project-05-1.webp",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Finity — Suivi de Formule 1",
+      "description": "Application mobile permettant de visualiser classements, écarts de temps et événements de course en temps réel, pour rendre les données F1 plus accessibles.",
+      "technologies": [
+        "Flutter",
+        "Figma"
+      ],
+      "link": "https://www.figma.com/design/Q0o2t7SUVDU3TqHtM5P4si/Untitled?t=wXVEgtHjevS8iv2j-1",
+      "sourceCategory": [
+        "UX/UI",
+        "Developpement"
+      ],
+      "categories": [
+        "UX/UI",
+        "Développement"
+      ],
+      "linkType": "figma",
+      "sourceImages": [
+        "assets/images/images/projets/mobile.jpg"
+      ],
+      "image": "assets/project-06-1.webp",
+      "images": [
+        {
+          "assetId": "project-06-1",
+          "path": "assets/project-06-1.webp",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Projet PHP",
+      "description": "Conception et maquettage d'une application web développée en PHP, de la réflexion sur les écrans à la réalisation de l'interface.",
+      "technologies": [
+        "PHP",
+        "Figma"
+      ],
+      "link": "https://www.figma.com/design/GHFRKjevXXr0XlybGbecS1/projet-php?node-id=0-1&p=f&t=VxKtMhLRQ6DwkbCh-0",
+      "sourceCategory": [
+        "UX/UI",
+        "Developpement"
+      ],
+      "categories": [
+        "UX/UI",
+        "Développement"
+      ],
+      "linkType": "figma",
+      "sourceImages": [
+        "assets/images/images/projets/projet_php.jpg"
+      ],
+      "image": "assets/project-07-1.webp",
+      "images": [
+        {
+          "assetId": "project-07-1",
+          "path": "assets/project-07-1.webp",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Application pour les investisseurs",
+      "description": "Application web proposant des ressources et un accompagnement pour orienter les investissements vers les secteurs adéquats à Madagascar.",
+      "technologies": [
+        "MongoDB",
+        "Express",
+        "React",
+        "Node.js",
+        "TypeScript",
+        "Bulma"
+      ],
+      "link": "https://invest-mada-express-app.vercel.app/",
+      "sourceCategory": "Developpement",
+      "categories": [
+        "Développement"
+      ],
+      "linkType": "live",
+      "sourceImages": [
+        "assets/images/images/projets/invest.jpg"
+      ],
+      "image": "assets/project-08-1.webp",
+      "images": [
+        {
+          "assetId": "project-08-1",
+          "path": "assets/project-08-1.webp",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Application de vote digital",
+      "description": "Projet d'étude visant à digitaliser le processus de vote à Madagascar avec une expérience simple et transparente.",
+      "technologies": [
+        "React",
+        "Node.js",
+        "Vercel"
+      ],
+      "link": "https://vote-chi-sepia.vercel.app/",
+      "sourceCategory": "Developpement",
+      "categories": [
+        "Développement"
+      ],
+      "linkType": "live",
+      "sourceImages": [
+        "assets/images/images/projets/isafidy.jpg"
+      ],
+      "image": "assets/project-09-1.webp",
+      "images": [
+        {
+          "assetId": "project-09-1",
+          "path": "assets/project-09-1.webp",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Ancien Portfolio — Angular",
+      "description": "Première version de mon portfolio développée avec Angular, qui a servi de base à l'organisation de ma présence en ligne.",
+      "technologies": [
+        "MongoDB",
+        "Express",
+        "Angular",
+        "Node.js",
+        "TypeScript"
+      ],
+      "link": "https://portfolio-eosin-sigma-73.vercel.app/",
+      "sourceCategory": "Developpement",
+      "categories": [
+        "Développement"
+      ],
+      "linkType": "live",
+      "sourceImages": [
+        "assets/images/images/projets/portfolioCyah.jpg"
+      ],
+      "image": "assets/project-10-1.webp",
+      "images": [
+        {
+          "assetId": "project-10-1",
+          "path": "assets/project-10-1.webp",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Site pour une université",
+      "description": "Conception d'une interface intuitive et responsive pour présenter formations, actualités et services d'une université tout en respectant son identité visuelle.",
+      "technologies": [
+        "Figma",
+        "Adobe Illustrator"
+      ],
+      "link": "https://www.figma.com/design/QMrBMrNApIu9U3QrrxlG05/Untitled?m=auto&t=CzpE9Z8edhXkrF6J-6",
+      "sourceCategory": "UX/UI",
+      "categories": [
+        "UX/UI"
+      ],
+      "linkType": "figma",
+      "sourceImages": [
+        "assets/images/images/projets/Site university.jpg"
+      ],
+      "image": "assets/project-11-1.webp",
+      "images": [
+        {
+          "assetId": "project-11-1",
+          "path": "assets/project-11-1.webp",
+          "available": true
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "year": "2026",
+      "title": "Master 1 en Produit et Service Multimédia",
+      "description": "Master 1 en Produit et Service Multimédia à l’université Marie et Louis Pasteur.",
+      "sourceText": {
+        "year": "2026",
+        "title": "Master 1 en Produit et Service Multimédia",
+        "description": "Master 1 en Produit et Service Multimédia à l'universié Marie et Louis Pasteur"
+      }
+    },
+    {
+      "year": "2025",
+      "title": "Formation en design Graphique",
+      "description": "Formation chez Orange Digital Center Madagascar en design graphique.",
+      "sourceText": {
+        "year": "2025",
+        "title": "Formation en design Graphique",
+        "description": "Formation chez Orange Digital Center Madagascar en Design grahique"
+      }
+    },
+    {
+      "year": "2024",
+      "title": "Stage chez LIEL Mada",
+      "description": "Développement d'une plateforme de rencontre spécifiquement conçue pour la population malgache.",
+      "sourceText": {
+        "year": "2024",
+        "title": "Stage chez LIEL Mada",
+        "description": "Développement d'une plateforme de rencontre spécifiquement conçue pour la population malgache."
+      }
+    },
+    {
+      "year": "2023",
+      "title": "Développement d'un projet d'étude",
+      "description": "Développement d’un site pour améliorer le vote à Madagascar en le digitalisant pour la transparence des votes.",
+      "sourceText": {
+        "year": "2023",
+        "title": "Développement d'un projet d'étude",
+        "description": "Développement d'un site pour l'amélioration du vote à madagascar en le digitalisant pour la transparence des votes.  "
+      }
+    },
+    {
+      "year": "2022",
+      "title": "Développement d'un projet d'étude",
+      "description": "Site dédié aux investisseurs à Madagascar, proposant des ressources pour orienter leurs investissements.",
+      "sourceText": {
+        "year": "2022",
+        "title": "Développement d'un projet d'étude",
+        "description": " Site dedié aux investisseurs à investir à Madagascar en leur proposant toutes les ressources exploitable afin de s'enrichir de leurs investissementst."
+      }
+    },
+    {
+      "year": "2021",
+      "title": "ISPM",
+      "description": "Obtention du diplôme de Licence en Informatique de Gestion Génie Logiciel et Intelligence Artificielle",
+      "sourceText": {
+        "year": "2021",
+        "title": "ISPM",
+        "description": "Obtention du diplôme de Licence en Informatique de Gestion Génie Logiciel et Intelligence Artificielle"
+      }
+    },
+    {
+      "year": "2020",
+      "title": "Stage chez MGBI",
+      "description": "Refonte d'un site e-commerce dédié à la vente de produits pour bébés.",
+      "sourceText": {
+        "year": "2020",
+        "title": "Stage chez MGBI ",
+        "description": "Refonte d'un site e-commerce dédié à la vente de produits pour bébés."
+      }
+    }
+  ],
+  "awards": [
+    {
+      "title": "Hackathon interuniversitaire de 2022",
+      "year": "2022",
+      "organizer": "TechZara",
+      "result": "1er prix",
+      "sourceResult": "(1er prix)"
+    },
+    {
+      "title": "Frontend award 2023",
+      "year": "2023",
+      "organizer": "TechZara",
+      "result": null
+    }
+  ],
+  "skillGroups": [
+    {
+      "title": "Design",
+      "skills": [
+        {
+          "name": "Figma",
+          "icon": "assets/skill-01.svg",
+          "sourceId": 1
+        },
+        {
+          "name": "Photoshop",
+          "icon": "assets/skill-02.svg",
+          "sourceId": 2
+        },
+        {
+          "name": "Illustrator",
+          "icon": "assets/skill-03.svg",
+          "sourceId": 3
+        },
+        {
+          "name": "Visily",
+          "icon": "assets/skill-04.svg",
+          "sourceId": 4
+        }
+      ]
+    },
+    {
+      "title": "Front-end",
+      "skills": [
+        {
+          "name": "Angular",
+          "icon": "assets/skill-05.svg",
+          "sourceId": 5
+        },
+        {
+          "name": "React",
+          "icon": "assets/skill-06.svg",
+          "sourceId": 6
+        },
+        {
+          "name": "Vue",
+          "icon": "assets/skill-07.svg",
+          "sourceId": 7
+        },
+        {
+          "name": "JavaScript",
+          "icon": "assets/skill-08.svg",
+          "sourceId": 8
+        },
+        {
+          "name": "CSS",
+          "icon": "assets/skill-09.svg",
+          "sourceId": 9
+        },
+        {
+          "name": "HTML",
+          "icon": "assets/skill-10.svg",
+          "sourceId": 10
+        },
+        {
+          "name": "Sass",
+          "icon": "assets/skill-11.svg",
+          "sourceId": 11
+        },
+        {
+          "name": "Bulma",
+          "icon": "assets/skill-12.svg",
+          "sourceId": 12
+        },
+        {
+          "name": "Bootstrap",
+          "icon": "assets/skill-13.svg",
+          "sourceId": 13
+        },
+        {
+          "name": "Tailwind CSS",
+          "icon": "assets/skill-14.svg",
+          "sourceId": 14
+        }
+      ]
+    },
+    {
+      "title": "Back-end",
+      "skills": [
+        {
+          "name": "Node.js",
+          "icon": "assets/skill-15.svg",
+          "sourceId": 15
+        },
+        {
+          "name": "Express",
+          "icon": "assets/skill-16.svg",
+          "sourceId": 16
+        },
+        {
+          "name": "PHP",
+          "icon": "assets/skill-17.svg",
+          "sourceId": 17
+        },
+        {
+          "name": "Laravel",
+          "icon": "assets/skill-18.svg",
+          "sourceId": 18
+        }
+      ]
+    },
+    {
+      "title": "Bases de données",
+      "skills": [
+        {
+          "name": "MySQL",
+          "icon": "assets/skill-19.svg",
+          "sourceId": 19
+        },
+        {
+          "name": "MongoDB",
+          "icon": "assets/skill-20.svg",
+          "sourceId": 20
+        },
+        {
+          "name": "PostgreSQL",
+          "icon": "assets/skill-21.svg",
+          "sourceId": 21
+        }
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Facebook",
+      "url": "https://www.facebook.com/cynthia.rakotoarson"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://www.github.com/CyahRa"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/cynthia-rakotoarison"
+    }
+  ],
+  "cv": "assets/cynthia-rakotoarison-cv.pdf",
+  "gallery": [
+    "assets/gallery-01.webp",
+    "assets/gallery-02.webp",
+    "assets/gallery-03.webp",
+    "assets/gallery-04.webp"
+  ],
+  "metadata": {
+    "sourceUrl": "https://cynthia-rakotoarison.vercel.app/",
+    "sourceBundleUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+    "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+    "language": "fr",
+    "warnings": [
+      {
+        "type": "source-label-mismatch",
+        "items": [
+          "skills.20",
+          "skills.21"
+        ],
+        "description": "Database data repeats Laravel twice; rendered icons identify MongoDB and PostgresSQL. Normalized names follow those source icons."
+      },
+      {
+        "type": "award-scope",
+        "item": "awards.1",
+        "description": "Frontend award 2023 appears among participated challenges without a stated prize or ranking. Do not claim a win."
+      },
+      {
+        "type": "source-only-chronology",
+        "item": "timeline",
+        "description": "Dates are copied from the website; 2026 Master 1 is not stated to be awarded or completed."
+      },
+      {
+        "type": "contact-scope",
+        "item": "contacts",
+        "description": "The three website footer social links are preserved. No additional contact details from the CV are copied into website fields."
+      },
+      {
+        "type": "source-date-discrepancy",
+        "item": "timeline and cv",
+        "description": "The website dates MGBI to 2020 and the licence award to 2021; the CV shows MGBI in February–September 2021 and a licence period of 2017–2020. Website timeline and original CV are preserved without silently reconciling these dates."
+      }
+    ]
+  },
+  "home": {
+    "greeting": "Hi, Je suis",
+    "roles": [
+      "développeuse web",
+      "designer UX/UI",
+      "motivée",
+      "fullstack"
+    ],
+    "introduction": "Créez l'exceptionnel : plongez dans mon univers créatif, un espace où l'imagination s'épanouit et où chaque idée prend vie. Ici, la créativité rencontre la technologie pour donner naissance à des projets innovants et captivants. Je suis ravi de vous accueillir dans cet espace d'inspiration et d'exploration.",
+    "welcome": "Bienvenue !",
+    "services": [
+      {
+        "title": "développement web",
+        "description": "Les sites que j'ai développé.",
+        "category": "Développement"
+      },
+      {
+        "title": "Designer UX/UI",
+        "description": "Les maquettes que j'ai conçu.",
+        "category": "UX/UI"
+      }
+    ],
+    "approach": "À travers mes créations, je m’efforce de capturer l’essence de chaque projet de manière authentique et inspirante. Mon approche vise à allier innovation et esthétique, en apportant une attention particulière aux détails et à l’harmonie visuelle, pour transformer des concepts abstraits en expériences tangibles. Mon objectif est de donner vie à des idées uniques qui résonnent avec les utilisateurs, en alliant fonctionnalité et beauté dans chaque projet, tout en mettant en avant une créativité qui reflète l'âme du design moderne.",
+    "projectsHeading": "Mes réalisations ?"
+  },
+  "about": {
+    "headline": "Je suis là pour vous aider !",
+    "introduction": "Passionné par la création d'expériences numériques, j'allie design et développement pour donner vie à des interfaces intuitives et engageantes. Chaque projet est une opportunité de repousser mes limites et d'explorer de nouvelles approches.",
+    "goalHeading": "Mon objectif ?",
+    "goal": "Transformer des idées en solutions concrètes, en mettant l'accent sur l'ergonomie, l'accessibilité et l'innovation. Que ce soit pour concevoir un site web, une application ou un prototype interactif, je mets mon expertise au service de vos ambitions.",
+    "biographyHeading": "Qui suis-je ?",
+    "biography": [
+      "Je m’appelle Rakotoarison Holiarisoa Cynthia, jeune diplômée de l’Institut Supérieure Polytechnique de Madagascar dans le domaine de l’Informatique de Gestion Génie logiciel et Intelligence Artificielle, j’ai un fort intérêt pour l’UX/UI et le design interactif.",
+      "J’ai exploré  d’avantage les interactions homme-machine, le design d’expérience afin de pouvoir me perfectionner dans ce domaine dans le but de créer des interfaces intuitives et concevoir des expériences digitales qui marquent les esprits."
+    ],
+    "challengesIntroduction": "J’ai participé à des challenges de développement qui m’as permi de repousser mes limites et d’avoir un réel intérêt pour le design comme :"
+  },
+  "projectsIntroduction": "Une sélection de projets où je mêle UX/UI design, réflexion produit et développement pour créer des expériences utiles, claires et intuitives.",
+  "skillsIntroduction": "Entre deux bugs et trois cafés, j’ai accumulé quelques compétences plutôt utiles",
+  "skills": [
+    {
+      "id": 1,
+      "name": "Figma",
+      "category": "Design",
+      "sourceName": "Figma",
+      "sourceIcon": "/assets/icon/figma.svg",
+      "sourceIconAlt": "Figma",
+      "iconAssetId": "skill-01",
+      "icon": "assets/skill-01.svg"
+    },
+    {
+      "id": 2,
+      "name": "Photoshop",
+      "category": "Design",
+      "sourceName": "Photoshop",
+      "sourceIcon": "/assets/icon/photoshop.svg",
+      "sourceIconAlt": "Photoshop",
+      "iconAssetId": "skill-02",
+      "icon": "assets/skill-02.svg"
+    },
+    {
+      "id": 3,
+      "name": "Illustrator",
+      "category": "Design",
+      "sourceName": "illustrator",
+      "sourceIcon": "/assets/icon/illustrator.svg",
+      "sourceIconAlt": "illustrator",
+      "iconAssetId": "skill-03",
+      "icon": "assets/skill-03.svg"
+    },
+    {
+      "id": 4,
+      "name": "Visily",
+      "category": "Design",
+      "sourceName": "visily",
+      "sourceIcon": "/assets/icon/visily.svg",
+      "sourceIconAlt": "visily",
+      "iconAssetId": "skill-04",
+      "icon": "assets/skill-04.svg"
+    },
+    {
+      "id": 5,
+      "name": "Angular",
+      "category": "Front-end",
+      "sourceName": "Angular",
+      "sourceIcon": "/assets/icon/AngularJS.svg",
+      "sourceIconAlt": "Angular",
+      "iconAssetId": "skill-05",
+      "icon": "assets/skill-05.svg"
+    },
+    {
+      "id": 6,
+      "name": "React",
+      "category": "Front-end",
+      "sourceName": "React",
+      "sourceIcon": "/assets/icon/React.svg",
+      "sourceIconAlt": "react",
+      "iconAssetId": "skill-06",
+      "icon": "assets/skill-06.svg"
+    },
+    {
+      "id": 7,
+      "name": "Vue",
+      "category": "Front-end",
+      "sourceName": "Vue",
+      "sourceIcon": "/assets/icon/vue.svg",
+      "sourceIconAlt": "vue",
+      "iconAssetId": "skill-07",
+      "icon": "assets/skill-07.svg"
+    },
+    {
+      "id": 8,
+      "name": "JavaScript",
+      "category": "Front-end",
+      "sourceName": "Javascript",
+      "sourceIcon": "/assets/icon/JavaScript.svg",
+      "sourceIconAlt": "JavaScript",
+      "iconAssetId": "skill-08",
+      "icon": "assets/skill-08.svg"
+    },
+    {
+      "id": 9,
+      "name": "CSS",
+      "category": "Front-end",
+      "sourceName": "css",
+      "sourceIcon": "/assets/icon/CSS3.svg",
+      "sourceIconAlt": "CSS3",
+      "iconAssetId": "skill-09",
+      "icon": "assets/skill-09.svg"
+    },
+    {
+      "id": 10,
+      "name": "HTML",
+      "category": "Front-end",
+      "sourceName": "Html",
+      "sourceIcon": "/assets/icon/HTML5.svg",
+      "sourceIconAlt": "HTML5",
+      "iconAssetId": "skill-10",
+      "icon": "assets/skill-10.svg"
+    },
+    {
+      "id": 11,
+      "name": "Sass",
+      "category": "Front-end",
+      "sourceName": "Sass",
+      "sourceIcon": "/assets/icon/Sass.svg",
+      "sourceIconAlt": "Sass",
+      "iconAssetId": "skill-11",
+      "icon": "assets/skill-11.svg"
+    },
+    {
+      "id": 12,
+      "name": "Bulma",
+      "category": "Front-end",
+      "sourceName": "Bulma",
+      "sourceIcon": "/assets/icon/Bulma.svg",
+      "sourceIconAlt": "Bulma",
+      "iconAssetId": "skill-12",
+      "icon": "assets/skill-12.svg"
+    },
+    {
+      "id": 13,
+      "name": "Bootstrap",
+      "category": "Front-end",
+      "sourceName": "Bootstrap",
+      "sourceIcon": "/assets/icon/Bootstrap.svg",
+      "sourceIconAlt": "Bootstrap",
+      "iconAssetId": "skill-13",
+      "icon": "assets/skill-13.svg"
+    },
+    {
+      "id": 14,
+      "name": "Tailwind CSS",
+      "category": "Front-end",
+      "sourceName": "Tailwind CSS",
+      "sourceIcon": "/assets/icon/Tailwind CSS.svg",
+      "sourceIconAlt": "Tailwind CSS",
+      "iconAssetId": "skill-14",
+      "icon": "assets/skill-14.svg"
+    },
+    {
+      "id": 15,
+      "name": "Node.js",
+      "category": "Back-end",
+      "sourceName": "Node",
+      "sourceIcon": "/assets/icon/Node.js.svg",
+      "sourceIconAlt": "Node.js",
+      "iconAssetId": "skill-15",
+      "icon": "assets/skill-15.svg"
+    },
+    {
+      "id": 16,
+      "name": "Express",
+      "category": "Back-end",
+      "sourceName": "Express",
+      "sourceIcon": "/assets/icon/Express.svg",
+      "sourceIconAlt": "Express",
+      "iconAssetId": "skill-16",
+      "icon": "assets/skill-16.svg"
+    },
+    {
+      "id": 17,
+      "name": "PHP",
+      "category": "Back-end",
+      "sourceName": "PHP",
+      "sourceIcon": "/assets/icon/PHP.svg",
+      "sourceIconAlt": "",
+      "iconAssetId": "skill-17",
+      "icon": "assets/skill-17.svg"
+    },
+    {
+      "id": 18,
+      "name": "Laravel",
+      "category": "Back-end",
+      "sourceName": "Laravel",
+      "sourceIcon": "/assets/icon/Laravel.svg",
+      "sourceIconAlt": "Laravel",
+      "iconAssetId": "skill-18",
+      "icon": "assets/skill-18.svg"
+    },
+    {
+      "id": 19,
+      "name": "MySQL",
+      "category": "Base de donnée",
+      "sourceName": "Mysql",
+      "sourceIcon": "/assets/icon/MySQL.svg",
+      "sourceIconAlt": "MySQL",
+      "iconAssetId": "skill-19",
+      "icon": "assets/skill-19.svg"
+    },
+    {
+      "id": 20,
+      "name": "MongoDB",
+      "category": "Base de donnée",
+      "sourceName": "Laravel",
+      "sourceIcon": "/assets/icon/MongoDB.svg",
+      "sourceIconAlt": "MongoDB",
+      "iconAssetId": "skill-20",
+      "sourceLabelMismatch": true,
+      "icon": "assets/skill-20.svg"
+    },
+    {
+      "id": 21,
+      "name": "PostgreSQL",
+      "category": "Base de donnée",
+      "sourceName": "Laravel",
+      "sourceIcon": "/assets/icon/PostgresSQL.svg",
+      "sourceIconAlt": "PostgresSQL",
+      "iconAssetId": "skill-21",
+      "sourceLabelMismatch": true,
+      "icon": "assets/skill-21.svg"
+    }
+  ],
+  "photos": [
+    {
+      "id": "portrait-home",
+      "label": "Homepage main portrait",
+      "path": "assets/portrait-home.webp",
+      "available": true
+    },
+    {
+      "id": "portrait-secondary",
+      "label": "Homepage secondary photograph",
+      "path": "assets/portrait-secondary.webp",
+      "available": true
+    },
+    {
+      "id": "portrait-about",
+      "label": "About page portrait",
+      "path": "assets/portrait-about.webp",
+      "available": true
+    },
+    {
+      "id": "gallery-01",
+      "label": "About gallery photograph 1",
+      "path": "assets/gallery-01.webp",
+      "available": true
+    },
+    {
+      "id": "gallery-02",
+      "label": "About gallery photograph 2",
+      "path": "assets/gallery-02.webp",
+      "available": true
+    },
+    {
+      "id": "gallery-03",
+      "label": "About gallery photograph 3",
+      "path": "assets/gallery-03.webp",
+      "available": true
+    },
+    {
+      "id": "gallery-04",
+      "label": "About gallery photograph 4",
+      "path": "assets/gallery-04.webp",
+      "available": true
+    }
+  ],
+  "logo": "assets/logo.webp",
+  "cvMetadata": {
+    "label": "Télécharger mon CV",
+    "downloadName": "Cv_Rakotoarison_Cynthia.pdf",
+    "sourceUrl": "https://raw.githubusercontent.com/CyahRa/portfolio_Cynthia/main/dist/cv.pdf",
+    "repositoryUrl": "https://github.com/CyahRa/portfolio_Cynthia/blob/main/dist/cv.pdf",
+    "path": "assets/cynthia-rakotoarison-cv.pdf",
+    "available": true
+  },
+  "contact": {
+    "heading": "N'hésitez pas à me contacter",
+    "socials": [
+      {
+        "label": "Facebook",
+        "url": "https://www.facebook.com/cynthia.rakotoarson"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://www.github.com/CyahRa"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/cynthia-rakotoarison"
+      }
+    ],
+    "email": null,
+    "phone": null
+  },
+  "identity": {
+    "displayName": "Cynthia Rakotoarison",
+    "fullName": "Rakotoarison Holiarisoa Cynthia",
+    "roles": [
+      "Développeuse web",
+      "Designer UX/UI"
+    ]
+  },
+  "source": {
+    "url": "https://cynthia-rakotoarison.vercel.app/",
+    "bundle": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+    "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+    "language": "fr",
+    "cvRepository": "https://github.com/CyahRa/portfolio_Cynthia/blob/main/dist/cv.pdf"
+  },
+  "warnings": [
+    {
+      "type": "source-label-mismatch",
+      "items": [
+        "skills.20",
+        "skills.21"
+      ],
+      "description": "Database data repeats Laravel twice; rendered icons identify MongoDB and PostgresSQL. Normalized names follow those source icons."
+    },
+    {
+      "type": "award-scope",
+      "item": "awards.1",
+      "description": "Frontend award 2023 appears among participated challenges without a stated prize or ranking. Do not claim a win."
+    },
+    {
+      "type": "source-only-chronology",
+      "item": "timeline",
+      "description": "Dates are copied from the website; 2026 Master 1 is not stated to be awarded or completed."
+    },
+    {
+      "type": "contact-scope",
+      "item": "contacts",
+      "description": "The three website footer social links are preserved. No additional contact details from the CV are copied into website fields."
+    },
+    {
+      "type": "source-date-discrepancy",
+      "item": "timeline and cv",
+      "description": "The website dates MGBI to 2020 and the licence award to 2021; the CV shows MGBI in February–September 2021 and a licence period of 2017–2020. Website timeline and original CV are preserved without silently reconciling these dates."
+    }
+  ]
+}

@@ -1,0 +1,2525 @@
+{
+  "sourceUrl": "https://cynthia-rakotoarison.vercel.app/",
+  "sourceBundleUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+  "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+  "language": "fr",
+  "warnings": [
+    {
+      "type": "source-label-mismatch",
+      "items": [
+        "skills.20",
+        "skills.21"
+      ],
+      "description": "Database data repeats Laravel twice; rendered icons identify MongoDB and PostgresSQL. Normalized names follow those source icons."
+    },
+    {
+      "type": "award-scope",
+      "item": "awards.1",
+      "description": "Frontend award 2023 appears among participated challenges without a stated prize or ranking. Do not claim a win."
+    },
+    {
+      "type": "source-only-chronology",
+      "item": "timeline",
+      "description": "Dates are copied from the website; 2026 Master 1 is not stated to be awarded or completed."
+    },
+    {
+      "type": "contact-scope",
+      "item": "contacts",
+      "description": "The three website footer social links are preserved. No additional contact details from the CV are copied into website fields."
+    },
+    {
+      "type": "source-date-discrepancy",
+      "item": "timeline and cv",
+      "description": "The website dates MGBI to 2020 and the licence award to 2021; the CV shows MGBI in February–September 2021 and a licence period of 2017–2020. Website timeline and original CV are preserved without silently reconciling these dates."
+    }
+  ],
+  "sourceSnapshot": "source-bundle.js",
+  "sourceSha256": "90cedd79f32a1cf700fed2de20971787c091d7f384e6cd9808b1f9a2c870ea3f",
+  "verification": {
+    "homepage": {
+      "url": "https://cynthia-rakotoarison.vercel.app/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "3c332c87ab7c42d38aaaf3ce95b659d8b24ae3457536dc5fe81c20d87b632e73"
+    },
+    "bundle": {
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "sha256": "90cedd79f32a1cf700fed2de20971787c091d7f384e6cd9808b1f9a2c870ea3f"
+    },
+    "assetValidation": {
+      "allPathsExist": true,
+      "allSha256Match": true,
+      "allRasterImagesAtMost1400px": true,
+      "validAssetCount": 41,
+      "rasterCount": 19,
+      "svgCount": 21
+    },
+    "pdf": {
+      "CreationDate": "Sat Feb  1 18:55:45 2025 CET",
+      "Pages": "1",
+      "Encrypted": "no",
+      "PDF version": "1.7"
+    },
+    "visualQA": {
+      "rasterAssetsInspected": 19,
+      "cvInspected": true,
+      "cvNameConfirmed": "Holiarisoa Cynthia Rakotoarison",
+      "cvCompletePage": true,
+      "cvTextMode": "Image-based PDF; no selectable text",
+      "qaContactSheet": "qa/asset-contact-sheet.jpg",
+      "qaCv": "qa/cv.png"
+    }
+  },
+  "textItems": [
+    {
+      "item": "assets.project-01-1",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "assets/images/images/projets/IINB.jpg",
+      "sourceCharacterOffset": 356540
+    },
+    {
+      "item": "projects.1.id",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": 1
+    },
+    {
+      "item": "projects.1.title",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "IINB — Immobilier Nosy Be",
+      "sourceCharacterOffset": 356181
+    },
+    {
+      "item": "projects.1.description",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Interface pour un service d'accompagnement immobilier à Madagascar, facilitant l'achat, la gestion locative et la revente de biens d'exception.",
+      "sourceCharacterOffset": 356221
+    },
+    {
+      "item": "projects.1.technologies",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": [
+        "Figma",
+        "Marketing Digital"
+      ]
+    },
+    {
+      "item": "projects.1.link",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "https://www.figma.com/design/KwOv83GdPCfQG26Dm051Gg/Untitled?node-id=0-1&p=f&t=0NzwkQubwTzNUcYR-0",
+      "sourceCharacterOffset": 356415
+    },
+    {
+      "item": "projects.1.category",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "UX/UI",
+      "sourceCharacterOffset": 337430
+    },
+    {
+      "item": "projects.1.images",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": [
+        "assets/images/images/projets/IINB.jpg"
+      ]
+    },
+    {
+      "item": "assets.project-02-1",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "assets/images/images/projets/Afric.jpg",
+      "sourceCharacterOffset": 356935
+    },
+    {
+      "item": "projects.2.id",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": 2
+    },
+    {
+      "item": "projects.2.title",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Diafrique",
+      "sourceCharacterOffset": 356594
+    },
+    {
+      "item": "projects.2.description",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Plateforme pensée pour un grossiste de produits naturels africains destinée aux professionnels, avec un parcours de demande de devis en ligne.",
+      "sourceCharacterOffset": 356618
+    },
+    {
+      "item": "projects.2.technologies",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": [
+        "Figma",
+        "Design Graphique"
+      ]
+    },
+    {
+      "item": "projects.2.link",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "https://www.figma.com/design/PXZKAQipVM8xsUpBj149v7/Untitled?node-id=0-1&p=f&t=ruzi10E6jWoiiZT4-0",
+      "sourceCharacterOffset": 356810
+    },
+    {
+      "item": "projects.2.category",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "UX/UI",
+      "sourceCharacterOffset": 337430
+    },
+    {
+      "item": "projects.2.images",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": [
+        "assets/images/images/projets/Afric.jpg"
+      ]
+    },
+    {
+      "item": "assets.project-03-1",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "assets/images/images/projets/SDR.jpg",
+      "sourceCharacterOffset": 357382
+    },
+    {
+      "item": "projects.3.id",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": 3
+    },
+    {
+      "item": "projects.3.title",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "SDR — Application de rencontre",
+      "sourceCharacterOffset": 356990
+    },
+    {
+      "item": "projects.3.description",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Conception d'une plateforme moderne et intuitive pensée pour favoriser des rencontres authentiques au sein de la population malgache.",
+      "sourceCharacterOffset": 357035
+    },
+    {
+      "item": "projects.3.technologies",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": [
+        "MongoDB",
+        "Express",
+        "React",
+        "Node.js",
+        "TypeScript",
+        "Tailwind",
+        "Figma"
+      ]
+    },
+    {
+      "item": "projects.3.link",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "https://www.figma.com/design/Wla11mPOouuAV8YLzNjMkc/Untitled?node-id=0-1&t=SBQvOZUu3XUs1kn5-1",
+      "sourceCharacterOffset": 357261
+    },
+    {
+      "item": "projects.3.category",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "UX/UI",
+      "sourceCharacterOffset": 337430
+    },
+    {
+      "item": "projects.3.images",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": [
+        "assets/images/images/projets/SDR.jpg"
+      ]
+    },
+    {
+      "item": "assets.project-04-1",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "assets/images/images/projets/retailspot.jpg",
+      "sourceCharacterOffset": 357756
+    },
+    {
+      "item": "projects.4.id",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": 4
+    },
+    {
+      "item": "projects.4.title",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "RetailSpot",
+      "sourceCharacterOffset": 357435
+    },
+    {
+      "item": "projects.4.description",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Optimisation de l'expérience utilisateur d'un dashboard d'administration commerciale pour simplifier la gestion des points de vente et des données denses.",
+      "sourceCharacterOffset": 357460
+    },
+    {
+      "item": "projects.4.technologies",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": [
+        "Figma"
+      ]
+    },
+    {
+      "item": "projects.4.link",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "https://www.figma.com/design/HAtptZWNZOAulX9doKOTEP/retailspot?t=VxKtMhLRQ6DwkbCh-0",
+      "sourceCharacterOffset": 357645
+    },
+    {
+      "item": "projects.4.category",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "UX/UI",
+      "sourceCharacterOffset": 337430
+    },
+    {
+      "item": "projects.4.images",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": [
+        "assets/images/images/projets/retailspot.jpg"
+      ]
+    },
+    {
+      "item": "assets.project-05-1",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "assets/images/images/projets/conectim.jpg",
+      "sourceCharacterOffset": 358138
+    },
+    {
+      "item": "projects.5.id",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": 5
+    },
+    {
+      "item": "projects.5.title",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Conectim",
+      "sourceCharacterOffset": 357816
+    },
+    {
+      "item": "projects.5.description",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Refonte de l'interface d'une application de mise en relation de sportifs afin d'améliorer la lisibilité, la navigation et l'expérience globale.",
+      "sourceCharacterOffset": 357839
+    },
+    {
+      "item": "projects.5.technologies",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": [
+        "Figma"
+      ]
+    },
+    {
+      "item": "projects.5.link",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "https://www.figma.com/design/NLKyCkeXz1oivVYiUu5d3x/Untitled?node-id=0-1&p=f&t=T1VZuk0gtWSa6Ad1-0",
+      "sourceCharacterOffset": 358013
+    },
+    {
+      "item": "projects.5.category",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "UX/UI",
+      "sourceCharacterOffset": 337430
+    },
+    {
+      "item": "projects.5.images",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": [
+        "assets/images/images/projets/conectim.jpg"
+      ]
+    },
+    {
+      "item": "assets.project-06-1",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "assets/images/images/projets/mobile.jpg",
+      "sourceCharacterOffset": 358562
+    },
+    {
+      "item": "projects.6.id",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": 6
+    },
+    {
+      "item": "projects.6.title",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Finity — Suivi de Formule 1",
+      "sourceCharacterOffset": 358196
+    },
+    {
+      "item": "projects.6.description",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Application mobile permettant de visualiser classements, écarts de temps et événements de course en temps réel, pour rendre les données F1 plus accessibles.",
+      "sourceCharacterOffset": 358238
+    },
+    {
+      "item": "projects.6.technologies",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": [
+        "Flutter",
+        "Figma"
+      ]
+    },
+    {
+      "item": "projects.6.link",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "https://www.figma.com/design/Q0o2t7SUVDU3TqHtM5P4si/Untitled?t=wXVEgtHjevS8iv2j-1",
+      "sourceCharacterOffset": 358435
+    },
+    {
+      "item": "projects.6.category",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": [
+        "UX/UI",
+        "Developpement"
+      ]
+    },
+    {
+      "item": "projects.6.images",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": [
+        "assets/images/images/projets/mobile.jpg"
+      ]
+    },
+    {
+      "item": "assets.project-07-1",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "assets/images/images/projets/projet_php.jpg",
+      "sourceCharacterOffset": 358954
+    },
+    {
+      "item": "projects.7.id",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": 7
+    },
+    {
+      "item": "projects.7.title",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Projet PHP",
+      "sourceCharacterOffset": 358618
+    },
+    {
+      "item": "projects.7.description",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Conception et maquettage d'une application web développée en PHP, de la réflexion sur les écrans à la réalisation de l'interface.",
+      "sourceCharacterOffset": 358643
+    },
+    {
+      "item": "projects.7.technologies",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": [
+        "PHP",
+        "Figma"
+      ]
+    },
+    {
+      "item": "projects.7.link",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "https://www.figma.com/design/GHFRKjevXXr0XlybGbecS1/projet-php?node-id=0-1&p=f&t=VxKtMhLRQ6DwkbCh-0",
+      "sourceCharacterOffset": 358809
+    },
+    {
+      "item": "projects.7.category",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": [
+        "UX/UI",
+        "Developpement"
+      ]
+    },
+    {
+      "item": "projects.7.images",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": [
+        "assets/images/images/projets/projet_php.jpg"
+      ]
+    },
+    {
+      "item": "assets.project-08-1",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "assets/images/images/projets/invest.jpg",
+      "sourceCharacterOffset": 359360
+    },
+    {
+      "item": "projects.8.id",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": 8
+    },
+    {
+      "item": "projects.8.title",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Application pour les investisseurs",
+      "sourceCharacterOffset": 359014
+    },
+    {
+      "item": "projects.8.description",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Application web proposant des ressources et un accompagnement pour orienter les investissements vers les secteurs adéquats à Madagascar.",
+      "sourceCharacterOffset": 359063
+    },
+    {
+      "item": "projects.8.technologies",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": [
+        "MongoDB",
+        "Express",
+        "React",
+        "Node.js",
+        "TypeScript",
+        "Bulma"
+      ]
+    },
+    {
+      "item": "projects.8.link",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "https://invest-mada-express-app.vercel.app/",
+      "sourceCharacterOffset": 359281
+    },
+    {
+      "item": "projects.8.category",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Developpement",
+      "sourceCharacterOffset": 337263
+    },
+    {
+      "item": "projects.8.images",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": [
+        "assets/images/images/projets/invest.jpg"
+      ]
+    },
+    {
+      "item": "assets.project-09-1",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "assets/images/images/projets/isafidy.jpg",
+      "sourceCharacterOffset": 359691
+    },
+    {
+      "item": "projects.9.id",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": 9
+    },
+    {
+      "item": "projects.9.title",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Application de vote digital",
+      "sourceCharacterOffset": 359416
+    },
+    {
+      "item": "projects.9.description",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Projet d'étude visant à digitaliser le processus de vote à Madagascar avec une expérience simple et transparente.",
+      "sourceCharacterOffset": 359458
+    },
+    {
+      "item": "projects.9.technologies",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": [
+        "React",
+        "Node.js",
+        "Vercel"
+      ]
+    },
+    {
+      "item": "projects.9.link",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "https://vote-chi-sepia.vercel.app/",
+      "sourceCharacterOffset": 359621
+    },
+    {
+      "item": "projects.9.category",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Developpement",
+      "sourceCharacterOffset": 337263
+    },
+    {
+      "item": "projects.9.images",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": [
+        "assets/images/images/projets/isafidy.jpg"
+      ]
+    },
+    {
+      "item": "assets.project-10-1",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "assets/images/images/projets/portfolioCyah.jpg",
+      "sourceCharacterOffset": 360066
+    },
+    {
+      "item": "projects.10.id",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": 10
+    },
+    {
+      "item": "projects.10.title",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Ancien Portfolio — Angular",
+      "sourceCharacterOffset": 359749
+    },
+    {
+      "item": "projects.10.description",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Première version de mon portfolio développée avec Angular, qui a servi de base à l'organisation de ma présence en ligne.",
+      "sourceCharacterOffset": 359790
+    },
+    {
+      "item": "projects.10.technologies",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": [
+        "MongoDB",
+        "Express",
+        "Angular",
+        "Node.js",
+        "TypeScript"
+      ]
+    },
+    {
+      "item": "projects.10.link",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "https://portfolio-eosin-sigma-73.vercel.app/",
+      "sourceCharacterOffset": 359986
+    },
+    {
+      "item": "projects.10.category",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Developpement",
+      "sourceCharacterOffset": 337263
+    },
+    {
+      "item": "projects.10.images",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": [
+        "assets/images/images/projets/portfolioCyah.jpg"
+      ]
+    },
+    {
+      "item": "assets.project-11-1",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "assets/images/images/projets/Site university.jpg",
+      "sourceCharacterOffset": 360495
+    },
+    {
+      "item": "projects.11.id",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": 11
+    },
+    {
+      "item": "projects.11.title",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Site pour une université",
+      "sourceCharacterOffset": 360130
+    },
+    {
+      "item": "projects.11.description",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Conception d'une interface intuitive et responsive pour présenter formations, actualités et services d'une université tout en respectant son identité visuelle.",
+      "sourceCharacterOffset": 360169
+    },
+    {
+      "item": "projects.11.technologies",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": [
+        "Figma",
+        "Adobe Illustrator"
+      ]
+    },
+    {
+      "item": "projects.11.link",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "https://www.figma.com/design/QMrBMrNApIu9U3QrrxlG05/Untitled?m=auto&t=CzpE9Z8edhXkrF6J-6",
+      "sourceCharacterOffset": 360379
+    },
+    {
+      "item": "projects.11.category",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "UX/UI",
+      "sourceCharacterOffset": 337430
+    },
+    {
+      "item": "projects.11.images",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": [
+        "assets/images/images/projets/Site university.jpg"
+      ]
+    },
+    {
+      "item": "timeline.2026.year",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "2026",
+      "sourceCharacterOffset": 342147
+    },
+    {
+      "item": "timeline.2026.title",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Master 1 en Produit et Service Multimédia",
+      "sourceCharacterOffset": 342194
+    },
+    {
+      "item": "timeline.2026.description",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Master 1 en Produit et Service Multimédia à l'universié Marie et Louis Pasteur",
+      "sourceCharacterOffset": 342250,
+      "displayValue": "Master 1 en Produit et Service Multimédia à l’université Marie et Louis Pasteur."
+    },
+    {
+      "item": "timeline.2025.year",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "2025",
+      "sourceCharacterOffset": 342349
+    },
+    {
+      "item": "timeline.2025.title",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Formation en design Graphique",
+      "sourceCharacterOffset": 342396
+    },
+    {
+      "item": "timeline.2025.description",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Formation chez Orange Digital Center Madagascar en Design grahique",
+      "sourceCharacterOffset": 342440,
+      "displayValue": "Formation chez Orange Digital Center Madagascar en design graphique."
+    },
+    {
+      "item": "timeline.2024.year",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "2024",
+      "sourceCharacterOffset": 342528
+    },
+    {
+      "item": "timeline.2024.title",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Stage chez LIEL Mada",
+      "sourceCharacterOffset": 342575
+    },
+    {
+      "item": "timeline.2024.description",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Développement d'une plateforme de rencontre spécifiquement conçue pour la population malgache.",
+      "sourceCharacterOffset": 342610
+    },
+    {
+      "item": "timeline.2023.year",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "2023",
+      "sourceCharacterOffset": 342726
+    },
+    {
+      "item": "timeline.2023.title",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Développement d'un projet d'étude",
+      "sourceCharacterOffset": 342773
+    },
+    {
+      "item": "timeline.2023.description",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Développement d'un site pour l'amélioration du vote à madagascar en le digitalisant pour la transparence des votes.  ",
+      "sourceCharacterOffset": 342821,
+      "displayValue": "Développement d’un site pour améliorer le vote à Madagascar en le digitalisant pour la transparence des votes."
+    },
+    {
+      "item": "timeline.2022.year",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "2022",
+      "sourceCharacterOffset": 342960
+    },
+    {
+      "item": "timeline.2022.title",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Développement d'un projet d'étude",
+      "sourceCharacterOffset": 342773
+    },
+    {
+      "item": "timeline.2022.description",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": " Site dedié aux investisseurs à investir à Madagascar en leur proposant toutes les ressources exploitable afin de s'enrichir de leurs investissementst.",
+      "sourceCharacterOffset": 343055,
+      "displayValue": "Site dédié aux investisseurs à Madagascar, proposant des ressources pour orienter leurs investissements."
+    },
+    {
+      "item": "timeline.2021.year",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "2021",
+      "sourceCharacterOffset": 343228
+    },
+    {
+      "item": "timeline.2021.title",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "ISPM",
+      "sourceCharacterOffset": 343272
+    },
+    {
+      "item": "timeline.2021.description",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Obtention du diplôme de Licence en Informatique de Gestion Génie Logiciel et Intelligence Artificielle",
+      "sourceCharacterOffset": 343291
+    },
+    {
+      "item": "timeline.2020.year",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "2020",
+      "sourceCharacterOffset": 343415
+    },
+    {
+      "item": "timeline.2020.title",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Stage chez MGBI ",
+      "sourceCharacterOffset": 343462,
+      "displayValue": "Stage chez MGBI"
+    },
+    {
+      "item": "timeline.2020.description",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Refonte d'un site e-commerce dédié à la vente de produits pour bébés.",
+      "sourceCharacterOffset": 343493
+    },
+    {
+      "item": "about.headline",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Je suis là pour vous aider !",
+      "sourceCharacterOffset": 348843
+    },
+    {
+      "item": "about.introduction",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Passionné par la création d'expériences numériques, j'allie design et développement pour donner vie à des interfaces intuitives et engageantes. Chaque projet est une opportunité de repousser mes limites et d'explorer de nouvelles approches.",
+      "sourceCharacterOffset": 348941
+    },
+    {
+      "item": "about.goalHeading",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Mon objectif ?"
+    },
+    {
+      "item": "about.goal",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Transformer des idées en solutions concrètes, en mettant l'accent sur l'ergonomie, l'accessibilité et l'innovation. Que ce soit pour concevoir un site web, une application ou un prototype interactif, je mets mon expertise au service de vos ambitions."
+    },
+    {
+      "item": "about.biographyHeading",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Qui suis-je ?"
+    },
+    {
+      "item": "about.biography",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": [
+        "Je m’appelle Rakotoarison Holiarisoa Cynthia, jeune diplômée de l’Institut Supérieure Polytechnique de Madagascar dans le domaine de l’Informatique de Gestion Génie logiciel et Intelligence Artificielle, j’ai un fort intérêt pour l’UX/UI et le design interactif.",
+        "J’ai exploré  d’avantage les interactions homme-machine, le design d’expérience afin de pouvoir me perfectionner dans ce domaine dans le but de créer des interfaces intuitives et concevoir des expériences digitales qui marquent les esprits."
+      ]
+    },
+    {
+      "item": "about.challengesIntroduction",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "J’ai participé à des challenges de développement qui m’as permi de repousser mes limites et d’avoir un réel intérêt pour le design comme :",
+      "sourceCharacterOffset": 350815
+    },
+    {
+      "item": "awards.0.title",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Hackathon interuniversitaire de 2022",
+      "sourceCharacterOffset": 351102
+    },
+    {
+      "item": "awards.0.organizer",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "organisé par TechZara ",
+      "sourceCharacterOffset": 351225,
+      "displayValue": "TechZara"
+    },
+    {
+      "item": "awards.1.title",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Frontend award 2023",
+      "sourceCharacterOffset": 351345
+    },
+    {
+      "item": "awards.1.organizer",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "organisé par TechZara ",
+      "sourceCharacterOffset": 351225,
+      "displayValue": "TechZara"
+    },
+    {
+      "item": "awards.0.result",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "(1er prix)",
+      "sourceCharacterOffset": 351162,
+      "displayValue": "1er prix"
+    },
+    {
+      "item": "home.greeting",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Hi, Je suis",
+      "sourceCharacterOffset": 334922
+    },
+    {
+      "item": "home.roles",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": [
+        "développeuse web",
+        "designer UX/UI",
+        "motivée",
+        "fullstack"
+      ]
+    },
+    {
+      "item": "home.introduction",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Créez l'exceptionnel : plongez dans mon univers créatif, un espace où l'imagination s'épanouit et où chaque idée prend vie. Ici, la créativité rencontre la technologie pour donner naissance à des projets innovants et captivants. Je suis ravi de vous accueillir dans cet espace d'inspiration et d'exploration."
+    },
+    {
+      "item": "home.welcome",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Bienvenue !",
+      "sourceCharacterOffset": 335858
+    },
+    {
+      "item": "home.services",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": [
+        {
+          "title": "développement web",
+          "description": "Les sites que j'ai développé.",
+          "category": "Développement"
+        },
+        {
+          "title": "Designer UX/UI",
+          "description": "Les maquettes que j'ai conçu.",
+          "category": "UX/UI"
+        }
+      ]
+    },
+    {
+      "item": "home.approach",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "À travers mes créations, je m’efforce de capturer l’essence de chaque projet de manière authentique et inspirante. Mon approche vise à allier innovation et esthétique, en apportant une attention particulière aux détails et à l’harmonie visuelle, pour transformer des concepts abstraits en expériences tangibles. Mon objectif est de donner vie à des idées uniques qui résonnent avec les utilisateurs, en alliant fonctionnalité et beauté dans chaque projet, tout en mettant en avant une créativité qui reflète l'âme du design moderne.",
+      "sourceCharacterOffset": 338601
+    },
+    {
+      "item": "home.projectsHeading",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Mes réalisations ?",
+      "sourceCharacterOffset": 339432
+    },
+    {
+      "item": "projectsIntroduction",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Une sélection de projets où je mêle UX/UI design, réflexion produit et développement pour créer des expériences utiles, claires et intuitives.",
+      "note": "Joined source paragraph text runs around its strong element."
+    },
+    {
+      "item": "assets.skill-01",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "/assets/icon/figma.svg",
+      "sourceCharacterOffset": 362454
+    },
+    {
+      "item": "skills.1.name",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Figma",
+      "sourceCharacterOffset": 356381
+    },
+    {
+      "item": "skills.1.category",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Design",
+      "sourceCharacterOffset": 361551
+    },
+    {
+      "item": "assets.skill-02",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "/assets/icon/photoshop.svg",
+      "sourceCharacterOffset": 362538
+    },
+    {
+      "item": "skills.2.name",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Photoshop",
+      "sourceCharacterOffset": 362571
+    },
+    {
+      "item": "skills.2.category",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Design",
+      "sourceCharacterOffset": 361551
+    },
+    {
+      "item": "assets.skill-03",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "/assets/icon/illustrator.svg",
+      "sourceCharacterOffset": 362630
+    },
+    {
+      "item": "skills.3.name",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "illustrator",
+      "sourceCharacterOffset": 362665,
+      "displayValue": "Illustrator"
+    },
+    {
+      "item": "skills.3.category",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Design",
+      "sourceCharacterOffset": 361551
+    },
+    {
+      "item": "assets.skill-04",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "/assets/icon/visily.svg",
+      "sourceCharacterOffset": 362726
+    },
+    {
+      "item": "skills.4.name",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "visily",
+      "sourceCharacterOffset": 362756,
+      "displayValue": "Visily"
+    },
+    {
+      "item": "skills.4.category",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Design",
+      "sourceCharacterOffset": 361551
+    },
+    {
+      "item": "assets.skill-05",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "/assets/icon/AngularJS.svg",
+      "sourceCharacterOffset": 362812
+    },
+    {
+      "item": "skills.5.name",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Angular",
+      "sourceCharacterOffset": 359947
+    },
+    {
+      "item": "skills.5.category",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Front-end",
+      "sourceCharacterOffset": 364579
+    },
+    {
+      "item": "assets.skill-06",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "/assets/icon/React.svg",
+      "sourceCharacterOffset": 362902
+    },
+    {
+      "item": "skills.6.name",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "React",
+      "sourceCharacterOffset": 357205
+    },
+    {
+      "item": "skills.6.category",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Front-end",
+      "sourceCharacterOffset": 364579
+    },
+    {
+      "item": "assets.skill-07",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "/assets/icon/vue.svg",
+      "sourceCharacterOffset": 362986
+    },
+    {
+      "item": "skills.7.name",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Vue",
+      "sourceCharacterOffset": 364698
+    },
+    {
+      "item": "skills.7.category",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Front-end",
+      "sourceCharacterOffset": 364579
+    },
+    {
+      "item": "assets.skill-08",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "/assets/icon/JavaScript.svg",
+      "sourceCharacterOffset": 363066
+    },
+    {
+      "item": "skills.8.name",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Javascript",
+      "sourceCharacterOffset": 364764,
+      "displayValue": "JavaScript"
+    },
+    {
+      "item": "skills.8.category",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Front-end",
+      "sourceCharacterOffset": 364579
+    },
+    {
+      "item": "assets.skill-09",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "/assets/icon/CSS3.svg",
+      "sourceCharacterOffset": 363160
+    },
+    {
+      "item": "skills.9.name",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "css",
+      "sourceCharacterOffset": 364837,
+      "displayValue": "CSS"
+    },
+    {
+      "item": "skills.9.category",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Front-end",
+      "sourceCharacterOffset": 364579
+    },
+    {
+      "item": "assets.skill-10",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "/assets/icon/HTML5.svg",
+      "sourceCharacterOffset": 363242
+    },
+    {
+      "item": "skills.10.name",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Html",
+      "sourceCharacterOffset": 364904,
+      "displayValue": "HTML"
+    },
+    {
+      "item": "skills.10.category",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Front-end",
+      "sourceCharacterOffset": 364579
+    },
+    {
+      "item": "assets.skill-11",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "/assets/icon/Sass.svg",
+      "sourceCharacterOffset": 363326
+    },
+    {
+      "item": "skills.11.name",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Sass",
+      "sourceCharacterOffset": 363354
+    },
+    {
+      "item": "skills.11.category",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Front-end",
+      "sourceCharacterOffset": 364579
+    },
+    {
+      "item": "assets.skill-12",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "/assets/icon/Bulma.svg",
+      "sourceCharacterOffset": 363408
+    },
+    {
+      "item": "skills.12.name",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Bulma",
+      "sourceCharacterOffset": 359267
+    },
+    {
+      "item": "skills.12.category",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Front-end",
+      "sourceCharacterOffset": 364579
+    },
+    {
+      "item": "assets.skill-13",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "/assets/icon/Bootstrap.svg",
+      "sourceCharacterOffset": 363492
+    },
+    {
+      "item": "skills.13.name",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Bootstrap",
+      "sourceCharacterOffset": 363525
+    },
+    {
+      "item": "skills.13.category",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Front-end",
+      "sourceCharacterOffset": 364579
+    },
+    {
+      "item": "assets.skill-14",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "/assets/icon/Tailwind CSS.svg",
+      "sourceCharacterOffset": 363584
+    },
+    {
+      "item": "skills.14.name",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Tailwind CSS",
+      "sourceCharacterOffset": 363620
+    },
+    {
+      "item": "skills.14.category",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Front-end",
+      "sourceCharacterOffset": 364579
+    },
+    {
+      "item": "assets.skill-15",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "/assets/icon/Node.js.svg",
+      "sourceCharacterOffset": 363682
+    },
+    {
+      "item": "skills.15.name",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Node",
+      "sourceCharacterOffset": 365258,
+      "displayValue": "Node.js"
+    },
+    {
+      "item": "skills.15.category",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Back-end",
+      "sourceCharacterOffset": 365274
+    },
+    {
+      "item": "assets.skill-16",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "/assets/icon/Express.svg",
+      "sourceCharacterOffset": 363935
+    },
+    {
+      "item": "skills.16.name",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Express",
+      "sourceCharacterOffset": 357195
+    },
+    {
+      "item": "skills.16.category",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Back-end",
+      "sourceCharacterOffset": 365274
+    },
+    {
+      "item": "assets.skill-17",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "/assets/icon/PHP.svg",
+      "sourceCharacterOffset": 363770
+    },
+    {
+      "item": "skills.17.name",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "PHP",
+      "sourceCharacterOffset": 358789
+    },
+    {
+      "item": "skills.17.category",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Back-end",
+      "sourceCharacterOffset": 365274
+    },
+    {
+      "item": "assets.skill-18",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "/assets/icon/Laravel.svg",
+      "sourceCharacterOffset": 363847
+    },
+    {
+      "item": "skills.18.name",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Laravel",
+      "sourceCharacterOffset": 363878
+    },
+    {
+      "item": "skills.18.category",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Back-end",
+      "sourceCharacterOffset": 365274
+    },
+    {
+      "item": "assets.skill-19",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "/assets/icon/MySQL.svg",
+      "sourceCharacterOffset": 364023
+    },
+    {
+      "item": "skills.19.name",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Mysql",
+      "sourceCharacterOffset": 365531,
+      "displayValue": "MySQL"
+    },
+    {
+      "item": "skills.19.category",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Base de donnée",
+      "sourceCharacterOffset": 365548
+    },
+    {
+      "item": "assets.skill-20",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "/assets/icon/MongoDB.svg",
+      "sourceCharacterOffset": 364107
+    },
+    {
+      "item": "skills.20.name",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Laravel",
+      "sourceCharacterOffset": 363878,
+      "displayValue": "MongoDB",
+      "note": "Display follows explicit icon filename and alt text; internal database description repeats Laravel."
+    },
+    {
+      "item": "skills.20.category",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Base de donnée",
+      "sourceCharacterOffset": 365548
+    },
+    {
+      "item": "assets.skill-21",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "/assets/icon/PostgresSQL.svg",
+      "sourceCharacterOffset": 364195
+    },
+    {
+      "item": "skills.21.name",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Laravel",
+      "sourceCharacterOffset": 363878,
+      "displayValue": "PostgreSQL",
+      "note": "Display follows explicit icon filename and alt text; internal database description repeats Laravel."
+    },
+    {
+      "item": "skills.21.category",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Base de donnée",
+      "sourceCharacterOffset": 365548
+    },
+    {
+      "item": "assets.portrait-home",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "/assets/images/images/sary.jpeg",
+      "sourceCharacterOffset": 180163
+    },
+    {
+      "item": "assets.portrait-secondary",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "/assets/images/images/photo.jpeg",
+      "sourceCharacterOffset": 180200
+    },
+    {
+      "item": "assets.portrait-about",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "/assets/image-B2LHNsmk.jpg",
+      "sourceCharacterOffset": 344884
+    },
+    {
+      "item": "assets.gallery-01",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "/assets/images/gallery/gal1.jpg",
+      "sourceCharacterOffset": 347151
+    },
+    {
+      "item": "assets.gallery-02",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "/assets/images/gallery/gal2.jpg",
+      "sourceCharacterOffset": 347188
+    },
+    {
+      "item": "assets.gallery-03",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "/assets/images/gallery/gal3.jpeg",
+      "sourceCharacterOffset": 347225
+    },
+    {
+      "item": "assets.gallery-04",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "/assets/images/gallery/gal4.jpeg",
+      "sourceCharacterOffset": 347263
+    },
+    {
+      "item": "assets.logo",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "/assets/logo-BHN-BXZp.png",
+      "sourceCharacterOffset": 367165
+    },
+    {
+      "item": "assets.cv",
+      "sourceUrl": "https://github.com/CyahRa/portfolio_Cynthia/blob/main/dist/cv.pdf",
+      "sourceSnapshot": null,
+      "sourceValue": "https://raw.githubusercontent.com/CyahRa/portfolio_Cynthia/main/dist/cv.pdf",
+      "note": "Confirmed in the public GitHub repository tree, then downloaded and compared with its Git blob SHA."
+    },
+    {
+      "item": "contacts.Facebook",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "https://www.facebook.com/cynthia.rakotoarson",
+      "sourceCharacterOffset": 372722,
+      "note": "Exact footer URL; destination profile not visited."
+    },
+    {
+      "item": "contacts.GitHub",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "https://www.github.com/CyahRa",
+      "sourceCharacterOffset": 372839,
+      "note": "Exact footer URL; destination profile not visited."
+    },
+    {
+      "item": "contacts.LinkedIn",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "https://www.linkedin.com/in/cynthia-rakotoarison",
+      "sourceCharacterOffset": 372941,
+      "note": "Exact footer URL; destination profile not visited."
+    },
+    {
+      "item": "identity.fullName",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Rakotoarison Holiarisoa Cynthia",
+      "note": "Within biography paragraph."
+    },
+    {
+      "item": "identity.displayName",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Cynthia Rakotoarison",
+      "note": "Within source document titles."
+    },
+    {
+      "item": "skillsIntroduction",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "Entre deux bugs et trois cafés, j’ai accumulé quelques compétences plutôt utiles ",
+      "sourceCharacterOffset": 366122,
+      "displayValue": "Entre deux bugs et trois cafés, j’ai accumulé quelques compétences plutôt utiles"
+    },
+    {
+      "item": "contact.heading",
+      "sourceUrl": "https://cynthia-rakotoarison.vercel.app/assets/index-BqJtzEZP.js",
+      "sourceSnapshot": "source-bundle.js",
+      "sourceValue": "N'hésitez pas à me contacter",
+      "sourceCharacterOffset": 373143
+    }
+  ],
+  "assets": [
+    {
+      "id": "project-01-1",
+      "source": "assets/images/images/projets/IINB.jpg",
+      "kind": "project-preview",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/images/images/projets/IINB.jpg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/images/images/projets/IINB.jpg",
+      "bytes": 3208522,
+      "sha256": "e9baf60f78b1921a72eace6f5e40fcbf42cceb5d64f0b7a899ab2069bbde2434",
+      "detectedType": "image/jpeg",
+      "sourceDimensions": [
+        3456,
+        10998
+      ],
+      "valid": true,
+      "path": "assets/project-01-1.webp",
+      "originalPath": "originals/project-01-1.jpg",
+      "dimensions": [
+        440,
+        1400
+      ],
+      "optimizedBytes": 80664,
+      "optimizedSha256": "3395711c26e0372b0fd49698e4d5f87728e5fccdb95e30028c9a590f8e4ebb3f"
+    },
+    {
+      "id": "project-02-1",
+      "source": "assets/images/images/projets/Afric.jpg",
+      "kind": "project-preview",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/images/images/projets/Afric.jpg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/images/images/projets/Afric.jpg",
+      "bytes": 1496247,
+      "sha256": "beb4d71d1022ee15ba9b5d0380e4bedf247deb87d79c9e016101f7820d26e81c",
+      "detectedType": "image/jpeg",
+      "sourceDimensions": [
+        3552,
+        10016
+      ],
+      "valid": true,
+      "path": "assets/project-02-1.webp",
+      "originalPath": "originals/project-02-1.jpg",
+      "dimensions": [
+        496,
+        1400
+      ],
+      "optimizedBytes": 55022,
+      "optimizedSha256": "8f83c4012c25546b3ced13a0bb134fbf868d373d394f3f33ef6e15078fad2acb"
+    },
+    {
+      "id": "project-03-1",
+      "source": "assets/images/images/projets/SDR.jpg",
+      "kind": "project-preview",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/images/images/projets/SDR.jpg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/images/images/projets/SDR.jpg",
+      "bytes": 1367962,
+      "sha256": "22f91cd27d8b21bb7afc14b7b6b8fae11dc94b0af4739e058a5486321ffe5ddc",
+      "detectedType": "image/png",
+      "sourceDimensions": [
+        1440,
+        4320
+      ],
+      "valid": true,
+      "path": "assets/project-03-1.webp",
+      "originalPath": "originals/project-03-1.png",
+      "dimensions": [
+        467,
+        1400
+      ],
+      "optimizedBytes": 59936,
+      "optimizedSha256": "9c7c29fe01be350160c58b8d31dcbf0d43782b5af8d978d6ca35bdd9c8251fd7"
+    },
+    {
+      "id": "project-04-1",
+      "source": "assets/images/images/projets/retailspot.jpg",
+      "kind": "project-preview",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/images/images/projets/retailspot.jpg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/images/images/projets/retailspot.jpg",
+      "bytes": 243411,
+      "sha256": "0b1e035520d4339f01820f622903ccd6f0f7d7a9584fa9de9c557602d7480c6b",
+      "detectedType": "image/jpeg",
+      "sourceDimensions": [
+        2160,
+        1406
+      ],
+      "valid": true,
+      "path": "assets/project-04-1.webp",
+      "originalPath": "originals/project-04-1.jpg",
+      "dimensions": [
+        1400,
+        911
+      ],
+      "optimizedBytes": 58304,
+      "optimizedSha256": "08c0a050f27ef95323f99096b4931fe2370a6f41d933a340ff535f3690a78426"
+    },
+    {
+      "id": "project-05-1",
+      "source": "assets/images/images/projets/conectim.jpg",
+      "kind": "project-preview",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/images/images/projets/conectim.jpg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/images/images/projets/conectim.jpg",
+      "bytes": 995148,
+      "sha256": "664595fb784f9b322a1f7047ea1b6d1ceeebec1f5c3d2aa9b5a507a417d6075b",
+      "detectedType": "image/jpeg",
+      "sourceDimensions": [
+        2978,
+        2200
+      ],
+      "valid": true,
+      "path": "assets/project-05-1.webp",
+      "originalPath": "originals/project-05-1.jpg",
+      "dimensions": [
+        1400,
+        1034
+      ],
+      "optimizedBytes": 202998,
+      "optimizedSha256": "ebb340924149705e50ad71d2c47292c78633de4a15608b7b9ef1ba696c489224"
+    },
+    {
+      "id": "project-06-1",
+      "source": "assets/images/images/projets/mobile.jpg",
+      "kind": "project-preview",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/images/images/projets/mobile.jpg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/images/images/projets/mobile.jpg",
+      "bytes": 675508,
+      "sha256": "10a3a2ca635ae74daddda7efcdaade8830891fee51ba73463b8865e8a24664fa",
+      "detectedType": "image/jpeg",
+      "sourceDimensions": [
+        3296,
+        1882
+      ],
+      "valid": true,
+      "path": "assets/project-06-1.webp",
+      "originalPath": "originals/project-06-1.jpg",
+      "dimensions": [
+        1400,
+        799
+      ],
+      "optimizedBytes": 115210,
+      "optimizedSha256": "c29a52345ae094249a42e1685ca1dad8494f26b11823ad4302fa00060940a63f"
+    },
+    {
+      "id": "project-07-1",
+      "source": "assets/images/images/projets/projet_php.jpg",
+      "kind": "project-preview",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/images/images/projets/projet_php.jpg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/images/images/projets/projet_php.jpg",
+      "bytes": 1393004,
+      "sha256": "8526ede6335310626a76cbad04507d9b5716864c140b5ba538b7cde586cf7524",
+      "detectedType": "image/jpeg",
+      "sourceDimensions": [
+        3456,
+        8932
+      ],
+      "valid": true,
+      "path": "assets/project-07-1.webp",
+      "originalPath": "originals/project-07-1.jpg",
+      "dimensions": [
+        542,
+        1400
+      ],
+      "optimizedBytes": 63026,
+      "optimizedSha256": "676448882e3a4b723278fd7483b7abcd0cf964cd1e08dae2a2625b1ab6966b9a"
+    },
+    {
+      "id": "project-08-1",
+      "source": "assets/images/images/projets/invest.jpg",
+      "kind": "project-preview",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/images/images/projets/invest.jpg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/images/images/projets/invest.jpg",
+      "bytes": 755953,
+      "sha256": "037c8a1e9d94b67a6f601d2fa04491717ac82bd6c2435b57de07d72cf35809eb",
+      "detectedType": "image/png",
+      "sourceDimensions": [
+        1350,
+        1723
+      ],
+      "valid": true,
+      "path": "assets/project-08-1.webp",
+      "originalPath": "originals/project-08-1.png",
+      "dimensions": [
+        1097,
+        1400
+      ],
+      "optimizedBytes": 108278,
+      "optimizedSha256": "512932ba66cdbc44b2d44a6e5baf20e84a717d91114d5f9fe50489963d7fcfc4"
+    },
+    {
+      "id": "project-09-1",
+      "source": "assets/images/images/projets/isafidy.jpg",
+      "kind": "project-preview",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/images/images/projets/isafidy.jpg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/images/images/projets/isafidy.jpg",
+      "bytes": 166275,
+      "sha256": "df6984e6c6672a66b730639ba9309e9efc38296f10a565c1b8904150c265da6c",
+      "detectedType": "image/png",
+      "sourceDimensions": [
+        1278,
+        1051
+      ],
+      "valid": true,
+      "path": "assets/project-09-1.webp",
+      "originalPath": "originals/project-09-1.png",
+      "dimensions": [
+        1278,
+        1051
+      ],
+      "optimizedBytes": 29544,
+      "optimizedSha256": "078c6d5b8d0181ed933a09824fdafebc31a4dbc01e5a4f91593295c6203129bb"
+    },
+    {
+      "id": "project-10-1",
+      "source": "assets/images/images/projets/portfolioCyah.jpg",
+      "kind": "project-preview",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/images/images/projets/portfolioCyah.jpg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/images/images/projets/portfolioCyah.jpg",
+      "bytes": 311253,
+      "sha256": "f01fd54fb48e841b643ba68e9717fd106d3c8b8599769fb4aacf4a3097d95686",
+      "detectedType": "image/png",
+      "sourceDimensions": [
+        1186,
+        686
+      ],
+      "valid": true,
+      "path": "assets/project-10-1.webp",
+      "originalPath": "originals/project-10-1.png",
+      "dimensions": [
+        1186,
+        686
+      ],
+      "optimizedBytes": 55230,
+      "optimizedSha256": "b06438914548efe9aabf2f3b3884d8aee902f7d3719abd658d8ff87a9ac0a44a"
+    },
+    {
+      "id": "project-11-1",
+      "source": "assets/images/images/projets/Site university.jpg",
+      "kind": "project-preview",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/images/images/projets/Site%20university.jpg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/images/images/projets/Site%20university.jpg",
+      "bytes": 2222195,
+      "sha256": "a5640ee2baf02e15b07f067acd9c8fd04f8a97415261be8dfa5ae4b505a4a8d8",
+      "detectedType": "image/jpeg",
+      "sourceDimensions": [
+        3456,
+        8886
+      ],
+      "valid": true,
+      "path": "assets/project-11-1.webp",
+      "originalPath": "originals/project-11-1.jpg",
+      "dimensions": [
+        544,
+        1400
+      ],
+      "optimizedBytes": 90442,
+      "optimizedSha256": "4dde105d7db7786b9992ec4e1c2c577f9e52fe3ad149f6182db526e480162ea2"
+    },
+    {
+      "id": "skill-01",
+      "source": "/assets/icon/figma.svg",
+      "kind": "skill-icon",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/icon/figma.svg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/svg+xml",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/icon/figma.svg",
+      "bytes": 18652,
+      "sha256": "41c716d4fba13699c9e2c9bcdba5b2df576622b0f48daeb1dfb572bf7e581860",
+      "valid": true,
+      "detectedType": "image/svg+xml",
+      "path": "assets/skill-01.svg"
+    },
+    {
+      "id": "skill-02",
+      "source": "/assets/icon/photoshop.svg",
+      "kind": "skill-icon",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/icon/photoshop.svg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/svg+xml",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/icon/photoshop.svg",
+      "bytes": 18036,
+      "sha256": "7e9cfb1c697c8ced40240d88d57bbec60e3b4496dd5e03179fa9b6f626cd79ee",
+      "valid": true,
+      "detectedType": "image/svg+xml",
+      "path": "assets/skill-02.svg"
+    },
+    {
+      "id": "skill-03",
+      "source": "/assets/icon/illustrator.svg",
+      "kind": "skill-icon",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/icon/illustrator.svg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/svg+xml",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/icon/illustrator.svg",
+      "bytes": 16068,
+      "sha256": "72145feb1216a8f98f6a11d036eb4e40da2e2ffc1dd6e40cfcd0ac583fc3d0a2",
+      "valid": true,
+      "detectedType": "image/svg+xml",
+      "path": "assets/skill-03.svg"
+    },
+    {
+      "id": "skill-04",
+      "source": "/assets/icon/visily.svg",
+      "kind": "skill-icon",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/icon/visily.svg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/svg+xml",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/icon/visily.svg",
+      "bytes": 47712,
+      "sha256": "ac8155ad43f9f28d1da4961d0e2d14498c83b44017a1620b6d4d7155a4e9ef3e",
+      "valid": true,
+      "detectedType": "image/svg+xml",
+      "path": "assets/skill-04.svg"
+    },
+    {
+      "id": "skill-05",
+      "source": "/assets/icon/AngularJS.svg",
+      "kind": "skill-icon",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/icon/AngularJS.svg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/svg+xml",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/icon/AngularJS.svg",
+      "bytes": 621,
+      "sha256": "cf86e31141b6a1c2cf40a7eafebed7db0b3843137f7445bb70398f1887cb9641",
+      "valid": true,
+      "detectedType": "image/svg+xml",
+      "path": "assets/skill-05.svg"
+    },
+    {
+      "id": "skill-06",
+      "source": "/assets/icon/React.svg",
+      "kind": "skill-icon",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/icon/React.svg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/svg+xml",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/icon/React.svg",
+      "bytes": 2387,
+      "sha256": "5825b649c8c04dec13ecf01d0182401bd0ec71789d2fa06224866d882cd1515f",
+      "valid": true,
+      "detectedType": "image/svg+xml",
+      "path": "assets/skill-06.svg"
+    },
+    {
+      "id": "skill-07",
+      "source": "/assets/icon/vue.svg",
+      "kind": "skill-icon",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/icon/vue.svg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/svg+xml",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/icon/vue.svg",
+      "bytes": 395,
+      "sha256": "60b252fe887edece5a8a8f545779486b975399141a54f4d0102c87ec58119c9f",
+      "valid": true,
+      "detectedType": "image/svg+xml",
+      "path": "assets/skill-07.svg"
+    },
+    {
+      "id": "skill-08",
+      "source": "/assets/icon/JavaScript.svg",
+      "kind": "skill-icon",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/icon/JavaScript.svg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/svg+xml",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/icon/JavaScript.svg",
+      "bytes": 1144,
+      "sha256": "0656ff65fc8eeacda5c78d7f9ffe91ec1eb919db64f56e0b7dcd460af4bbd36c",
+      "valid": true,
+      "detectedType": "image/svg+xml",
+      "path": "assets/skill-08.svg"
+    },
+    {
+      "id": "skill-09",
+      "source": "/assets/icon/CSS3.svg",
+      "kind": "skill-icon",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/icon/CSS3.svg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/svg+xml",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/icon/CSS3.svg",
+      "bytes": 778,
+      "sha256": "36b7d94b657d571d3f94042acbf6a4c86a5301a222f83f4b4583ad2acf6e297d",
+      "valid": true,
+      "detectedType": "image/svg+xml",
+      "path": "assets/skill-09.svg"
+    },
+    {
+      "id": "skill-10",
+      "source": "/assets/icon/HTML5.svg",
+      "kind": "skill-icon",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/icon/HTML5.svg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/svg+xml",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/icon/HTML5.svg",
+      "bytes": 607,
+      "sha256": "34826e5b3315daadf4fa15f723a3c1d5ba4a89277bfd94e22ac4d7d3d54338c5",
+      "valid": true,
+      "detectedType": "image/svg+xml",
+      "path": "assets/skill-10.svg"
+    },
+    {
+      "id": "skill-11",
+      "source": "/assets/icon/Sass.svg",
+      "kind": "skill-icon",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/icon/Sass.svg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/svg+xml",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/icon/Sass.svg",
+      "bytes": 5469,
+      "sha256": "c5cfd1072695faba7d5c23ee4c4e373dad16463cb55980e8118002d445bd764e",
+      "valid": true,
+      "detectedType": "image/svg+xml",
+      "path": "assets/skill-11.svg"
+    },
+    {
+      "id": "skill-12",
+      "source": "/assets/icon/Bulma.svg",
+      "kind": "skill-icon",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/icon/Bulma.svg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/svg+xml",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/icon/Bulma.svg",
+      "bytes": 148,
+      "sha256": "cdccdfb0246613722e0b14b7dcd865eb40146c1a68ed40062ec870616c66dd3c",
+      "valid": true,
+      "detectedType": "image/svg+xml",
+      "path": "assets/skill-12.svg"
+    },
+    {
+      "id": "skill-13",
+      "source": "/assets/icon/Bootstrap.svg",
+      "kind": "skill-icon",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/icon/Bootstrap.svg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/svg+xml",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/icon/Bootstrap.svg",
+      "bytes": 2075,
+      "sha256": "016c324b3743e9be8dc2ca3a89bb5bd169d417f4f29fe5e731b16644abeb12cf",
+      "valid": true,
+      "detectedType": "image/svg+xml",
+      "path": "assets/skill-13.svg"
+    },
+    {
+      "id": "skill-14",
+      "source": "/assets/icon/Tailwind CSS.svg",
+      "kind": "skill-icon",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/icon/Tailwind%20CSS.svg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/svg+xml",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/icon/Tailwind%20CSS.svg",
+      "bytes": 689,
+      "sha256": "f8cec54589553807eb603bcaf4e056aa090196211698b056542e3cc62a2f3448",
+      "valid": true,
+      "detectedType": "image/svg+xml",
+      "path": "assets/skill-14.svg"
+    },
+    {
+      "id": "skill-15",
+      "source": "/assets/icon/Node.js.svg",
+      "kind": "skill-icon",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/icon/Node.js.svg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/svg+xml",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/icon/Node.js.svg",
+      "bytes": 1530,
+      "sha256": "597b870ecbd5278fda4a2c86e1e1504bab2ada3dfda39479dee72fa42c3ae9b0",
+      "valid": true,
+      "detectedType": "image/svg+xml",
+      "path": "assets/skill-15.svg"
+    },
+    {
+      "id": "skill-16",
+      "source": "/assets/icon/Express.svg",
+      "kind": "skill-icon",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/icon/Express.svg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/svg+xml",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/icon/Express.svg",
+      "bytes": 914,
+      "sha256": "27ec7e3d21d59102c046a96277877abf78aa9d7ad244277345d9c395486d42d4",
+      "valid": true,
+      "detectedType": "image/svg+xml",
+      "path": "assets/skill-16.svg"
+    },
+    {
+      "id": "skill-17",
+      "source": "/assets/icon/PHP.svg",
+      "kind": "skill-icon",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/icon/PHP.svg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/svg+xml",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/icon/PHP.svg",
+      "bytes": 4624,
+      "sha256": "f22619a19c99a123e4678d71826f65f223721a739631dff46de39827c9ee0633",
+      "valid": true,
+      "detectedType": "image/svg+xml",
+      "path": "assets/skill-17.svg"
+    },
+    {
+      "id": "skill-18",
+      "source": "/assets/icon/Laravel.svg",
+      "kind": "skill-icon",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/icon/Laravel.svg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/svg+xml",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/icon/Laravel.svg",
+      "bytes": 5023,
+      "sha256": "f9895998138d20957d4ecece280a9b5f938db16a80a0baf2116e865c50526f38",
+      "valid": true,
+      "detectedType": "image/svg+xml",
+      "path": "assets/skill-18.svg"
+    },
+    {
+      "id": "skill-19",
+      "source": "/assets/icon/MySQL.svg",
+      "kind": "skill-icon",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/icon/MySQL.svg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/svg+xml",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/icon/MySQL.svg",
+      "bytes": 2813,
+      "sha256": "cdb91ed6eee37f512b9ad45a37f5cb007974fe96d411424eb5b327238a543376",
+      "valid": true,
+      "detectedType": "image/svg+xml",
+      "path": "assets/skill-19.svg"
+    },
+    {
+      "id": "skill-20",
+      "source": "/assets/icon/MongoDB.svg",
+      "kind": "skill-icon",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/icon/MongoDB.svg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/svg+xml",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/icon/MongoDB.svg",
+      "bytes": 5611,
+      "sha256": "d9f2bf7041264f4747e9969fb82ede0199c0ac97dfa8632aa0687d702ec05f7b",
+      "valid": true,
+      "detectedType": "image/svg+xml",
+      "path": "assets/skill-20.svg"
+    },
+    {
+      "id": "skill-21",
+      "source": "/assets/icon/PostgresSQL.svg",
+      "kind": "skill-icon",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/icon/PostgresSQL.svg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/svg+xml",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/icon/PostgresSQL.svg",
+      "bytes": 9178,
+      "sha256": "f220a436258ed014c512ba4f9c0de6b9e5c2c4b55331a0a29f8c7a1a12c36443",
+      "valid": true,
+      "detectedType": "image/svg+xml",
+      "path": "assets/skill-21.svg"
+    },
+    {
+      "id": "portrait-home",
+      "source": "/assets/images/images/sary.jpeg",
+      "kind": "photo",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/images/images/sary.jpeg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/images/images/sary.jpeg",
+      "bytes": 454322,
+      "sha256": "1f3121d514484d304927ab47efe345d96d446ac585d696eb5ebe6dd995327f7b",
+      "detectedType": "image/jpeg",
+      "sourceDimensions": [
+        2032,
+        2752
+      ],
+      "valid": true,
+      "path": "assets/portrait-home.webp",
+      "originalPath": "originals/portrait-home.jpg",
+      "dimensions": [
+        1034,
+        1400
+      ],
+      "optimizedBytes": 351006,
+      "optimizedSha256": "23f54ebc679e15feb2b2d64d3c3f25cf3836222ac7f6a2202b27e1fb0c3e1ede"
+    },
+    {
+      "id": "portrait-secondary",
+      "source": "/assets/images/images/photo.jpeg",
+      "kind": "photo",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/images/images/photo.jpeg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/images/images/photo.jpeg",
+      "bytes": 480133,
+      "sha256": "8bccca4e7443dcd16ad4979dc1f71b7bc8a6da34d3cb768ad0ef2b54bb4f73f8",
+      "detectedType": "image/jpeg",
+      "sourceDimensions": [
+        3456,
+        4608
+      ],
+      "valid": true,
+      "path": "assets/portrait-secondary.webp",
+      "originalPath": "originals/portrait-secondary.jpg",
+      "dimensions": [
+        1050,
+        1400
+      ],
+      "optimizedBytes": 81168,
+      "optimizedSha256": "13ab400208552547727da44a12ae1fd6f4434016a53afe0aea07ac96d5d16a6c"
+    },
+    {
+      "id": "portrait-about",
+      "source": "/assets/image-B2LHNsmk.jpg",
+      "kind": "photo",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/image-B2LHNsmk.jpg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/image-B2LHNsmk.jpg",
+      "bytes": 854293,
+      "sha256": "9a6661a84745975a18b89fd15fd6068866c35ab2b28ef0767add2631522df665",
+      "detectedType": "image/jpeg",
+      "sourceDimensions": [
+        2400,
+        2004
+      ],
+      "valid": true,
+      "path": "assets/portrait-about.webp",
+      "originalPath": "originals/portrait-about.jpg",
+      "dimensions": [
+        1400,
+        1169
+      ],
+      "optimizedBytes": 54854,
+      "optimizedSha256": "79be632bc95573481cc2daabe56147b9574c022e762742eff6188ddf6d53f71c"
+    },
+    {
+      "id": "gallery-01",
+      "source": "/assets/images/gallery/gal1.jpg",
+      "kind": "photo",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/images/gallery/gal1.jpg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/images/gallery/gal1.jpg",
+      "bytes": 418295,
+      "sha256": "ff88febe5dae6184dfe86b34584cebad56f11958f02b59b47a9999fe1ab027da",
+      "detectedType": "image/jpeg",
+      "sourceDimensions": [
+        960,
+        720
+      ],
+      "valid": true,
+      "path": "assets/gallery-01.webp",
+      "originalPath": "originals/gallery-01.jpg",
+      "dimensions": [
+        960,
+        720
+      ],
+      "optimizedBytes": 67968,
+      "optimizedSha256": "332d31812514bfa9ec7fd105f77f2a80c2357ae1a1472b92281323ee88936dbc"
+    },
+    {
+      "id": "gallery-02",
+      "source": "/assets/images/gallery/gal2.jpg",
+      "kind": "photo",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/images/gallery/gal2.jpg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/images/gallery/gal2.jpg",
+      "bytes": 562511,
+      "sha256": "2f4c642ed83c46fa3f6089f18801c8895bb411dbd1f002e4cbf591d52815b4c6",
+      "detectedType": "image/jpeg",
+      "sourceDimensions": [
+        1080,
+        720
+      ],
+      "valid": true,
+      "path": "assets/gallery-02.webp",
+      "originalPath": "originals/gallery-02.jpg",
+      "dimensions": [
+        1080,
+        720
+      ],
+      "optimizedBytes": 94698,
+      "optimizedSha256": "acc07611c41c0a547edfb022dcd1c949098de4169c98c2ef77f5053b9cef7fac"
+    },
+    {
+      "id": "gallery-03",
+      "source": "/assets/images/gallery/gal3.jpeg",
+      "kind": "photo",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/images/gallery/gal3.jpeg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/images/gallery/gal3.jpeg",
+      "bytes": 129209,
+      "sha256": "bd491d3b97594ffb8f8af4372ff1ae550a78cb289fdf0b88cb48728cce84dd71",
+      "detectedType": "image/jpeg",
+      "sourceDimensions": [
+        1440,
+        1080
+      ],
+      "valid": true,
+      "path": "assets/gallery-03.webp",
+      "originalPath": "originals/gallery-03.jpg",
+      "dimensions": [
+        1400,
+        1050
+      ],
+      "optimizedBytes": 109530,
+      "optimizedSha256": "009d651289d3f1de55f82140bfb3dd6f40f74526114c8b09c5301396fe1f78cf"
+    },
+    {
+      "id": "gallery-04",
+      "source": "/assets/images/gallery/gal4.jpeg",
+      "kind": "photo",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/images/gallery/gal4.jpeg",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/images/gallery/gal4.jpeg",
+      "bytes": 167454,
+      "sha256": "8b56215d89bbccc730628d6e80bf86ade6e7da92712d07f3d0482a1c92707556",
+      "detectedType": "image/jpeg",
+      "sourceDimensions": [
+        1440,
+        1080
+      ],
+      "valid": true,
+      "path": "assets/gallery-04.webp",
+      "originalPath": "originals/gallery-04.jpg",
+      "dimensions": [
+        1400,
+        1050
+      ],
+      "optimizedBytes": 152754,
+      "optimizedSha256": "5cf131e714c98fdf30854d7897be5fa952f724b79b24239e186daa9aac9aa874"
+    },
+    {
+      "id": "logo",
+      "source": "/assets/logo-BHN-BXZp.png",
+      "kind": "logo",
+      "url": "https://cynthia-rakotoarison.vercel.app/assets/logo-BHN-BXZp.png",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "image/png",
+      "finalUrl": "https://cynthia-rakotoarison.vercel.app/assets/logo-BHN-BXZp.png",
+      "bytes": 75331,
+      "sha256": "e193d99a7cd609e2e4f1cd8fe9b812acb0223c2d8cd07f117f196ce04ed4af5e",
+      "detectedType": "image/png",
+      "sourceDimensions": [
+        528,
+        607
+      ],
+      "valid": true,
+      "path": "assets/logo.webp",
+      "originalPath": "originals/logo.png",
+      "dimensions": [
+        528,
+        607
+      ],
+      "optimizedBytes": 22848,
+      "optimizedSha256": "0945804260eed2bc211431553fa821024c3efa24314b2b64bd24ad7f8aaac96e"
+    },
+    {
+      "id": "cv",
+      "source": "https://raw.githubusercontent.com/CyahRa/portfolio_Cynthia/main/dist/cv.pdf",
+      "kind": "cv",
+      "repository": "CyahRa/portfolio_Cynthia",
+      "repositoryPath": "dist/cv.pdf",
+      "expectedGitBlobSha": "b3b7e13c77a6f0a3699189f50e455cd23aca69f0",
+      "url": "https://raw.githubusercontent.com/CyahRa/portfolio_Cynthia/main/dist/cv.pdf",
+      "retrievedAt": "2026-12-01T11:21:06.944149+00:00",
+      "status": 200,
+      "contentType": "application/octet-stream",
+      "finalUrl": "https://raw.githubusercontent.com/CyahRa/portfolio_Cynthia/main/dist/cv.pdf",
+      "bytes": 792333,
+      "sha256": "095e910e2683e818684986d54092beeff3368243f8e7008bad6ae1d952d0a71a",
+      "valid": true,
+      "detectedType": "application/pdf",
+      "path": "assets/cynthia-rakotoarison-cv.pdf",
+      "gitBlobSha": "b3b7e13c77a6f0a3699189f50e455cd23aca69f0"
+    }
+  ],
+  "method": "Static public JavaScript extraction, with no downloaded code executed. Raster images decoded and resized to at most 1400px; SVG XML checked; CV signature and Git blob SHA checked.",
+  "portraitRoles": [
+    {
+      "path": "assets/portrait-home.webp",
+      "source": "/assets/images/images/sary.jpeg",
+      "evidence": "Rw is referenced in the image within SVG class home-portrait home-portrait-main."
+    },
+    {
+      "path": "assets/portrait-secondary.webp",
+      "source": "/assets/images/images/photo.jpeg",
+      "evidence": "Nw is referenced in the image within SVG class home-portrait home-portrait-secondary."
+    },
+    {
+      "path": "assets/portrait-about.webp",
+      "source": "/assets/image-B2LHNsmk.jpg",
+      "evidence": "R7 about route renders A7 with src:y7."
+    }
+  ],
+  "externalLinks": [
+    {
+      "url": "https://www.figma.com/design/KwOv83GdPCfQG26Dm051Gg/Untitled?node-id=0-1&p=f&t=0NzwkQubwTzNUcYR-0",
+      "kind": "figma",
+      "verification": "Exact source URL; destination not visited"
+    },
+    {
+      "url": "https://www.figma.com/design/PXZKAQipVM8xsUpBj149v7/Untitled?node-id=0-1&p=f&t=ruzi10E6jWoiiZT4-0",
+      "kind": "figma",
+      "verification": "Exact source URL; destination not visited"
+    },
+    {
+      "url": "https://www.figma.com/design/Wla11mPOouuAV8YLzNjMkc/Untitled?node-id=0-1&t=SBQvOZUu3XUs1kn5-1",
+      "kind": "figma",
+      "verification": "Exact source URL; destination not visited"
+    },
+    {
+      "url": "https://www.figma.com/design/HAtptZWNZOAulX9doKOTEP/retailspot?t=VxKtMhLRQ6DwkbCh-0",
+      "kind": "figma",
+      "verification": "Exact source URL; destination not visited"
+    },
+    {
+      "url": "https://www.figma.com/design/NLKyCkeXz1oivVYiUu5d3x/Untitled?node-id=0-1&p=f&t=T1VZuk0gtWSa6Ad1-0",
+      "kind": "figma",
+      "verification": "Exact source URL; destination not visited"
+    },
+    {
+      "url": "https://www.figma.com/design/Q0o2t7SUVDU3TqHtM5P4si/Untitled?t=wXVEgtHjevS8iv2j-1",
+      "kind": "figma",
+      "verification": "Exact source URL; destination not visited"
+    },
+    {
+      "url": "https://www.figma.com/design/GHFRKjevXXr0XlybGbecS1/projet-php?node-id=0-1&p=f&t=VxKtMhLRQ6DwkbCh-0",
+      "kind": "figma",
+      "verification": "Exact source URL; destination not visited"
+    },
+    {
+      "url": "https://invest-mada-express-app.vercel.app/",
+      "kind": "live",
+      "verification": "Exact source URL; destination not visited"
+    },
+    {
+      "url": "https://vote-chi-sepia.vercel.app/",
+      "kind": "live",
+      "verification": "Exact source URL; destination not visited"
+    },
+    {
+      "url": "https://portfolio-eosin-sigma-73.vercel.app/",
+      "kind": "live",
+      "verification": "Exact source URL; destination not visited"
+    },
+    {
+      "url": "https://www.figma.com/design/QMrBMrNApIu9U3QrrxlG05/Untitled?m=auto&t=CzpE9Z8edhXkrF6J-6",
+      "kind": "figma",
+      "verification": "Exact source URL; destination not visited"
+    },
+    {
+      "url": "https://www.facebook.com/cynthia.rakotoarson",
+      "kind": "social",
+      "verification": "Exact source URL; destination not visited"
+    },
+    {
+      "url": "https://www.github.com/CyahRa",
+      "kind": "social",
+      "verification": "Exact source URL; destination not visited"
+    },
+    {
+      "url": "https://www.linkedin.com/in/cynthia-rakotoarison",
+      "kind": "social",
+      "verification": "Exact source URL; destination not visited"
+    }
+  ]
+}

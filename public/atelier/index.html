@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <base href="/atelier/">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eae7df">
+  <meta name="description" content="Le portfolio interactif de Cynthia Rakotoarison. Explorez un atelier 3D, ses projets UX/UI et web, son parcours et ses compétences.">
+  <title>Cynthia Rakotoarison — Atelier interactif</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%232d3b32'/%3E%3Ctext x='15' y='46' font-size='46' font-family='Georgia' font-style='italic' fill='%23eee9de'%3Ea%3C/text%3E%3C/svg%3E">
+  <link rel="license" href="./credits.html">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./portfolio.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+  <main id="world" aria-label="Un appartement en trois dimensions avec un bureau et des projets dans l’ordinateur"></main>
+  <div class="grain" aria-hidden="true"></div>
+  <p id="error-banner" role="status" hidden></p>
+  <noscript>Activez JavaScript pour découvrir cette scène interactive.</noscript>
+  <script type="module" src="./app.js"></script>
+</body></html>
