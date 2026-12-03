@@ -28,3 +28,9 @@ Vite copie la scène et ses médias dans `dist/atelier/`. Le plugin `atelier-pro
 - `public/atelier/portfolio.css` : interface et adaptations mobile.
 
 Voir [la documentation de l’atelier](docs/atelier-3d.md) pour les interactions, les sources et les limites de vérification. Les licences des modèles sont conservées dans `public/atelier/credits.html` et les fichiers de crédits associés.
+
+## L’atelier des idées
+
+La version 3D propose un appartement coloré, une visite à hauteur des yeux et une galerie de projets déployée devant le bureau. Le défilement parcourt les cartes ; les fiches restent accessibles au clavier, et les animations respectent la préférence de réduction des mouvements. L’accueil 3D est également servi en développement avec `npm run dev`.
+
+Contrôle du mode compatible : `node scripts/check-near-plane.mjs`.

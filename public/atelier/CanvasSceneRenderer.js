@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {clipNearPlane} from './clipNearPlane.js';
 
 // A lightweight compatibility renderer: the same geometry and interactions,
 // rasterized with Canvas 2D when the device cannot create a WebGL context.
@@ -37,7 +38,27 @@ export class CanvasSceneRenderer {
         for(let j=group.start;j<group.start+group.count;j+=3){
           const a=index?index.getX(j):j,b=index?index.getX(j+1):j+1,c=index?index.getX(j+2):j+2;
           const ai=a*4,bi=b*4,ci=c*4;
-          if(coords[ai+3]<=.1||coords[bi+3]<=.1||coords[ci+3]<=.1)continue;
+          const near=camera.near+.0001;
+          if(coords[ai+3]<near||coords[bi+3]<near||coords[ci+3]<near){
+            // Interior cameras cross the floor's large triangles. Clipping them
+            // preserves the visible floor instead of dropping the whole surface.
+            if(coords[ai+3]<near&&coords[bi+3]<near&&coords[ci+3]<near)continue;
+            const vertices=[a,b,c].map(id=>{
+              const x=pos.getX(id),y=pos.getY(id),z=pos.getZ(id);
+              return [e[0]*x+e[4]*y+e[8]*z+e[12],e[1]*x+e[5]*y+e[9]*z+e[13],e[2]*x+e[6]*y+e[10]*z+e[14],e[3]*x+e[7]*y+e[11]*z+e[15],uv?uv.getX(id):0,uv?uv.getY(id):0];
+            });
+            const clipped=clipNearPlane(vertices,near);
+            let light=1;
+            if(!material.isMeshBasicMaterial&&normal){this.normal.set((normal.getX(a)+normal.getX(b)+normal.getX(c))/3,(normal.getY(a)+normal.getY(b)+normal.getY(c))/3,(normal.getZ(a)+normal.getZ(b)+normal.getZ(c))/3).applyMatrix3(nm).normalize();light=.62+.38*Math.max(0,this.normal.dot(this.sun));if(material.emissiveIntensity)light=Math.min(1,light+material.emissiveIntensity*.3);}
+            for(let k=1;k<clipped.length-1;k++){
+              const v=[clipped[0],clipped[k],clipped[k+1]],project=v.map(p=>[p[0]/p[3]*w*.5+w*.5,-p[1]/p[3]*h*.5+h*.5,p[2]/p[3]]);
+              const [[ax,ay,za],[bx,by,zb],[cx,cy,zc]]=project,cross=(bx-ax)*(cy-ay)-(by-ay)*(cx-ax);
+              if(material.side!==THREE.DoubleSide&&cross>=0)continue;
+              if(Math.abs(cross)<.05||Math.max(ax,bx,cx)<0||Math.min(ax,bx,cx)>w||Math.max(ay,by,cy)<0||Math.min(ay,by,cy)>h)continue;
+              triangles.push({ax,ay,bx,by,cx,cy,z:(za+zb+zc)/3,material,light,qa:v[0][3],qb:v[1][3],qc:v[2][3],za,zb,zc,uv:uv?[v[0][4],v[0][5],v[1][4],v[1][5],v[2][4],v[2][5]]:null});
+            }
+            continue;
+          }
           const ax=coords[ai],ay=coords[ai+1],bx=coords[bi],by=coords[bi+1],cx=coords[ci],cy=coords[ci+1];
           const cross=(bx-ax)*(cy-ay)-(by-ay)*(cx-ax);
           if(material.side!==THREE.DoubleSide&&cross>=0)continue;

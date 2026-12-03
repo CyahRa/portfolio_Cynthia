@@ -22,5 +22,16 @@ function atelierEntry(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), atelierEntry()],
+  plugins: [react(), atelierEntry(), {
+    name: 'atelier-development-entry',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use((request, _response, next) => {
+        if (request.url === '/' || request.url?.startsWith('/?')) {
+          request.url = '/atelier/index.html'
+        }
+        next()
+      })
+    },
+  }],
 })
