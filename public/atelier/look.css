@@ -1,0 +1,34 @@
+/* Plan de l'appartement et indice du regard libre */
+.look-plan{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 88px);z-index:8;width:124px;padding:10px 10px 8px;border-radius:14px;background:rgba(244,249,251,.84);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#193843;box-shadow:0 8px 28px rgba(25,56,67,.16);font:13px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif}
+.look-plan svg{display:block;width:100%;height:auto}
+.look-plan .p-floor{fill:#fbfaf6;stroke:#193843;stroke-width:.14}
+.look-plan .p-rug{fill:#ecd3c5}
+.look-plan .p-item{fill:#b9cfd8}
+.look-plan .p-zone{cursor:pointer;outline:none}
+.look-plan .p-hit{fill:transparent}
+.look-plan .p-ring{fill:rgba(255,255,255,.55);stroke:#193843;stroke-width:.1}
+.look-plan .p-core{fill:#193843}
+.look-plan .p-zone:hover .p-ring{fill:#fff}
+.look-plan .p-zone.is-current .p-ring{fill:#e8826f;stroke:#e8826f}
+.look-plan .p-zone.is-current .p-core{fill:#fff}
+.look-plan .p-cone{fill:rgba(25,56,67,.22)}
+.look-plan .p-me{fill:#193843;stroke:#fff;stroke-width:.08}
+.look-rooms{display:flex;gap:4px;margin-top:8px}
+.look-rooms button{flex:1;min-width:0;padding:5px 2px;border:1px solid rgba(25,56,67,.28);border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:11px;cursor:pointer}
+.look-rooms button:hover{background:rgba(25,56,67,.08)}
+.look-rooms button.is-current,.look-rooms button[aria-current="true"]{background:#193843;color:#f4f9fb;border-color:#193843}
+.look-rooms button:focus-visible{outline:2px solid #6b4e8a;outline-offset:2px}
+
+.look-hint{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 100px);z-index:8;margin:0;padding:8px 16px;border-radius:999px;background:#193843;color:#f4f9fb;font:13px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;pointer-events:none;opacity:0;transform:translate(-50%,6px);transition:opacity .5s ease,transform .5s ease}
+.look-hint.is-on{opacity:1;transform:translate(-50%,0)}
+
+#world.is-looking canvas{cursor:grabbing!important}
+
+@media (max-width:760px){
+  .look-plan{width:96px;padding:8px 8px 6px;bottom:calc(env(safe-area-inset-bottom,0px) + 80px)}
+  .look-rooms{flex-direction:column;gap:3px}
+  .look-rooms button{font-size:11px;padding:4px 2px}
+}
+@media (prefers-reduced-motion:reduce){
+  .look-hint{transition:none}
+}
