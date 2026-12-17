@@ -16,3 +16,25 @@ body[data-panel] .guide,body[data-panel] .hotspots{visibility:hidden}body[data-p
 @media(max-width:390px){.signature span{display:block;font-size:.6875rem}.signature{gap:9px}.welcome h1{font-size:3.2rem}.guide-body .primary{padding:10px 12px}.gallery-nav .text-button{padding:8px}.gallery-footer h2{font-size:1.3rem}}
 @media(max-height:650px) and (min-width:761px){.welcome h1{font-size:4.2rem}.welcome p{font-size:.9375rem;margin-bottom:18px}.welcome small{margin-top:15px}.gallery-heading h1{font-size:2.6rem}.gallery-heading>.text-button{margin-bottom:10px}.guide{bottom:12px;padding-top:8px}.guide-progress{margin-bottom:3px}}
 @media(prefers-reduced-motion:reduce){.portfolio-dialog{animation:none}}
+
+/* --- Balade libre (17/12/2026) : étiquettes toujours visibles, accès direct
+   mobile, menu au-dessus de l'accueil, scène pleine hauteur --- */
+#explore-menu{z-index:80}
+.welcome{z-index:10}
+.hotspot span{display:block;opacity:.94;font-weight:600;color:#17303c;pointer-events:none}
+.hotspot:hover span,.hotspot:focus-visible span{opacity:1;background:#fff}
+.hotspot:focus-visible{outline:3px solid #8f493e;outline-offset:3px}
+.gallery-footer{background:#f8f6f1f2;color:#17303c}
+.gallery-footer h2,.gallery-heading h1{color:#122b36}
+@media(max-width:760px){
+  .quick-nav{display:flex;position:fixed;left:50%;transform:translateX(-50%);bottom:74px;z-index:40}
+  .quick-nav button{padding:9px 16px;font-size:.8125rem}
+  .welcome{bottom:128px}
+  .welcome h1{font-size:clamp(2.6rem,11vw,3.6rem)}
+  .hotspot span{font-size:.72rem;padding:6px 10px;left:42px}
+  .hotspot.label-left span{left:auto;right:42px}
+  #world{height:100dvh}
+}
+@media(prefers-reduced-motion:reduce){
+  .hotspot.is-guide{animation:none}
+}

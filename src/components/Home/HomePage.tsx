@@ -47,7 +47,7 @@ const HomePage = () => {
           </div>
           <div className="flex home-intro-text">
             <div className="container-text text-base w-2/4 flex flex-col text-gray-700">
-              <p>Créez l'exceptionnel : plongez dans mon univers créatif, <br />un espace où l'imagination s'épanouit et où chaque idée prend vie. <br />Ici, la créativité rencontre la technologie pour donner naissance à des projets innovants et captivants. <br />Je suis ravi de vous accueillir dans cet espace d'inspiration et d'exploration.</p>
+              <p>Designer UX/UI — recherche de stage de 6 mois.</p>
               <h1 className="text-5xl text">Bienvenue !</h1>
             </div>
           </div>
@@ -60,8 +60,8 @@ const HomePage = () => {
 
       <motion.div className="mx-4 relative h-72 home-category-section" initial="hidden" whileInView="visible" viewport={{ once: false, amount: 0.2 }} variants={scrollAnimation}>
         <div className="card-container flex justify-around mt-4 home-category-cards">
-          <div onClick={() => handleCardClick("Developpement")}><Card iconBgColor="#FFD700" icon={FaLaptopCode} title="développement web" description="Les sites que j'ai développé." /></div>
-          <div onClick={() => handleCardClick("UX/UI")}><Card iconBgColor="#41d3bd" icon={IoIosImages} title="Designer UX/UI" description="Les maquettes que j'ai conçu." /></div>
+          <div onClick={() => handleCardClick("Developpement")}><Card iconBgColor="#FFD700" icon={FaLaptopCode} title="développement web" description="Les sites que j’ai développés." /></div>
+          <div onClick={() => handleCardClick("UX/UI")}><Card iconBgColor="#41d3bd" icon={IoIosImages} title="Designer UX/UI" description="Les maquettes que j’ai conçues." /></div>
         </div>
         <SvgBackground />
       </motion.div>
