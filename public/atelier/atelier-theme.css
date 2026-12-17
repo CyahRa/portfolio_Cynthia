@@ -38,3 +38,24 @@ body[data-panel] .guide,body[data-panel] .hotspots{visibility:hidden}body[data-p
 @media(prefers-reduced-motion:reduce){
   .hotspot.is-guide{animation:none}
 }
+
+/* --- Atelier fermé : porte d'entrée (17/12/2026) --- */
+.door-invite{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:30;text-align:center;color:#17303c;background:#f8f6f1e8;backdrop-filter:blur(14px);border:1px solid #fff;border-radius:24px;padding:20px 34px 16px;box-shadow:0 18px 60px #102e3940;pointer-events:auto;max-width:min(440px,calc(100% - 32px))}
+.door-invite h1{font-size:2rem;margin:6px 0 4px;letter-spacing:-.04em}
+.door-invite p{margin:0 0 14px;font-size:.95rem;color:#436573}
+.door-invite small{display:block;margin-top:11px;font-size:.75rem;color:#6b828c}
+.door-button{position:relative;gap:10px;font-size:1rem;padding:14px 30px}
+.knock-dot{width:10px;height:10px;border-radius:50%;background:#edb498;box-shadow:0 0 0 0 #edb49888;animation:knock-pulse 1.8s ease-out infinite}
+@keyframes knock-pulse{0%{box-shadow:0 0 0 0 #edb49888}70%{box-shadow:0 0 0 14px #edb49800}100%{box-shadow:0 0 0 0 #edb49800}}
+.door-invite.is-knocking .door-button{animation:knock-shake .45s ease-in-out 2}
+@keyframes knock-shake{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+body[data-entered=false] .room-footer{display:none}
+@media(max-width:760px){
+  .door-invite{bottom:138px;padding:16px 22px 13px;width:calc(100% - 32px)}
+  .door-invite h1{font-size:1.65rem}
+  .door-button{width:100%;padding:16px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .knock-dot,.door-invite.is-knocking .door-button{animation:none}
+}
+@media print{.door-invite{display:none!important}}
