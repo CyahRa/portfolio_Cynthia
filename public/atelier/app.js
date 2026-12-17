@@ -16,7 +16,7 @@ function text(ctx,str,x,y,size=20,color='#26362e',font='Arial'){ctx.fillStyle=co
 const artworks=projects.map(createArtwork),mockups=artworks.map(a=>a.canvas);
 let renderer;
 try {const surface=document.createElement('canvas'),context=surface.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'});if(!context)throw new Error('WebGL unavailable');renderer=new THREE.WebGLRenderer({canvas:surface,context,antialias:true,alpha:false});} catch(e){renderer=new CanvasSceneRenderer();document.body.dataset.renderMode='compatible';}
-function fallback(e){console.error('Visite indisponible',e);$('error-banner').textContent='La visite n’a pas pu être chargée. Vous pouvez réessayer en actualisant la page.';$('error-banner').hidden=false;}
+function fallback(e){console.error('Visite indisponible',e);$('error-banner').textContent='La visite n’a pas pu être chargée. Tu peux réessayer en actualisant la page.';$('error-banner').hidden=false;}
 if(renderer) start();
 function start(){
   const scene=new THREE.Scene();scene.background=new THREE.Color('#c7dce5');
@@ -122,7 +122,7 @@ function start(){
   const screenMaterial=new THREE.MeshStandardMaterial({map:screenTexture,emissiveMap:screenTexture,emissive:'#ffffff',emissiveIntensity:.65,roughness:.35,metalness:0});
   screenMesh=new THREE.Mesh(new THREE.PlaneGeometry(1.71,.98),screenMaterial);screenMesh.position.set(0,2.35,-1.436);screenMesh.userData.type='screen';computer.add(screenMesh);hitTargets.push(screenMesh);assemble(computer,2.7,1.3,.12);
   function drawScreen(index=-1){
-    sctx.fillStyle='#18362a';sctx.fillRect(0,0,1440,864);text(sctx,'Cynthia.',65,82,42,'#e9eedf','Georgia');text(sctx,'DESIGN & DÉVELOPPEMENT',990,75,18,'#c7d7b9');text(sctx,'Des idées qui prennent vie.',65,190,66,'#eef1e7','Georgia');text(sctx,'Cliquez pour explorer mes réalisations.',68,246,22,'#bbccb5');
+    sctx.fillStyle='#18362a';sctx.fillRect(0,0,1440,864);text(sctx,'Cynthia.',65,82,42,'#e9eedf','Georgia');text(sctx,'DESIGN & DÉVELOPPEMENT',990,75,18,'#c7d7b9');text(sctx,'Des idées qui prennent vie.',65,190,66,'#eef1e7','Georgia');text(sctx,'Clique pour explorer mes réalisations.',68,246,22,'#bbccb5');
     [0,3,5].forEach((i,n)=>{const x=65+n*448,y=n===index?292:312;sctx.fillStyle=palette[i%palette.length];sctx.fillRect(x-5,y-5,416,431);sctx.drawImage(mockups[i],0,90,800,715,x,y,406,340);text(sctx,projects[i].name.split('—')[0].slice(0,23),x+18,y+392,26,'#293c30');});text(sctx,'UX/UI · WEB · EXPÉRIENCES INTERACTIVES',65,815,17,'#b9cbb3');text(sctx,`${projects.length} PROJETS`,1210,815,18,'#b9cbb3');screenTexture.needsUpdate=true;
   }
   drawScreen();
@@ -262,7 +262,7 @@ function start(){
     if(state==='gallery'){if(Math.abs(delta)>5&&performance.now()-lastGalleryWheel>550){cycleProject(delta>0?1:-1);lastGalleryWheel=performance.now();}return;}
     if(state==='room')changeTour(THREE.MathUtils.clamp(delta,-400,400));
   },{passive:false});
-  renderer.domElement.tabIndex=0;renderer.domElement.setAttribute('role','application');renderer.domElement.setAttribute('aria-label','Atelier fermé de Cynthia. Frappez à la porte ou cliquez-la pour entrer, puis baladez-vous librement. Appartement interactif. Faites défiler ou glissez verticalement pour visiter le salon, le coin nuit puis le bureau. Cliquez sur un meuble pour vous en approcher, sur la télévision pour découvrir Cynthia, sur les cadres pour son parcours, sur le lit pour changer la lumière, sur l’ordinateur pour explorer les projets. Le menu Explorer donne accès aux six rubriques. Flèches haut et bas : étape précédente ou suivante. Origine : vue d’ensemble. Fin : bureau. Entrée : projets. Échap : retour.');
+  renderer.domElement.tabIndex=0;renderer.domElement.setAttribute('role','application');renderer.domElement.setAttribute('aria-label','Atelier fermé de Cynthia. Frappe à la porte ou clique-la pour entrer, puis balade-toi librement. Appartement interactif. Fais défiler ou glisse verticalement pour visiter le salon, le coin nuit puis le bureau. Clique sur un meuble pour t’en approcher, sur la télévision pour découvrir Cynthia, sur les cadres pour son parcours, sur le lit pour changer la lumière, sur l’ordinateur pour explorer les projets. Le menu Explorer donne accès aux six rubriques. Flèches haut et bas : étape précédente ou suivante. Origine : vue d’ensemble. Fin : bureau. Entrée : projets. Échap : retour.');
   document.addEventListener('keydown',e=>{
     if(e.ctrlKey||e.metaKey||e.altKey||ui.isOpen||ui.menuOpen||e.target.closest?.('button,a,input,textarea,select'))return;
     if(e.key==='Escape'){if(entryState==='door')return;cancelPending();if(state==='focus'){state='gallery';ui.setView(state);}else if(state==='gallery')backRoom();else{ui.endGuide();goHome();}document.body.dataset.view=state;return;}

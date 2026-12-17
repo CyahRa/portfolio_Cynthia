@@ -59,3 +59,18 @@ body[data-entered=false] .room-footer{display:none}
   .knock-dot,.door-invite.is-knocking .door-button{animation:none}
 }
 @media print{.door-invite{display:none!important}}
+
+/* --- Points rapides recruteur (17/12/2026) --- */
+.gallery-footer .eyebrow{color:#476570}
+.gallery-instruction{color:#436573}
+.gallery-nav .text-button{color:#17303c;background:#fff;border:1px solid #9db4bd;font-weight:600;padding:10px 16px}
+.gallery-nav .text-button:hover{background:#dce9ec}
+.contact-links a{flex-wrap:wrap;overflow-wrap:anywhere;font-size:clamp(1.05rem,2.6vw,1.6rem)}
+.contact-links a span{flex-shrink:0}
+.welcome em{font-family:Arial,Helvetica,sans-serif;font-style:normal;letter-spacing:-.055em}
+@media(max-width:760px){
+  .quick-nav{z-index:60}
+  .door-invite{bottom:152px}
+  .welcome{bottom:142px}
+  .contact-links a{font-size:1.05rem}
+}
