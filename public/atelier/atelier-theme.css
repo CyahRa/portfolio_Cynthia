@@ -104,3 +104,153 @@ body[data-entered=false] .room-footer{display:none}
 .contact-links a{font-size:1.9rem;padding:26px 0}
 .timeline li{padding:18px 0}
 @media(max-width:760px){.door-invite{padding:22px 26px 20px}.door-invite h1{font-size:3rem}.welcome h1{font-size:clamp(3.4rem,13vw,4.6rem)}.gallery-heading h1{font-size:2.8rem}.panel-scroll h1{font-size:2.9rem}.contact-links a{font-size:1.45rem;word-break:break-all}}
+
+/* --- Inspiration antonioscirica.com (17/12/2026) : typo fine, étiquettes
+   manuscrites, pilules sombres, un seul accent (le turquoise de la porte) --- */
+:root{--stage:#12181a;--panel:rgba(16,22,24,.92);--panel-soft:rgba(18,24,26,.78);--paper2:#f2efe9;--muted2:#aebbbd;--line2:rgba(242,239,233,.16);--turq:#276b76;--turq-light:#63c7d1}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:300}
+h1,h2,h3{font-family:inherit;font-weight:200;letter-spacing:.01em}
+button,a{font-weight:300}
+button:focus-visible,a:focus-visible{outline:2px solid var(--turq-light);outline-offset:3px}
+.eyebrow{font-size:.68rem;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--turq-light)}
+.primary{background:var(--turq);border:1px solid var(--turq);color:#fff;border-radius:999px;font-weight:400;letter-spacing:.02em}
+.primary:hover{background:#31828f;border-color:#31828f}
+.text-button{border-radius:999px;font-weight:300}
+.icon-button{background:var(--panel-soft);border:1px solid var(--line2);color:var(--paper2);backdrop-filter:blur(10px)}
+
+/* HUD : signature + navigation en pilule sombre */
+.signature{background:var(--panel-soft);border:1px solid var(--line2);border-radius:999px;padding:7px 18px 7px 14px;color:var(--paper2);backdrop-filter:blur(12px)}
+.signature b{font-family:Caveat,"Segoe Print",cursive;font-style:normal;font-weight:500;font-size:1.7rem;letter-spacing:0;color:var(--turq-light);line-height:1}
+.signature span{font-size:.82rem;font-weight:300;letter-spacing:.02em}
+.signature small{font-size:.6rem;letter-spacing:.18em;color:var(--muted2)}
+.quick-nav{background:var(--panel-soft);border:1px solid var(--line2);box-shadow:none;padding:4px}
+.quick-nav button{color:var(--paper2);font-size:.85rem;font-weight:300;letter-spacing:.03em;padding:9px 20px}
+.quick-nav button:hover{background:rgba(99,199,209,.16);color:#fff}
+.quiet-button,.menu-toggle{background:var(--panel-soft);border:1px solid var(--line2);color:var(--paper2);border-radius:999px;font-size:.85rem;backdrop-filter:blur(12px)}
+.quiet-button:hover,.menu-toggle:hover{background:rgba(18,24,26,.92)}
+.loading-note{background:var(--panel-soft);border:1px solid var(--line2);color:var(--paper2);border-radius:999px}
+.loading-line{background:rgba(242,239,233,.18)}
+.loading-line i{background:var(--turq-light)}
+
+/* Porte + accueil : carte sombre, titre discret et fin */
+.door-invite{background:var(--panel-soft);border:1px solid var(--line2);color:var(--paper2);border-radius:28px;padding:26px 40px 22px;box-shadow:0 18px 60px rgba(10,16,18,.35)}
+.door-invite h1{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:200;letter-spacing:.02em;margin:0}
+.door-invite .door-role{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--turq-light);margin:10px 0 4px}
+.door-invite .door-stage{font-size:.85rem;color:var(--muted2);margin:0 0 18px}
+.door-button{font-size:.92rem;padding:13px 28px}
+.knock-dot{background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.5)}
+@keyframes knock-pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.45)}70%{box-shadow:0 0 0 13px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.welcome{background:var(--panel-soft);border:1px solid var(--line2);border-radius:28px;padding:28px 34px;color:var(--paper2);backdrop-filter:blur(14px);max-width:400px}
+.welcome:before{display:none}
+.welcome h1{font-size:clamp(2rem,4.2vw,3rem);font-weight:200;line-height:1.12;margin:0 0 14px}
+.welcome em{font-family:inherit;font-style:normal;font-weight:200;color:var(--turq-light);letter-spacing:.01em}
+.welcome p{font-size:.95rem;color:var(--muted2);margin-bottom:22px}
+.welcome .text-button{color:var(--paper2);border:1px solid var(--line2);padding:12px 20px}
+.welcome .text-button:hover{background:rgba(99,199,209,.14)}
+
+/* Étiquettes d'objets : manuscrites, inclinées, soulignées à la main */
+.hotspot{width:30px;height:30px;background:var(--panel-soft);border:1px solid var(--line2);box-shadow:0 4px 14px rgba(10,16,18,.3);color:var(--paper2)}
+.hotspot i{font-size:14px;font-style:normal;font-weight:300}
+.hotspot span{left:40px;background:transparent;box-shadow:none;padding:2px 4px;font-family:Caveat,"Segoe Print","Comic Sans MS",cursive;font-size:1.25rem;font-weight:500;color:#17303c;letter-spacing:.01em;transform:rotate(-3deg);text-shadow:0 1px 0 rgba(248,246,241,.9),0 0 12px rgba(248,246,241,.85);border-bottom:2px solid var(--turq);border-radius:0 0 60% 40%/0 0 4px 4px}
+.hotspot.label-left span{right:40px;transform:rotate(2.5deg)}
+.hotspot[data-hotspot=about] span{transform:rotate(2deg)}
+.hotspot[data-hotspot=projects] span{transform:rotate(-4deg)}
+.hotspot[data-hotspot=cv] span{transform:rotate(-2deg)}
+.hotspot[data-hotspot=contact] span{transform:rotate(3deg)}
+.hotspot:hover span,.hotspot:focus-visible span{background:transparent;color:var(--turq)}
+.hotspot.is-guide{background:var(--turq);border-color:var(--turq-light)}
+.hotspot.is-visited{background:rgba(39,107,118,.85)}
+.hotspot[data-hotspot]{border:1px solid var(--line2)}
+.hotspot:focus-visible{outline:2px solid var(--turq-light)}
+
+/* Menu, guide, pied de pièce : panneaux sombres, texte fin */
+#explore-menu{background:var(--panel);border:1px solid var(--line2);border-radius:24px;color:var(--paper2)}
+#explore-menu h2{font-size:1.35rem;font-weight:200;margin:0 0 10px}
+#explore-menu>button{color:var(--paper2);font-size:.95rem;font-weight:300;padding:13px 6px;border-color:var(--line2)}
+#explore-menu>button:hover{background:rgba(99,199,209,.12)}
+#explore-menu i{color:var(--turq-light);font-size:1rem}
+#explore-menu small,#explore-menu>a{color:var(--muted2);font-size:.78rem}
+.guide{background:var(--panel);border:1px solid var(--line2);color:var(--paper2);border-radius:24px}
+.guide-body h2{font-size:1.3rem;font-weight:200}
+.guide-body p{color:var(--muted2)}
+.guide-progress span{background:rgba(242,239,233,.2)}
+.guide-progress button[aria-current=step] span,.guide-progress .complete span{background:var(--turq-light)}
+.guide-top .text-button,.guide-bottom .text-button{color:var(--paper2)}
+.guide-bottom{border-color:var(--line2)}
+.guide-bottom>span{color:var(--muted2)}
+.room-footer>span,.room-footer .text-button{background:var(--panel-soft);border:1px solid var(--line2);color:var(--paper2);border-radius:999px;font-size:.82rem;backdrop-filter:blur(10px)}
+.room-footer>span:before{color:var(--turq-light)}
+
+/* Galerie projets */
+.gallery-heading h1{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:200;color:#17303c;text-shadow:none;margin:4px 0 16px}
+.gallery-heading>.text-button{background:var(--panel-soft);border:1px solid var(--line2);color:var(--paper2);font-size:.85rem}
+.filters button{background:var(--panel-soft);border:1px solid var(--line2);color:var(--paper2);font-size:.85rem;font-weight:300;border-radius:999px}
+.filters [aria-pressed=true]{background:var(--turq);border-color:var(--turq);color:#fff}
+.gallery-footer{background:var(--panel-soft);border:1px solid var(--line2);color:var(--paper2);border-radius:24px;backdrop-filter:blur(14px)}
+.gallery-footer h2{font-size:1.3rem;font-weight:200;color:var(--paper2)}
+.gallery-footer .eyebrow{color:var(--turq-light)}
+.gallery-instruction{color:var(--muted2)}
+.gallery-nav .text-button{background:transparent;border:1px solid var(--line2);color:var(--paper2);font-weight:300;border-radius:999px}
+.gallery-nav .text-button:hover{background:rgba(99,199,209,.14)}
+.gallery-nav .primary{background:var(--turq);border-color:var(--turq);color:#fff}
+
+/* Panneaux : fond sombre translucide, bordures fines, boutons pilule */
+.portfolio-dialog{background:var(--panel);border:1px solid var(--line2);color:var(--paper2);border-radius:24px;backdrop-filter:blur(16px)}
+.portfolio-dialog::backdrop{background:rgba(10,16,18,.45)}
+.panel-top,.panel-footer{border-color:var(--line2)}
+.panel-top .eyebrow{color:var(--muted2)}
+.panel-close{color:var(--paper2);font-weight:300}
+.panel-close span{font-weight:200}
+.panel-scroll h1{font-size:clamp(1.9rem,3.6vw,2.8rem);font-weight:200;line-height:1.15;margin:10px 0 18px}
+.panel-scroll h2{font-size:1.3rem;font-weight:300}
+.panel-scroll h3{font-weight:300}
+.panel-scroll p{font-size:.98rem;color:#d8dcda}
+.panel-scroll .lead{font-size:1.02rem;color:var(--muted2);line-height:1.7}
+.panel-footer .text-button{color:var(--paper2);border:1px solid var(--line2);padding:11px 20px}
+.panel-footer .text-button:hover{background:rgba(99,199,209,.14)}
+.portrait,.photo-strip img,.project-visual,.project-grid img{border-radius:14px}
+.project-visual{background:rgba(242,239,233,.06)}
+.project-copy h1{font-size:clamp(1.7rem,3vw,2.3rem)}
+.project-grid h2{font-size:1.05rem;font-weight:300;color:var(--paper2)}
+.project-grid button{border-color:var(--line2);color:var(--paper2)}
+.project-grid img{background:rgba(242,239,233,.06)}
+.project-grid .eyebrow{color:var(--muted2)}
+.awards section,.awards section:nth-child(2){background:rgba(242,239,233,.05);border:1px solid var(--line2);border-radius:16px}
+.skills>span,.tag{background:transparent;border:1px solid var(--line2);border-radius:999px;color:var(--paper2);font-size:.85rem;font-weight:300}
+.timeline li{border-color:var(--line2)}
+.timeline>li>span{font-family:Caveat,"Segoe Print",cursive;font-size:1.5rem;color:var(--turq-light)}
+.timeline p{color:var(--muted2)}
+.cv-points{font-size:1.05rem;font-weight:300;line-height:2.2;margin:26px 0 34px}
+.contact-links a{font-size:1.25rem;font-weight:200;letter-spacing:.01em;padding:20px 0;border-color:var(--line2);color:var(--paper2)}
+.contact-links a:hover{color:var(--turq-light)}
+.contact-links a span{color:var(--muted2)}
+.portrait-wrap>span,.contact-signature{font-family:Caveat,"Segoe Print",cursive;color:var(--turq-light)}
+.tv-remote{background:var(--panel-soft);border-color:var(--line2)}
+.tv-remote button{color:var(--paper2);font-weight:300}
+.tv-remote button:focus-visible{outline-color:var(--turq-light)}
+
+@media(max-width:760px){
+  .signature{padding:6px 14px 6px 11px}
+  .signature b{font-size:1.45rem}
+  .signature span{font-size:.75rem}
+  .door-invite{padding:20px 24px 18px}
+  .door-invite h1{font-size:1.9rem}
+  .welcome{padding:22px 24px;max-width:calc(100% - 48px)}
+  .welcome h1{font-size:2rem}
+  .welcome p{font-size:.9rem}
+  .hotspot{width:28px;height:28px}
+  .hotspot span{left:36px;font-size:1.1rem;padding:1px 3px}
+  .hotspot.label-left span{right:36px}
+  .quick-nav button{padding:9px 16px;font-size:.82rem}
+  .gallery-heading h1{font-size:1.9rem}
+  .gallery-footer h2{font-size:1.2rem}
+  .panel-scroll h1{font-size:1.9rem}
+  .contact-links a{font-size:1.1rem}
+  #explore-menu h2{font-size:1.25rem}
+  .guide-body h2{font-size:1.2rem}
+}
+@media print{
+  .portfolio-dialog{background:#fff;color:#17303c;border:0}
+  .panel-scroll p,.panel-scroll .lead{color:#17303c}
+  .contact-links a,.project-grid h2{color:#17303c}
+}
