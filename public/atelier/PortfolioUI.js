@@ -63,16 +63,27 @@ export class PortfolioUI{
  openProject(i){const p=this.data.projects[i];this.setSelected(i);const line=p.description.split(/(?<=[.!?])\s/)[0];this.showPanel('project','PROJETS',`<div class="project-detail"><div class="project-visual"><img src="${assetURL(p.image)}" alt="Aperçu du projet ${esc(p.title)}"></div><div class="project-copy"><p class="eyebrow">${esc(p.categories[0]||'')}</p><h1 id="panel-title">${esc(p.title)}</h1><p class="lead">${esc(line)}</p><a class="primary external-project" href="${esc(safeURL(p.link))}" target="_blank" rel="noopener noreferrer">${p.linkType==='figma'?'Figma ↗':'Site ↗'}</a></div></div>`);}
  openList(){this.showPanel('list','PROJETS',`<h1 id="panel-title">Projets</h1><div class="project-grid">${this.indices.map(i=>{const p=this.data.projects[i];return`<button data-project="${i}"><img src="${assetURL(p.image)}" alt="" loading="lazy"><h2>${esc(p.title)}</h2><span class="eyebrow">${esc(p.categories[0]||'')}</span></button>`;}).join('')}</div>`);}
  showPanel(kind,label,html){document.body.dataset.panel=kind;const open=this.isOpen;if(!open)this.returnFocus=document.activeElement;this.panelKind=kind;this.dialog.dataset.kind=kind;this.$('#panel-object').textContent=label;this.panel.innerHTML=html;this.$('.panel-footer [data-action="next"]').hidden=this.guide<0;this.$('.panel-footer [data-action="next"]').textContent=this.guide===5?'Fin':'Suite ›';if(!open)this.dialog.showModal();this.$('.panel-scroll').scrollTop=0;this.$('.panel-close').focus();}
- chapters(){const mk=(title,line)=>({title,lines:[line],text:line});return[
-  mk('Cynthia','Designer UX/UI'),
-  mk('Parcours','Paris 8 · Freelance'),
-  mk('Outils','Figma · React · Recherche UX'),
-  mk('Projets',`${this.data.projects.length} projets → PC`),
-  mk('Stage','6 mois · fév. 2027 · Paris')
+ chapters(){const shot=(src,caption,contain=false,fy)=>({src,caption,contain,fy});return[
+  {kind:'title',title:'Cynthia',text:'Designer UX/UI',big:'Cynthia',small:'DESIGNER UX/UI',duration:5200,shots:[shot('assets/portrait-home.webp',null,false,0)]},
+  {title:'Parcours',text:'Madagascar, hackathons, Paris 8',duration:12800,shots:[
+    shot('assets/gallery-04.webp','Hackathon · 2022'),
+    shot('assets/gallery-02.webp','1er prix 🏆'),
+    shot('assets/gallery-01.webp','Frontend Awards · 2023'),
+    shot('assets/portrait-about.webp','Master 2 · Paris 8',false,.08)]},
+  {title:'Métier',text:'Freelance UX/UI, Figma, React',duration:8600,shots:[
+    shot('assets/portrait-secondary.webp','Freelance UX/UI',false,.05),
+    shot('assets/project-04-1.webp','RetailSpot · Refonte',true),
+    shot('assets/project-05-1.webp','Figma · React · Recherche UX',true)]},
+  {title:'Projets',text:'F1nity, Conectim, IINB, SDR',duration:12800,shots:[
+    shot('assets/project-06-1.webp','F1nity · Formule 1',true),
+    shot('assets/project-05-1.webp','Conectim · Sport',true),
+    shot('assets/project-01-1.webp','IINB · Immobilier Nosy Be',true),
+    shot('assets/project-03-1.webp','SDR · Rencontre',true)]},
+  {kind:'end',title:'Stage',text:'Stage 6 mois, février 2027, Paris',big:'Stage 6 mois',small:'FÉVRIER 2027 · PARIS',contact:'cynthiarakotoarison98@gmail.com',duration:7600,shots:[shot('assets/portrait-home.webp',null,false,0)]}
  ];}
  startDocumentary(reduced,onChapter){this.docChapters=this.chapters();this.docReduced=reduced;this.onChapter=onChapter;this.docPaused=reduced;this.$('.tv-remote').hidden=false;this.$('.room-footer').hidden=true;this.$('.guide').hidden=true;this.hideWelcome();document.body.dataset.seated='true';this.showChapter(0);this.$('[data-action="doc-quit"]').focus();}
  stopDocumentary(){clearInterval(this.docTimer);this.docTimer=null;this.$('.tv-remote').hidden=true;delete document.body.dataset.seated;if(this.view==='room'&&this.guide<0)this.$('.room-footer').hidden=false;}
- showChapter(i){if(!this.docChapters)return;this.docIndex=Math.max(0,Math.min(this.docChapters.length-1,i));const c=this.docChapters[this.docIndex],total=this.docChapters.length;this.$('[data-action="doc-prev"]').disabled=this.docIndex===0;this.$('[data-action="doc-next"]').disabled=this.docIndex===total-1;const pause=this.$('[data-action="doc-pause"]'),replay=this.docPaused&&this.docIndex===total-1;pause.hidden=this.docReduced;this.$('#doc-pause-icon').textContent=replay?'↺':this.docPaused?'▶':'❚❚';pause.setAttribute('aria-label',replay?'Rejouer le documentaire':this.docPaused?'Reprendre':'Pause');pause.title=replay?'Rejouer':this.docPaused?'Reprendre':'Pause';this.announce(`Chapitre ${this.docIndex+1} sur ${total} : ${c.title}. ${c.text}`);this.docElapsed=0;const draw=progress=>this.onChapter?.(this.docIndex,c,{progress,paused:this.docPaused,reduced:this.docReduced,total});draw(this.docReduced?1:0);clearInterval(this.docTimer);if(!this.docReduced&&!this.docPaused)this.docTimer=setInterval(()=>{this.docElapsed+=100;draw(Math.min(1,this.docElapsed/6500));if(this.docElapsed>=6500){if(this.docIndex<total-1)this.showChapter(this.docIndex+1);else{this.docPaused=true;this.showChapter(this.docIndex);}}},100);}
- toggleDocPause(){if(this.docPaused&&this.docIndex===this.docChapters.length-1){this.docPaused=false;this.showChapter(0);return;}this.docPaused=!this.docPaused;this.showChapter(this.docIndex);}
+ showChapter(i,keepElapsed=false){if(!this.docChapters)return;this.docIndex=Math.max(0,Math.min(this.docChapters.length-1,i));const c=this.docChapters[this.docIndex],total=this.docChapters.length,duration=c.duration||6500;this.$('[data-action="doc-prev"]').disabled=this.docIndex===0;this.$('[data-action="doc-next"]').disabled=this.docIndex===total-1;const pause=this.$('[data-action="doc-pause"]'),replay=this.docPaused&&this.docIndex===total-1&&this.docElapsed>=duration;pause.hidden=this.docReduced;this.$('#doc-pause-icon').textContent=replay?'↺':this.docPaused?'▶':'❚❚';pause.setAttribute('aria-label',replay?'Rejouer le film':this.docPaused?'Reprendre':'Pause');pause.title=replay?'Rejouer':this.docPaused?'Reprendre':'Pause';if(!keepElapsed){this.docElapsed=0;this.announce(`Séquence ${this.docIndex+1} sur ${total} : ${c.title}. ${c.text}`);}const draw=()=>this.onChapter?.(this.docIndex,c,{progress:Math.min(1,this.docElapsed/duration),paused:this.docPaused,reduced:this.docReduced,total});draw();clearInterval(this.docTimer);if(!this.docReduced&&!this.docPaused)this.docTimer=setInterval(()=>{this.docElapsed+=40;draw();if(this.docElapsed>=duration){if(this.docIndex<total-1)this.showChapter(this.docIndex+1);else{this.docPaused=true;this.showChapter(this.docIndex,true);}}},40);}
+ toggleDocPause(){const c=this.docChapters[this.docIndex];if(this.docPaused&&this.docIndex===this.docChapters.length-1&&this.docElapsed>=(c.duration||6500)){this.docPaused=false;this.showChapter(0);return;}this.docPaused=!this.docPaused;this.showChapter(this.docIndex,true);}
  dismiss(notify=true){if(!this.isOpen)return;const kind=this.panelKind;this.dialog.close();delete document.body.dataset.panel;if(notify)this.actions.dismiss(kind);if(kind==='project'&&notify&&this.guide<0){this.openList();return;}if(this.returnFocus?.isConnected&&this.returnFocus.getClientRects().length)this.returnFocus.focus();}
 }

@@ -46,7 +46,7 @@ function start(){
   function previewSection(id){cancelPending();ensureInside();ui.dismiss(false);backRoom();ui.hideWelcome();tour.focusObject(id);document.body.dataset.activeSection=id;}
   function navigateSection(id){if(id==='about'){sitDown();return;}standUp(false);previewSection(id);pendingOpen=setTimeout(()=>{if(id==='projects')openGallery();else ui.openSection(id);},reduced?0:1250);}
   function sitDown(){cancelPending();ensureInside();ui.dismiss(false);ui.endGuide();backRoom();ui.hideWelcome();tour.focus('salon');seated=true;ui.startDocumentary(reduced,(i,c,state)=>drawTVChapter(i,c,state));ui.announce('Assieds-toi, le documentaire commence.');}
-  function standUp(announce){if(!seated)return;seated=false;ui.stopDocumentary();drawTV(0);tour.focus('salon');if(announce)ui.announce('Debout. Continue à explorer librement.');}
+  function standUp(announce){if(!seated)return;seated=false;ui.stopDocumentary();drawIdleTV(tvTime);tour.focus('salon');if(announce)ui.announce('Debout. Continue à explorer librement.');}
   function goHome(){cancelPending();standUp(false);ensureInside();ui.dismiss(false);backRoom();tour.focus('overview');ui.showWelcome();}
   function toggleLight(){night=!night;document.body.dataset.theme=night?'night':'day';ui.setLight(night);}
   function cycleProject(direction){keyboardSelection=true;hovered=null;pointer.set(9,9);const at=activeIndices.indexOf(focusIndex);focusIndex=activeIndices[(at+direction+activeIndices.length)%activeIndices.length];ui.setSelected(focusIndex);}
@@ -152,13 +152,106 @@ function start(){
     const shadow=new THREE.Mesh(new THREE.PlaneGeometry(size.x+.24,size.z+.24),shadowMaterial);shadow.rotation.x=-Math.PI/2;shadow.position.set(center.x,.002,center.z);shadow.userData.decorative=true;model.add(shadow);
   }
   function tagModel(model,type,zone,section){model.traverse(o=>{if(!o.isMesh||o.userData.decorative)return;o.userData={...o.userData,type,zone,section};hitTargets.push(o);for(const m of(Array.isArray(o.material)?o.material:[o.material]))materialActions.set(m,{type,zone});});}
+  /* --- Télé-film : photos plein écran, fondu enchaîné, Ken Burns, titres façon générique --- */
   const tvCanvas=canvas(1440,800),tvContext=tvCanvas.getContext('2d');tvContext.scale(2,2);const tvTexture=tex(tvCanvas);tvTexture.anisotropy=8;
   const tvMaterial=new THREE.MeshStandardMaterial({map:tvTexture,emissiveMap:tvTexture,emissive:'#ffffff',emissiveIntensity:.95,roughness:.26});
   const tvGlow=new THREE.PointLight('#9bcbbd',.5,5,2);tvGlow.position.set(-3.25,2.0,1.45);scene.add(tvGlow);
-  const portraitImage=new Image();portraitImage.src=assetURL(portfolio.profile.portrait);portraitImage.decode().then(()=>drawTV(0)).catch(()=>{});
-  function drawTV(time){const c=tvContext;c.fillStyle='#153729';c.fillRect(0,0,720,400);if(portraitImage.complete&&portraitImage.naturalWidth)drawImageFit(c,portraitImage,455,0,265,400,true);text(c,'Cynthia.',32,190,88,'#edf0de','Georgia');text(c,'Designer UX/UI',36,252,30,'#c1d3b3');tvTexture.needsUpdate=true;}
-  drawTV(0);
-  function drawTVChapter(i,c,state={}){const ctx=tvContext,total=state.total||5;ctx.fillStyle='#153729';ctx.fillRect(0,0,720,400);if(i===0&&portraitImage.complete&&portraitImage.naturalWidth)drawImageFit(ctx,portraitImage,512,0,208,400,true);ctx.fillStyle='#df8065';ctx.fillRect(0,0,10,400);text(ctx,`${String(i+1).padStart(2,'0')} / ${String(total).padStart(2,'0')}`,42,58,17,'#c1d3b3');text(ctx,c.title,38,196,84,'#edf0de','Georgia');ctx.fillStyle='#c1d3b3';ctx.font='600 34px Arial';c.lines.forEach((line,j)=>ctx.fillText(line,42,268+j*48));const bw=636,bx=42,by=362;ctx.fillStyle='rgba(237,240,222,.25)';ctx.fillRect(bx,by,bw,5);ctx.fillStyle='#df8065';ctx.fillRect(bx,by,bw*((i+(state.progress??0))/total),5);for(let j=0;j<total;j++){ctx.beginPath();ctx.arc(bx+bw*(j+.5)/total,by+2.5,5,0,7);ctx.fillStyle=j<=i?'#edf0de':'rgba(237,240,222,.35)';ctx.fill();}if(state.paused&&!state.reduced)text(ctx,i===total-1?'↺':'❚❚',668,58,26,'#edf0de');tvTexture.needsUpdate=true;}
+  const TW=720,TH=400;
+  const filmImages=new Map();
+  function filmImage(path){if(!filmImages.has(path)){const img=new Image();img.src=assetURL(path);img.decode().then(()=>{if(reduced&&!seated)drawIdleTV(0);}).catch(()=>{});filmImages.set(path,img);}return filmImages.get(path);}
+  // Préchargement : portraits, photos hackathon/awards, captures projets.
+  const idlePhotos=['assets/portrait-home.webp','assets/gallery-01.webp','assets/gallery-02.webp','assets/gallery-03.webp','assets/gallery-04.webp','assets/portrait-about.webp','assets/project-04-1.webp','assets/project-06-1.webp','assets/portrait-secondary.webp'];
+  [...idlePhotos,...portfolio.projects.map(p=>p.image)].forEach(filmImage);
+  const clamp01=v=>Math.max(0,Math.min(1,v));
+  const fadeInOut=(t,a=.12,b=.88)=>clamp01(Math.min(t/a,(1-t)/(1-b)));
+  // Photo plein écran (cover), zoom lent + léger panoramique, point focal haut pour garder les visages.
+  function drawPhotoCover(ctx,img,t,seed=0,alpha=1,fy=.22){
+    if(!img||!img.complete||!img.naturalWidth)return false;
+    const zoom=1.06+.09*t,scale=Math.max(TW/img.naturalWidth,TH/img.naturalHeight)*zoom;
+    const w=img.naturalWidth*scale,h=img.naturalHeight*scale;
+    const panX=(seed%2?1:-1)*(t-.5)*Math.min(26,(w-TW)/2),panY=(t-.5)*Math.min(14,Math.max(0,(h-TH)/2));
+    const x=(TW-w)/2+panX,y=Math.min(0,(TH-h)*fy)+panY;
+    ctx.save();ctx.globalAlpha=alpha;ctx.drawImage(img,x,y,w,h);ctx.restore();return true;
+  }
+  // Capture projet : fond flouté plein écran + image nette contenue, comme un plan de film.
+  function drawShotContain(ctx,img,t,alpha=1){
+    if(!img||!img.complete||!img.naturalWidth)return false;
+    ctx.save();ctx.globalAlpha=alpha;
+    ctx.filter='blur(18px) brightness(.55)';const bs=Math.max(TW/img.naturalWidth,TH/img.naturalHeight)*1.15;
+    ctx.drawImage(img,(TW-img.naturalWidth*bs)/2,(TH-img.naturalHeight*bs)/2,img.naturalWidth*bs,img.naturalHeight*bs);
+    ctx.filter='none';const s=Math.min((TW-90)/img.naturalWidth,(TH-56)/img.naturalHeight)*(1+.03*t);
+    const w=img.naturalWidth*s,h=img.naturalHeight*s;
+    ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=26;ctx.shadowOffsetY=8;
+    ctx.drawImage(img,(TW-w)/2,(TH-h)/2-8,w,h);ctx.restore();return true;
+  }
+  function drawShot(ctx,shot,t,seed,alpha){
+    const img=filmImage(shot.src);
+    return shot.contain?drawShotContain(ctx,img,t,alpha):drawPhotoCover(ctx,img,t,seed,alpha,shot.fy??.22);
+  }
+  // Séquence de plans : fondu enchaîné entre photos, sous-titre en bas façon générique.
+  function drawSequence(ctx,shots,progress,seedBase=0){
+    ctx.fillStyle='#0d1f18';ctx.fillRect(0,0,TW,TH);
+    const n=shots.length,pos=clamp01(progress)*n,idx=Math.min(n-1,Math.floor(pos)),local=pos-idx;
+    const fade=.22; // part du plan consacrée au fondu
+    drawShot(ctx,shots[idx],local,seedBase+idx,1);
+    if(idx>0&&local<fade)drawShot(ctx,shots[idx-1],1,seedBase+idx-1,1-local/fade);
+    // Voile bas pour le sous-titre
+    const grad=ctx.createLinearGradient(0,TH-130,0,TH);grad.addColorStop(0,'rgba(8,20,15,0)');grad.addColorStop(1,'rgba(8,20,15,.72)');
+    ctx.fillStyle=grad;ctx.fillRect(0,TH-130,TW,130);
+    const caption=shots[idx].caption;
+    if(caption){
+      const a=fadeInOut(local,.10,.94);
+      ctx.save();ctx.globalAlpha=a;ctx.textAlign='left';
+      ctx.fillStyle='#df8065';ctx.fillRect(38,TH-64,34,4);
+      ctx.fillStyle='#f4f1e2';ctx.font='600 31px Arial';ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=10;
+      ctx.fillText(caption,38,TH-26);ctx.restore();
+    }
+  }
+  function drawTitleCard(ctx,progress,big,small,photo){
+    ctx.fillStyle='#0d1f18';ctx.fillRect(0,0,TW,TH);
+    drawPhotoCover(ctx,filmImage(photo),progress,1,1,0);
+    ctx.fillStyle=`rgba(8,22,16,${.34+.26*clamp01(progress*2)})`;ctx.fillRect(0,0,TW,TH);
+    const a=clamp01(progress/.22),rise=(1-a)*16;
+    ctx.save();ctx.globalAlpha=a;ctx.textAlign='center';
+    ctx.fillStyle='#f4f1e2';ctx.font='92px Georgia';ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=18;
+    ctx.fillText(big,TW/2,TH/2+18+rise);
+    ctx.font='600 25px Arial';ctx.fillStyle='#e8c9a8';
+    ctx.fillText(small.split('').join('  '),TW/2,TH/2+66+rise);
+    ctx.restore();ctx.textAlign='left';
+  }
+  // Au repos : défilement de photos en boucle, comme avant.
+  function drawIdleTV(time){
+    const ctx=tvContext,per=4.2,n=idlePhotos.length;
+    if(reduced){drawSequence(ctx,[{src:idlePhotos[0],fy:0,caption:'Cynthia · Designer UX/UI'}],.5);tvTexture.needsUpdate=true;return;}
+    const pos=(time/per)%n,idx=Math.floor(pos),local=pos-idx;
+    drawSequence(ctx,idlePhotos.map(src=>({src,fy:src.includes('portrait-home')?0:src.includes('portrait')?.08:.22})),(idx+local)/n);
+    ctx.save();ctx.globalAlpha=.92;ctx.fillStyle='#f4f1e2';ctx.font='600 21px Arial';ctx.shadowColor='rgba(0,0,0,.65)';ctx.shadowBlur=8;
+    ctx.fillText('Cynthia · Designer UX/UI',38,TH-26);ctx.restore();
+    tvTexture.needsUpdate=true;
+  }
+  drawIdleTV(0);
+  // Assis : le film, séquence par séquence (piloté par la télécommande).
+  function drawTVChapter(i,c,state={}){
+    const ctx=tvContext,total=state.total||5,progress=state.progress??0;
+    if(c.kind==='title')drawTitleCard(ctx,progress,c.big,c.small,c.shots[0].src);
+    else if(c.kind==='end'){
+      drawSequence(ctx,c.shots,progress,i*7);
+      ctx.fillStyle='rgba(8,22,16,.38)';ctx.fillRect(0,0,TW,TH);
+      const a=clamp01(progress/.25);ctx.save();ctx.globalAlpha=a;ctx.textAlign='center';
+      ctx.fillStyle='#f4f1e2';ctx.font='64px Georgia';ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=16;
+      ctx.fillText(c.big,TW/2,TH/2-6);
+      ctx.font='600 27px Arial';ctx.fillStyle='#e8c9a8';ctx.fillText(c.small,TW/2,TH/2+42);
+      ctx.font='21px Arial';ctx.fillStyle='#f4f1e2';ctx.fillText(c.contact,TW/2,TH/2+86);
+      ctx.restore();ctx.textAlign='left';
+    }
+    else drawSequence(ctx,c.shots,progress,i*7);
+    // Progression discrète, dans l'écran
+    const bw=TW-76,bx=38,by=TH-12;
+    ctx.fillStyle='rgba(244,241,226,.28)';ctx.fillRect(bx,by,bw,3);
+    ctx.fillStyle='#df8065';ctx.fillRect(bx,by,bw*((i+progress)/total),3);
+    if(state.paused&&!state.reduced)text(ctx,i===total-1?'↺':'❚❚',TW-52,48,24,'#f4f1e2');
+    tvTexture.needsUpdate=true;
+  }
   tagModel(books,'section','bureau','skills');
   for(const [j,label] of ['PARCOURS','CHALLENGES'].entries()){
     const frame=group(.95+j*1.77,2.56,-4.30),c=canvas(480,650),ctx=c.getContext('2d');ctx.fillStyle=j?'#e7bd77':'#a9c5cb';ctx.fillRect(0,0,480,650);text(ctx,label,30,62,24,'#304936');text(ctx,j?'Créer.':'Grandir.',30,168,62,'#304936','Georgia');ctx.strokeStyle=j?'#9b615c':'#5d8494';ctx.lineWidth=5;for(let i=0;i<10;i++){ctx.beginPath();for(let x=45;x<440;x+=3){const y=370+Math.sin(x*.017+i*.13)*70+i*11;ctx.lineTo(x,y);}ctx.stroke();}text(ctx,j?'RENCONTRES & EXPÉRIENCES':'MADAGASCAR · MULTIMÉDIA',30,610,15);box(1.28,1.73,.045,black,0,0,0,frame);const art=new THREE.Mesh(new THREE.PlaneGeometry(1.20,1.65),new THREE.MeshBasicMaterial({map:tex(c)}));art.position.z=.026;frame.add(art);tagModel(frame,'section','chambre','parcours');assemble(frame,2.8+j*.25,.5,.04);
@@ -344,7 +437,7 @@ function start(){
     if(entryDrive){camera.position.copy(camPos);renderLook.copy(look);}
     else{camera.position.lerp(camPos,reduced?1:1-Math.exp(-dt*6));renderLook.lerp(look,reduced?1:1-Math.exp(-dt*5));}
     camera.lookAt(renderLook);
-    if(tvPlaying&&!reduced&&galleryAmount<.1)tvTime+=dt;
+    if(!seated&&galleryAmount<.1){if(!reduced){tvTime+=dt;if(now-lastTVFrame>33){lastTVFrame=now;drawIdleTV(tvTime);}}}
     
     const vx=0,vy=isMobile&&state==='room'?innerHeight*.03*(1-Math.max(tour.progress,tour.shotMix)):0;camera.setViewOffset(innerWidth,innerHeight,vx,vy,innerWidth,innerHeight);camera.updateProjectionMatrix();
     // Cards unfold from the screen into a navigable arc; the apartment remains behind them.
