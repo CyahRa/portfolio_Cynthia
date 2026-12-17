@@ -34,7 +34,7 @@ function start(){
   let entryState='door',entryStart=0,knockStart=0,knockTimer=0,doorPivot=null,seated=false,seatAmount=0;
   const ui=new PortfolioUI(portfolio,{
     navigate:navigateSection,preview:previewSection,home:goHome,back:backRoom,
-    light:toggleLight,release:()=>tour.release(),project:chooseProject,cycle:cycleProject,knock:knockAndEnter,standUp:()=>standUp(true),chapter:(i,c)=>drawTVChapter(i,c),
+    light:toggleLight,release:()=>tour.release(),project:chooseProject,cycle:cycleProject,knock:knockAndEnter,standUp:()=>standUp(true),chapter:(i,c,state)=>drawTVChapter(i,c,state),
     filter:indices=>{activeIndices=indices;focusIndex=indices.includes(focusIndex)?focusIndex:indices[0];keyboardSelection=true;},
     dismiss:kind=>{if(kind==='project'){state='gallery';document.body.dataset.view=state;ui.setView(state);}}
   });
@@ -45,7 +45,7 @@ function start(){
   function ensureInside(){if(entryState==='inside')return;clearTimeout(knockTimer);finishEntry();}
   function previewSection(id){cancelPending();ensureInside();ui.dismiss(false);backRoom();ui.hideWelcome();tour.focusObject(id);document.body.dataset.activeSection=id;}
   function navigateSection(id){if(id==='about'){sitDown();return;}standUp(false);previewSection(id);pendingOpen=setTimeout(()=>{if(id==='projects')openGallery();else ui.openSection(id);},reduced?0:1250);}
-  function sitDown(){cancelPending();ensureInside();ui.dismiss(false);ui.endGuide();backRoom();ui.hideWelcome();tour.focus('salon');seated=true;ui.startDocumentary(reduced,(i,c)=>drawTVChapter(i,c));ui.announce('Assieds-toi, le documentaire commence.');}
+  function sitDown(){cancelPending();ensureInside();ui.dismiss(false);ui.endGuide();backRoom();ui.hideWelcome();tour.focus('salon');seated=true;ui.startDocumentary(reduced,(i,c,state)=>drawTVChapter(i,c,state));ui.announce('Assieds-toi, le documentaire commence.');}
   function standUp(announce){if(!seated)return;seated=false;ui.stopDocumentary();drawTV(0);tour.focus('salon');if(announce)ui.announce('Debout. Continue à explorer librement.');}
   function goHome(){cancelPending();standUp(false);ensureInside();ui.dismiss(false);backRoom();tour.focus('overview');ui.showWelcome();}
   function toggleLight(){night=!night;document.body.dataset.theme=night?'night':'day';ui.setLight(night);}
@@ -152,13 +152,13 @@ function start(){
     const shadow=new THREE.Mesh(new THREE.PlaneGeometry(size.x+.24,size.z+.24),shadowMaterial);shadow.rotation.x=-Math.PI/2;shadow.position.set(center.x,.002,center.z);shadow.userData.decorative=true;model.add(shadow);
   }
   function tagModel(model,type,zone,section){model.traverse(o=>{if(!o.isMesh||o.userData.decorative)return;o.userData={...o.userData,type,zone,section};hitTargets.push(o);for(const m of(Array.isArray(o.material)?o.material:[o.material]))materialActions.set(m,{type,zone});});}
-  const tvCanvas=canvas(720,400),tvContext=tvCanvas.getContext('2d'),tvTexture=tex(tvCanvas);
-  const tvMaterial=new THREE.MeshStandardMaterial({map:tvTexture,emissiveMap:tvTexture,emissive:'#ffffff',emissiveIntensity:.78,roughness:.26});
+  const tvCanvas=canvas(1440,800),tvContext=tvCanvas.getContext('2d');tvContext.scale(2,2);const tvTexture=tex(tvCanvas);tvTexture.anisotropy=8;
+  const tvMaterial=new THREE.MeshStandardMaterial({map:tvTexture,emissiveMap:tvTexture,emissive:'#ffffff',emissiveIntensity:.95,roughness:.26});
   const tvGlow=new THREE.PointLight('#9bcbbd',.5,5,2);tvGlow.position.set(-3.25,2.0,1.45);scene.add(tvGlow);
   const portraitImage=new Image();portraitImage.src=assetURL(portfolio.profile.portrait);portraitImage.decode().then(()=>drawTV(0)).catch(()=>{});
   function drawTV(time){const c=tvContext;c.fillStyle='#153729';c.fillRect(0,0,720,400);if(portraitImage.complete&&portraitImage.naturalWidth)drawImageFit(c,portraitImage,455,0,265,400,true);text(c,'BONJOUR, MOI C’EST',35,65,16,'#c1d3b3');text(c,'Cynthia.',30,169,74,'#edf0de','Georgia');text(c,'Développement web',35,245,24,'#edf0de');text(c,'& design UX/UI',35,282,24,'#edf0de');text(c,'DÉCOUVRIR MON UNIVERS',35,367,14,'#baceaa');tvTexture.needsUpdate=true;}
   drawTV(0);
-  function drawTVChapter(i,c){const ctx=tvContext;ctx.fillStyle='#153729';ctx.fillRect(0,0,720,400);if(portraitImage.complete&&portraitImage.naturalWidth)drawImageFit(ctx,portraitImage,500,0,220,400,true);text(ctx,`CHAPITRE ${String(i+1).padStart(2,'0')}`,35,60,16,'#c1d3b3');text(ctx,c.title,32,125,46,'#edf0de','Georgia');ctx.fillStyle='#dfe7d2';ctx.font='21px Arial';const words=c.text.split(' ');let line='',y=185;for(const w of words){if((line+' '+w).length>38){ctx.fillText(line,35,y);y+=32;line=w;if(y>350)break;}else line=line?line+' '+w:w;}if(y<=350)ctx.fillText(line,35,y);tvTexture.needsUpdate=true;}
+  function drawTVChapter(i,c,state={}){const ctx=tvContext,total=state.total||5;ctx.fillStyle='#153729';ctx.fillRect(0,0,720,400);if(i===0&&portraitImage.complete&&portraitImage.naturalWidth)drawImageFit(ctx,portraitImage,512,0,208,400,true);ctx.fillStyle='#df8065';ctx.fillRect(0,0,10,400);text(ctx,`CHAPITRE ${String(i+1).padStart(2,'0')} / ${String(total).padStart(2,'0')}`,42,58,17,'#c1d3b3');text(ctx,c.title,40,122,52,'#edf0de','Georgia');ctx.fillStyle='#eef3e2';ctx.font='600 31px Arial';const step=c.lines.length>4?40:48,y0=c.lines.length>4?182:196;c.lines.forEach((line,j)=>ctx.fillText(line,42,y0+j*step));const bw=636,bx=42,by=362;ctx.fillStyle='rgba(237,240,222,.25)';ctx.fillRect(bx,by,bw,5);ctx.fillStyle='#df8065';ctx.fillRect(bx,by,bw*((i+(state.progress??0))/total),5);for(let j=0;j<total;j++){ctx.beginPath();ctx.arc(bx+bw*(j+.5)/total,by+2.5,5,0,7);ctx.fillStyle=j<=i?'#edf0de':'rgba(237,240,222,.35)';ctx.fill();}if(state.paused&&!state.reduced)text(ctx,i===total-1?'↺':'❚❚',668,58,26,'#edf0de');tvTexture.needsUpdate=true;}
   tagModel(books,'section','bureau','skills');
   for(const [j,label] of ['PARCOURS','CHALLENGES'].entries()){
     const frame=group(.95+j*1.77,2.56,-4.30),c=canvas(480,650),ctx=c.getContext('2d');ctx.fillStyle=j?'#e7bd77':'#a9c5cb';ctx.fillRect(0,0,480,650);text(ctx,label,30,62,24,'#304936');text(ctx,j?'Créer.':'Grandir.',30,168,62,'#304936','Georgia');ctx.strokeStyle=j?'#9b615c':'#5d8494';ctx.lineWidth=5;for(let i=0;i<10;i++){ctx.beginPath();for(let x=45;x<440;x+=3){const y=370+Math.sin(x*.017+i*.13)*70+i*11;ctx.lineTo(x,y);}ctx.stroke();}text(ctx,j?'RENCONTRES & EXPÉRIENCES':'MADAGASCAR · MULTIMÉDIA',30,610,15);box(1.28,1.73,.045,black,0,0,0,frame);const art=new THREE.Mesh(new THREE.PlaneGeometry(1.20,1.65),new THREE.MeshBasicMaterial({map:tex(c)}));art.position.z=.026;frame.add(art);tagModel(frame,'section','chambre','parcours');assemble(frame,2.8+j*.25,.5,.04);
@@ -229,16 +229,16 @@ function start(){
   for(const [x,color]of[[70,'#b4e4f6'],[420,'#ffffff'],[750,'#c7b5e6']]){ectx.fillStyle=color;ectx.fillRect(x,80,90,220);}
   const studioEnvironment=tex(ec);studioEnvironment.mapping=THREE.EquirectangularReflectionMapping;
   const cyanRim=new THREE.PointLight('#88d5ee',15,16,2);cyanRim.position.set(-4,3,4);scene.add(cyanRim);const violetRim=new THREE.PointLight('#baa3ed',12,15,2);violetRim.position.set(4,-1,4);scene.add(violetRim);
-  const roomCam=new THREE.Vector3(),roomTarget=new THREE.Vector3(),galleryCam=new THREE.Vector3(),galleryTarget=new THREE.Vector3(),camPos=new THREE.Vector3(),look=new THREE.Vector3(),focusCam=new THREE.Vector3(),focusTarget=new THREE.Vector3(),doorCam=new THREE.Vector3(),seatedCam=new THREE.Vector3(1.05,1.18,1.45),seatedTarget=new THREE.Vector3(-3.8,1.95,1.45),doorTarget=new THREE.Vector3(2.0,1.28,5.58),entryWaypoint=new THREE.Vector3(2.0,1.62,4.35);let isMobile=innerWidth<=760;const renderLook=new THREE.Vector3();let lastGalleryWheel=0;
+  const roomCam=new THREE.Vector3(),roomTarget=new THREE.Vector3(),galleryCam=new THREE.Vector3(),galleryTarget=new THREE.Vector3(),camPos=new THREE.Vector3(),look=new THREE.Vector3(),focusCam=new THREE.Vector3(),focusTarget=new THREE.Vector3(),doorCam=new THREE.Vector3(),seatedCam=new THREE.Vector3(.55,1.2,1.45),seatedTarget=new THREE.Vector3(-3.8,1.95,1.45),doorTarget=new THREE.Vector3(2.0,1.28,5.58),entryWaypoint=new THREE.Vector3(2.0,1.62,4.35);let isMobile=innerWidth<=760;const renderLook=new THREE.Vector3();let lastGalleryWheel=0;
   function layout(){
     isMobile=innerWidth<=760;camera.aspect=innerWidth/innerHeight;camera.fov=isMobile?58:46;
     renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,isMobile?1.5:1.7));
     if(isMobile){
-      roomTarget.set(-.9,1.1,-.8);roomCam.set(2.9,2.5,4.9);doorCam.set(2.0,1.55,8.55);seatedCam.set(1.55,1.22,1.45);
+      roomTarget.set(-.9,1.1,-.8);roomCam.set(2.9,2.5,4.9);doorCam.set(2.0,1.55,8.55);seatedCam.set(.95,1.22,1.45);
       galleryCam.set(-.6,2.05,3.25);galleryTarget.set(-.6,1.85,-1.8);
       focusCam.copy(galleryCam);focusTarget.copy(galleryTarget);
     }else{
-      roomCam.set(3.35,2.75,4.85);roomTarget.set(-1.15,1.05,-.6);doorCam.set(2.0,1.62,8.7);seatedCam.set(1.05,1.18,1.45);
+      roomCam.set(3.35,2.75,4.85);roomTarget.set(-1.15,1.05,-.6);doorCam.set(2.0,1.62,8.7);seatedCam.set(.55,1.2,1.45);
       galleryCam.set(-.6,2.4,4.3);galleryTarget.set(-.6,1.9,-1.8);
       focusCam.set(-.6,2.3,3.65);focusTarget.set(.0,1.9,-1.8);
     }

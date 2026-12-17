@@ -75,21 +75,15 @@ body[data-entered=false] .room-footer{display:none}
   .contact-links a{font-size:1.05rem}
 }
 
-/* --- Télé documentaire, assis sur le canapé (17/12/2026) --- */
-.documentary{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:45;width:min(620px,calc(100% - 32px));background:#f8f6f1f2;backdrop-filter:blur(16px);border:1px solid #fff;border-radius:22px;box-shadow:0 15px 70px #19374630;padding:16px 24px 14px;color:#17303c;pointer-events:auto}
-.doc-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.doc-top .text-button{font-size:.8125rem;padding:6px 10px;min-height:36px}
-.documentary h2{font-size:1.7rem;letter-spacing:-.035em;margin:4px 0 6px}
-.documentary p{font-size:.9375rem;line-height:1.55;color:#385866;margin:0 0 12px;min-height:2.9em}
-.doc-progress{height:4px;border-radius:4px;background:#d7dfdf;overflow:hidden;margin-bottom:10px}
-.doc-progress i{display:block;height:100%;width:0;background:#df8065;border-radius:4px}
-.doc-controls{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.doc-controls .text-button{color:#17303c;font-weight:600}
-.doc-controls .primary{min-height:42px;padding:10px 22px}
+/* --- Télé documentaire : le texte vit dans l'écran, télécommande minimale (17/12/2026) --- */
+.tv-remote{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:45;display:flex;align-items:center;gap:4px;background:rgba(18,38,34,.72);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px;box-shadow:0 10px 40px rgba(10,30,28,.35);pointer-events:auto}
+.tv-remote[hidden]{display:none}
+.tv-remote button{width:42px;height:42px;border:0;border-radius:50%;background:transparent;color:#edf0de;font-size:1.35rem;line-height:1;cursor:pointer;display:grid;place-items:center}
+.tv-remote button:hover:not(:disabled){background:rgba(237,240,222,.16)}
+.tv-remote button:focus-visible{outline:2px solid #df8065;outline-offset:2px}
+.tv-remote button:disabled{opacity:.3;cursor:default}
+.tv-remote #doc-pause-icon{font-size:.95rem}
+.remote-sep{width:1px;height:24px;background:rgba(237,240,222,.25);margin:0 3px}
 @media(max-width:760px){
-  .documentary{bottom:132px;padding:13px 18px 11px}
-  .documentary h2{font-size:1.35rem}
-  .documentary p{font-size:.875rem;min-height:3.6em}
-  .doc-controls .text-button{font-size:.8125rem;padding:8px 6px}
-  .doc-controls .primary{padding:9px 16px;font-size:.8125rem}
+  .tv-remote{bottom:126px}
 }
