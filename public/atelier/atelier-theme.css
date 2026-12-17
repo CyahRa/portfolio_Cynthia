@@ -87,3 +87,20 @@ body[data-entered=false] .room-footer{display:none}
 @media(max-width:760px){
   .tv-remote{bottom:126px}
 }
+
+/* Texte allégé : grands titres, beaucoup d'air */
+.door-invite{padding:30px 44px 26px}
+.door-invite h1{font-size:clamp(3rem,9vw,4.6rem);line-height:1;margin:0;letter-spacing:-.05em}
+.door-invite .door-role{font-size:1.15rem;color:#17303c;margin:10px 0 2px}
+.door-invite .door-stage{font-size:.9rem;color:#6b828c;margin:0 0 20px}
+.welcome h1{font-size:clamp(4rem,7vw,7.6rem)}
+.welcome p{font-size:1.05rem;margin-bottom:30px}
+.gallery-heading h1{font-size:clamp(3rem,6vw,5.5rem);margin:6px 0 22px}
+#explore-menu h2{font-size:2.4rem;margin:0 0 14px}
+#explore-menu>button{font-size:1.15rem;padding:16px 6px}
+.guide-body h2{font-size:2.2rem;margin:0}
+.panel-scroll h1{font-size:clamp(3rem,5vw,4.8rem)}
+.cv-points{list-style:none;padding:0;margin:34px 0 40px;font-size:1.25rem;line-height:2.1}
+.contact-links a{font-size:1.9rem;padding:26px 0}
+.timeline li{padding:18px 0}
+@media(max-width:760px){.door-invite{padding:22px 26px 20px}.door-invite h1{font-size:3rem}.welcome h1{font-size:clamp(3.4rem,13vw,4.6rem)}.gallery-heading h1{font-size:2.8rem}.panel-scroll h1{font-size:2.9rem}.contact-links a{font-size:1.45rem;word-break:break-all}}
