@@ -195,33 +195,35 @@ function start(){
     const fade=.22; // part du plan consacrée au fondu
     drawShot(ctx,shots[idx],local,seedBase+idx,1);
     if(idx>0&&local<fade)drawShot(ctx,shots[idx-1],1,seedBase+idx-1,1-local/fade);
-    // Voile bas pour le sous-titre
-    const grad=ctx.createLinearGradient(0,TH-130,0,TH);grad.addColorStop(0,'rgba(8,20,15,0)');grad.addColorStop(1,'rgba(8,20,15,.72)');
-    ctx.fillStyle=grad;ctx.fillRect(0,TH-130,TW,130);
+    // Voile bas léger pour le sous-titre, la photo domine.
+    const grad=ctx.createLinearGradient(0,TH-84,0,TH);grad.addColorStop(0,'rgba(8,20,15,0)');grad.addColorStop(1,'rgba(8,20,15,.5)');
+    ctx.fillStyle=grad;ctx.fillRect(0,TH-84,TW,84);
     const caption=shots[idx].caption;
     if(caption){
       const a=fadeInOut(local,.06,.96),lines=String(caption).split('\n');
       ctx.save();ctx.globalAlpha=a;ctx.textAlign='left';
-      // Bandeau documentaire sombre, texte gros et lisible même sur mobile.
-      ctx.fillStyle='rgba(8,20,15,.78)';ctx.fillRect(0,TH-112,TW,96);
-      ctx.fillStyle='#df8065';ctx.fillRect(38,TH-112,34,4);
-      const fit=(text,weight,size)=>{let px=size;ctx.font=`${weight} ${px}px Arial`;while(ctx.measureText(text).width>TW-76&&px>15){px-=1;ctx.font=`${weight} ${px}px Arial`;}return px;};
-      ctx.fillStyle='#f4f1e2';ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=8;
-      fit(lines[0],700,31);ctx.fillText(lines[0],38,TH-68);
-      if(lines[1]){ctx.fillStyle='#e8e2cf';fit(lines[1],600,25);ctx.fillText(lines[1],38,TH-32);}
+      // Légende discrète façon générique : petit texte léger, bandeau fin et transparent.
+      ctx.fillStyle='rgba(8,20,15,.42)';ctx.fillRect(0,TH-66,TW,50);
+      ctx.fillStyle='rgba(223,128,101,.85)';ctx.fillRect(38,TH-66,22,2);
+      const fit=(text,weight,size)=>{let px=size;ctx.font=`${weight} ${px}px Arial`;while(ctx.measureText(text).width>TW-76&&px>12){px-=1;ctx.font=`${weight} ${px}px Arial`;}return px;};
+      ctx.fillStyle='#f4f1e2';ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=5;
+      fit(lines[0],600,20);ctx.fillText(lines[0],38,TH-40);
+      if(lines[1]){ctx.fillStyle='rgba(232,226,207,.92)';fit(lines[1],400,17);ctx.fillText(lines[1],38,TH-20);}
       ctx.restore();
     }
   }
   function drawTitleCard(ctx,progress,big,small,photo){
     ctx.fillStyle='#0d1f18';ctx.fillRect(0,0,TW,TH);
     drawPhotoCover(ctx,filmImage(photo),progress,1,1,0);
-    ctx.fillStyle=`rgba(8,22,16,${.34+.26*clamp01(progress*2)})`;ctx.fillRect(0,0,TW,TH);
-    const a=clamp01(progress/.22),rise=(1-a)*16;
-    ctx.save();ctx.globalAlpha=a;ctx.textAlign='center';
-    ctx.fillStyle='#f4f1e2';let titlePx=92;ctx.font=`${titlePx}px Georgia`;while(ctx.measureText(big).width>TW-70&&titlePx>34){titlePx-=2;ctx.font=`${titlePx}px Georgia`;}ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=18;
-    ctx.fillText(big,TW/2,TH/2+18+rise);
-    ctx.font='600 25px Arial';ctx.fillStyle='#e8c9a8';
-    ctx.fillText(small.split('').join('  '),TW/2,TH/2+66+rise);
+    // Léger voile bas seulement : la photo domine, titre discret en bas à gauche façon générique.
+    const grad=ctx.createLinearGradient(0,TH-120,0,TH);grad.addColorStop(0,'rgba(8,22,16,0)');grad.addColorStop(1,`rgba(8,22,16,${.42+.18*clamp01(progress*2)})`);
+    ctx.fillStyle=grad;ctx.fillRect(0,TH-120,TW,120);
+    const a=clamp01(progress/.22),rise=(1-a)*8;
+    ctx.save();ctx.globalAlpha=a;ctx.textAlign='left';
+    ctx.fillStyle='#f4f1e2';ctx.font='30px Georgia';ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=8;
+    ctx.fillText(big,38,TH-58+rise);
+    ctx.font='500 12px Arial';ctx.fillStyle='rgba(232,201,168,.95)';
+    ctx.fillText(small.split('').join('  '),39,TH-36+rise);
     ctx.restore();ctx.textAlign='left';
   }
   // Au repos : défilement de photos en boucle, comme avant.
@@ -230,8 +232,8 @@ function start(){
     if(reduced){drawSequence(ctx,[{src:idlePhotos[0],fy:0,caption:'Cynthia · Designer UX/UI'}],.5);tvTexture.needsUpdate=true;return;}
     const pos=(time/per)%n,idx=Math.floor(pos),local=pos-idx;
     drawSequence(ctx,idlePhotos.map(src=>({src,fy:src.includes('portrait-home')?0:src.includes('portrait')?.08:.22})),(idx+local)/n);
-    ctx.save();ctx.globalAlpha=.92;ctx.fillStyle='#f4f1e2';ctx.font='600 21px Arial';ctx.shadowColor='rgba(0,0,0,.65)';ctx.shadowBlur=8;
-    ctx.fillText('Cynthia · Designer UX/UI',38,TH-26);ctx.restore();
+    ctx.save();ctx.globalAlpha=.88;ctx.fillStyle='#f4f1e2';ctx.font='500 15px Arial';ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=5;
+    ctx.fillText('Cynthia · Designer UX/UI',38,TH-24);ctx.restore();
     tvTexture.needsUpdate=true;
   }
   drawIdleTV(0);
@@ -241,12 +243,13 @@ function start(){
     if(c.kind==='title')drawTitleCard(ctx,progress,c.big,c.small,c.shots[0].src);
     else if(c.kind==='end'){
       drawSequence(ctx,c.shots,progress,i*7);
-      ctx.fillStyle='rgba(8,22,16,.38)';ctx.fillRect(0,0,TW,TH);
-      const a=clamp01(progress/.25);ctx.save();ctx.globalAlpha=a;ctx.textAlign='center';
-      ctx.fillStyle='#f4f1e2';ctx.font='64px Georgia';ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=16;
-      ctx.fillText(c.big,TW/2,TH/2-6);
-      ctx.font='600 27px Arial';ctx.fillStyle='#e8c9a8';ctx.fillText(c.small,TW/2,TH/2+42);
-      ctx.font='21px Arial';ctx.fillStyle='#f4f1e2';ctx.fillText(c.contact,TW/2,TH/2+86);
+      const grad=ctx.createLinearGradient(0,TH-130,0,TH);grad.addColorStop(0,'rgba(8,22,16,0)');grad.addColorStop(1,'rgba(8,22,16,.55)');
+      ctx.fillStyle=grad;ctx.fillRect(0,TH-130,TW,130);
+      const a=clamp01(progress/.25);ctx.save();ctx.globalAlpha=a;ctx.textAlign='left';
+      ctx.fillStyle='#f4f1e2';ctx.font='28px Georgia';ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=8;
+      ctx.fillText(c.big,38,TH-72);
+      ctx.font='500 12px Arial';ctx.fillStyle='rgba(232,201,168,.95)';ctx.fillText(c.small.split('').join('  '),39,TH-50);
+      ctx.font='400 15px Arial';ctx.fillStyle='rgba(244,241,226,.94)';ctx.fillText(c.contact,38,TH-26);
       ctx.restore();ctx.textAlign='left';
     }
     else drawSequence(ctx,c.shots,progress,i*7);
