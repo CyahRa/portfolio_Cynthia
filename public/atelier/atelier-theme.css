@@ -254,3 +254,49 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--turq-light);outline
   .panel-scroll p,.panel-scroll .lead{color:#17303c}
   .contact-links a,.project-grid h2{color:#17303c}
 }
+
+/* --- Texte à côté, pas devant (17/12/2026) : la pièce reste visible au
+   centre, le texte vit sur un côté, discret --- */
+/* Porte : carte en bas à gauche, porte visible et cliquable au centre */
+.door-invite{left:32px;right:auto;bottom:32px;transform:none;text-align:left;max-width:340px;padding:24px 28px 20px}
+.door-invite .door-button{width:auto}
+/* Accueil : à gauche, aligné à gauche */
+.welcome{left:32px;right:auto;top:50%;transform:translateY(-50%);text-align:left;max-width:360px}
+/* Panneaux : latéraux à droite, pièce visible à côté */
+.portfolio-dialog{width:min(480px,44vw);height:calc(100dvh - 48px);margin:24px 24px 24px auto}
+.portfolio-dialog::backdrop{background:rgba(10,16,18,.28);backdrop-filter:none}
+.portfolio-dialog .panel-scroll article{padding:30px 32px}
+.portfolio-dialog .about-layout,.portfolio-dialog .project-detail{grid-template-columns:1fr;gap:26px}
+.portfolio-dialog .portrait{height:300px}
+.portfolio-dialog .photo-strip{grid-template-columns:repeat(2,1fr)}
+.portfolio-dialog .photo-strip img{height:150px}
+.portfolio-dialog .awards,.portfolio-dialog .skill-groups{grid-template-columns:1fr}
+.portfolio-dialog .project-grid{grid-template-columns:repeat(2,1fr)}
+.portfolio-dialog .project-visual{min-height:220px;padding:16px}
+.portfolio-dialog .project-visual img{max-height:300px}
+.portfolio-dialog .contact-layout{margin:0}
+.portfolio-dialog .cv-heading{flex-direction:column;gap:14px}
+@keyframes panel-enter{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:translateX(0)}}
+/* Guide : en bas à gauche, pas au centre */
+.guide{left:32px;right:auto;bottom:32px;transform:none;width:min(420px,calc(100% - 64px))}
+/* Galerie : titre à gauche (déjà), pied en bas à gauche, pas pleine largeur */
+.gallery-footer{inset:auto auto 28px 4%;width:min(480px,calc(100% - 8%));display:block}
+.gallery-nav{justify-content:flex-start;margin-top:12px;max-width:none}
+/* Chargement + télécommande : sur le côté aussi */
+.loading-note{left:32px;right:auto;bottom:32px;transform:none}
+.tv-remote{left:auto;right:24px;bottom:24px;transform:none}
+@media(max-width:760px){
+  /* Mobile : feuilles en bas / à gauche, le haut de la pièce reste visible */
+  .door-invite{left:16px;right:auto;bottom:148px;width:min(320px,calc(100% - 32px));padding:20px 22px 18px}
+  .door-invite .door-button{width:auto;padding:14px 22px}
+  .welcome{left:16px;right:auto;top:auto;bottom:142px;transform:none;width:min(340px,calc(100% - 32px));max-width:none}
+  .portfolio-dialog{width:calc(100% - 24px);height:min(80dvh,calc(100dvh - 90px));margin:auto 12px 12px}
+  .portfolio-dialog .panel-scroll article{padding:24px 22px}
+  .portfolio-dialog .project-grid{grid-template-columns:1fr 1fr}
+  @keyframes panel-enter{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+  .guide{left:14px;right:14px;bottom:14px;width:auto}
+  .gallery-footer{inset:auto 14px 14px;width:auto}
+  .loading-note{left:16px;bottom:96px}
+  .tv-remote{right:14px;bottom:126px}
+}
+@media(prefers-reduced-motion:reduce){.portfolio-dialog{animation:none}}
