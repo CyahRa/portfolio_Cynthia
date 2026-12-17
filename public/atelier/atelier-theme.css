@@ -300,3 +300,17 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--turq-light);outline
   .tv-remote{right:14px;bottom:126px}
 }
 @media(prefers-reduced-motion:reduce){.portfolio-dialog{animation:none}}
+
+/* --- Porte dégagée (17/12/2026) : la carte ne recouvre plus la porte,
+   petite, collée au bord bas-gauche, porte visible et cliquable au centre --- */
+.door-invite{left:24px;bottom:24px;max-width:290px;padding:20px 24px 18px}
+.door-invite h1{font-size:clamp(1.6rem,3vw,2.1rem)}
+@media(max-width:760px){
+  /* Mobile : carte compacte au bord gauche, sous le centre de la porte ;
+     la porte (centre, poignée, plaque) reste entièrement visible */
+  .door-invite{left:12px;bottom:140px;width:min(228px,62vw);max-width:none;padding:14px 16px 13px;border-radius:20px}
+  .door-invite h1{font-size:1.35rem}
+  .door-invite .door-role{font-size:.62rem;margin:7px 0 3px}
+  .door-invite .door-stage{font-size:.75rem;margin:0 0 12px}
+  .door-invite .door-button{padding:11px 16px;font-size:.85rem}
+}
