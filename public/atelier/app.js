@@ -40,8 +40,8 @@ function start(){
   });
   function cancelPending(){clearTimeout(pendingOpen);pendingOpen=0;}
   function playKnock(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ctx=playKnock.ctx||(playKnock.ctx=new AC());ctx.resume();[0,.30].forEach(delay=>{const t=ctx.currentTime+delay,osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='triangle';osc.frequency.setValueAtTime(150,t);osc.frequency.exponentialRampToValueAtTime(68,t+.09);gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.22,t+.012);gain.gain.exponentialRampToValueAtTime(.0001,t+.13);osc.connect(gain).connect(ctx.destination);osc.start(t);osc.stop(t+.15);});}catch{}}
-  function knockAndEnter(){if(!ready||entryState!=='door')return;tour.resetLook();entryState='knocking';knockStart=performance.now();ui.setDoorState('knocking');ui.announce('Toc toc. La porte s’ouvre.');if(!reduced)playKnock();knockTimer=setTimeout(()=>{entryState='opening';entryStart=performance.now();ui.setDoorState('opening');},reduced?250:1050);}
-  function finishEntry(){entryState='inside';tour.resetLook();if(doorPivot)doorPivot.rotation.y=1.92;ui.setDoorState('inside');}
+  function knockAndEnter(){if(!ready||entryState!=='door')return;tour.resetLook();entryState='knocking';knockStart=performance.now();ui.setDoorState('knocking');ui.announce('Toc toc. La porte s’ouvre.');if(!reduced)playKnock();knockTimer=setTimeout(()=>{if(entryState!=='knocking')return;entryState='opening';entryStart=performance.now();ui.setDoorState('opening');},reduced?250:1050);}
+  function finishEntry(){if(entryState==='inside')return;clearTimeout(knockTimer);entryState='inside';tour.resetLook();if(doorPivot)doorPivot.rotation.y=1.92;ui.setDoorState('inside');}
   function ensureInside(){if(entryState==='inside')return;clearTimeout(knockTimer);finishEntry();}
   function previewSection(id){cancelPending();ensureInside();ui.dismiss(false);backRoom();ui.hideWelcome();tour.focusObject(id);document.body.dataset.activeSection=id;}
   function navigateSection(id){if(id==='about'){sitDown();return;}standUp(false);previewSection(id);pendingOpen=setTimeout(()=>{if(id==='projects')openGallery();else ui.openSection(id);},reduced?0:1250);}
@@ -260,6 +260,7 @@ function start(){
   renderer.domElement.tabIndex=0;renderer.domElement.setAttribute('role','application');renderer.domElement.setAttribute('aria-label','Atelier fermé de Cynthia. Frappe à la porte ou clique-la pour entrer, puis balade-toi librement. Appartement interactif. Fais défiler ou glisse verticalement pour visiter le salon, le coin nuit puis le bureau. Clique sur un meuble pour t’en approcher, sur la télévision pour découvrir Cynthia, sur les cadres pour son parcours, sur le lit pour changer la lumière, sur l’ordinateur pour explorer les projets. Le menu Explorer donne accès aux six rubriques. Flèches haut et bas : étape précédente ou suivante. Origine : vue d’ensemble. Fin : bureau. Entrée : projets. Échap : retour.');
   document.addEventListener('keydown',e=>{
     if(e.ctrlKey||e.metaKey||e.altKey||ui.isOpen||ui.menuOpen||e.target.closest?.('button,a,input,textarea,select'))return;
+    if(entryState==='knocking'||entryState==='opening')return;
     if(e.key==='Escape'){if(entryState==='door')return;cancelPending();if(state==='focus'){state='gallery';ui.setView(state);}else if(state==='gallery')backRoom();else{ui.endGuide();goHome();}document.body.dataset.view=state;return;}
     if(state==='room'){
       if(['ArrowDown','ArrowRight','PageDown','+','='].includes(e.key)){e.preventDefault();if(entryState==='door'){knockAndEnter();return;}ui.hideWelcome();if(ui.guide>=0)ui.nextGuide();else tour.step(1);}
@@ -279,10 +280,10 @@ function start(){
       const dx=e.clientX-touchDrag.lastX,dy=e.clientY-touchDrag.last;
       if(Math.abs(e.clientX-touchDrag.startX)+Math.abs(e.clientY-touchDrag.start)>8)touchDrag.moved=true;
       if(touchDrag.moved){
-        if(state==='room'){
+        if(state==='room'&&entryState!=='knocking'&&entryState!=='opening'){
           // Free look: horizontal drag turns the head; a clearly vertical
           // swipe walks between zones. Both stay under the visitor's control.
-          tour.dragLook(dx,dy*.55);
+          if(entryState==='inside')tour.dragLook(dx,dy*.55);
           if(Math.abs(dy)>Math.abs(dx)*1.6)changeTour(-dy*2.4);
         }else if(state==='gallery'&&Math.abs(touchDrag.start-e.clientY)>36&&performance.now()-lastGalleryWheel>550){cycleProject(touchDrag.start>e.clientY?1:-1);lastGalleryWheel=performance.now();touchDrag.start=e.clientY;}
         ignoreClickUntil=performance.now()+400;
@@ -296,7 +297,7 @@ function start(){
   function releaseTouch(e){if(touchDrag?.id!==e.pointerId)return;if(touchDrag.moved)ignoreClickUntil=performance.now()+400;touchDrag=null;}
   renderer.domElement.addEventListener('pointerup',releaseTouch);renderer.domElement.addEventListener('pointercancel',releaseTouch);
   renderer.domElement.addEventListener('click',e=>{
-    if(!ready||ui.isOpen||ui.menuOpen||performance.now()<ignoreClickUntil)return;pointer.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);const hit=pick();
+    if(!ready||ui.isOpen||ui.menuOpen||entryState==='knocking'||entryState==='opening'||performance.now()<ignoreClickUntil)return;pointer.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);const hit=pick();
     if(hit?.type==='screen'){navigateSection('projects');return;}
     if(state==='room'&&(hit?.zone||hit?.type==='door')){explore(hit);return;}
     if(hit?.type==='project'){if(state==='focus'){state='gallery';document.body.dataset.view=state;hovered=null;pointer.set(9,9);}else chooseProject(hit.index);return;}
@@ -325,7 +326,7 @@ function start(){
     seatAmount=THREE.MathUtils.lerp(seatAmount,seated?1:0,reduced?1:Math.min(1,dt*2.2));camPos.copy(tour.position).lerp(galleryCam,galleryAmount).lerp(focusCam,focusAmount).lerp(seatedCam,smooth(seatAmount));look.copy(tour.target).lerp(galleryTarget,galleryAmount).lerp(focusTarget,focusAmount).lerp(seatedTarget,smooth(seatAmount));if(seated&&!reduced){look.y-=mouse.y*.05;look.z+=mouse.x*.08;}
     let entryDrive=false;
     if(doorPivot){
-      if(entryState==='knocking'){const k=(now-knockStart)/1050;doorPivot.rotation.y=reduced?0:Math.sin((now-knockStart)/42)*.014*Math.max(0,1-k);}
+      if(entryState==='knocking'){const k=(now-knockStart)/1050;doorPivot.rotation.y=reduced?0:Math.sin((now-knockStart)/42)*.014*Math.max(0,1-k);camPos.copy(doorCam);camPos.x+=mouse.x*.16;camPos.y-=mouse.y*.09;look.copy(doorTarget);look.x+=mouse.x*.05;look.y-=mouse.y*.04;entryDrive=true;}
       else if(entryState==='opening'){
         const t=THREE.MathUtils.clamp((now-entryStart)/(reduced?550:2400),0,1),e=smooth(t);
         doorPivot.rotation.y=1.92*smooth(THREE.MathUtils.clamp(t*1.7,0,1));
