@@ -28,7 +28,7 @@ function start(){
   const monitorGlow=new THREE.PointLight('#cfe5df',.25,3,2);monitorGlow.position.set(0,2.3,-.8);scene.add(monitorGlow);
   const lampLight=new THREE.PointLight('#ffb468',.6,4,2);lampLight.position.set(1.65,2.05,-1.55);scene.add(lampLight);
   const room=new THREE.Group();scene.add(room);const tracks=[];let clockStart=performance.now(),ready=false,requestedGallery=false,failedAssets=0,loaded=0,lastProgress=-1,state='room',galleryAmount=0,focusAmount=0,focusIndex=0,ribbonTime=0,night=false,themeAmount=0,hovered=null,screenHover=-1,keyboardSelection=false,pointerMoved=true;
-  const mouse=new THREE.Vector2(),pointer=new THREE.Vector2(9,9),raycaster=new THREE.Raycaster();
+  const mouse=new THREE.Vector2(),mouseSmooth=new THREE.Vector2(),pointer=new THREE.Vector2(9,9),raycaster=new THREE.Raycaster();let lastMouseMove=0;
   const hitTargets=[],galleryCards=[],materialActions=new Map(),tour=new RoomTour(reduced);let lastTime=performance.now(),screenMesh,tvPlaying=true,tvTime=0,lastTVFrame=-1,touchDrag=null,ignoreClickUntil=0,lastPick=0;
   let pendingOpen=0,activeIndices=projects.map((_,i)=>i),lastHotspots=0;
   let entryState='door',entryStart=0,knockStart=0,knockTimer=0,doorPivot=null,seated=false,seatAmount=0;
@@ -376,7 +376,7 @@ function start(){
   });
   renderer.domElement.addEventListener('pointermove',e=>{
     keyboardSelection=false;pointerMoved=true;
-    mouse.set((e.clientX/innerWidth-.5)*2,(e.clientY/innerHeight-.5)*2);
+    mouse.set((e.clientX/innerWidth-.5)*2,(e.clientY/innerHeight-.5)*2);lastMouseMove=performance.now();
     if(touchDrag?.id===e.pointerId){
       const dx=e.clientX-touchDrag.lastX,dy=e.clientY-touchDrag.last;
       if(Math.abs(e.clientX-touchDrag.startX)+Math.abs(e.clientY-touchDrag.start)>8)touchDrag.moved=true;
@@ -422,12 +422,15 @@ function start(){
     ambient.intensity=THREE.MathUtils.lerp(2.8-themeAmount*1.85,2.15,stageReveal);sun.intensity=THREE.MathUtils.lerp(4.6-themeAmount*3.9,3.4,stageReveal);fill.intensity=THREE.MathUtils.lerp(1.4-themeAmount*.6,1.6,stageReveal);lampLight.intensity=(.6+themeAmount*2.8)*(1-stageReveal);shadeMat.emissiveIntensity=.25+themeAmount*.8;tvGlow.intensity=(.25+themeAmount*.8)*(1-stageReveal);
     cyanRim.intensity=stageReveal*5;violetRim.intensity=stageReveal*4;
     scene.environment=stageReveal>.1?studioEnvironment:null;
-    if(ready)tour.update(dt,now,mouse);
+    // Ease the pointer like a slow head turn; drift back to centre when it rests.
+    const mouseGoal=(reduced||now-lastMouseMove>2600)?0:1,easeM=reduced?1:1-Math.exp(-dt*1.7);
+    mouseSmooth.x+=(mouse.x*mouseGoal-mouseSmooth.x)*easeM;mouseSmooth.y+=(mouse.y*mouseGoal-mouseSmooth.y)*easeM;
+    if(ready)tour.update(dt,now,mouseSmooth);
     ui.setHint(tour.zone);document.body.dataset.zone=tour.zone;$('world').dataset.tour=String(Math.round(tour.progress*100));
-    seatAmount=THREE.MathUtils.lerp(seatAmount,seated?1:0,reduced?1:Math.min(1,dt*2.2));camPos.copy(tour.position).lerp(galleryCam,galleryAmount).lerp(focusCam,focusAmount).lerp(seatedCam,smooth(seatAmount));look.copy(tour.target).lerp(galleryTarget,galleryAmount).lerp(focusTarget,focusAmount).lerp(seatedTarget,smooth(seatAmount));if(seated&&!reduced){look.y-=mouse.y*.05;look.z+=mouse.x*.08;}
+    seatAmount=THREE.MathUtils.lerp(seatAmount,seated?1:0,reduced?1:Math.min(1,dt*2.2));camPos.copy(tour.position).lerp(galleryCam,galleryAmount).lerp(focusCam,focusAmount).lerp(seatedCam,smooth(seatAmount));look.copy(tour.target).lerp(galleryTarget,galleryAmount).lerp(focusTarget,focusAmount).lerp(seatedTarget,smooth(seatAmount));if(seated&&!reduced){look.y-=mouseSmooth.y*.012;look.z+=mouseSmooth.x*.02;}
     let entryDrive=false;
     if(doorPivot){
-      if(entryState==='knocking'){const k=(now-knockStart)/1050;doorPivot.rotation.y=reduced?0:Math.sin((now-knockStart)/42)*.014*Math.max(0,1-k);camPos.copy(doorCam);camPos.x+=mouse.x*.16;camPos.y-=mouse.y*.09;look.copy(doorTarget);look.x+=mouse.x*.05;look.y-=mouse.y*.04;entryDrive=true;}
+      if(entryState==='knocking'){const k=(now-knockStart)/1050;doorPivot.rotation.y=reduced?0:Math.sin((now-knockStart)/42)*.014*Math.max(0,1-k);camPos.copy(doorCam);if(!reduced){camPos.x+=mouseSmooth.x*.032;camPos.y-=mouseSmooth.y*.018;}look.copy(doorTarget);if(!reduced){look.x+=mouseSmooth.x*.011;look.y-=mouseSmooth.y*.009;}entryDrive=true;}
       else if(entryState==='opening'){
         const t=THREE.MathUtils.clamp((now-entryStart)/(reduced?550:2400),0,1),e=smooth(t);
         doorPivot.rotation.y=1.92*smooth(THREE.MathUtils.clamp(t*1.7,0,1));
@@ -437,12 +440,13 @@ function start(){
         if(t>=1){finishEntry();ui.showWelcome();ui.announce('Bienvenue chez Cynthia. Balade-toi librement.');}
       }else if(entryState==='door'){
         doorPivot.rotation.y=0;
-        camPos.copy(doorCam);camPos.x+=mouse.x*.16;camPos.y-=mouse.y*.09;
-        look.copy(doorTarget);look.x+=mouse.x*.05;look.y-=mouse.y*.04;
+        camPos.copy(doorCam);if(!reduced){camPos.x+=mouseSmooth.x*.032;camPos.y-=mouseSmooth.y*.018;}
+        look.copy(doorTarget);if(!reduced){look.x+=mouseSmooth.x*.011;look.y-=mouseSmooth.y*.009;}
         entryDrive=true;
       }
     }
-    if(entryDrive){camera.position.copy(camPos);renderLook.copy(look);}
+    if(entryDrive&&entryState==='opening'){camera.position.copy(camPos);renderLook.copy(look);}
+    else if(entryDrive){const easeC=reduced?1:1-Math.exp(-dt*3.2);camera.position.lerp(camPos,easeC);renderLook.lerp(look,easeC);}
     else{camera.position.lerp(camPos,reduced?1:1-Math.exp(-dt*6));renderLook.lerp(look,reduced?1:1-Math.exp(-dt*5));}
     camera.lookAt(renderLook);
     if(!seated&&galleryAmount<.1){if(!reduced){tvTime+=dt;if(now-lastTVFrame>33){lastTVFrame=now;drawIdleTV(tvTime);}}}
