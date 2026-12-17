@@ -200,11 +200,16 @@ function start(){
     ctx.fillStyle=grad;ctx.fillRect(0,TH-130,TW,130);
     const caption=shots[idx].caption;
     if(caption){
-      const a=fadeInOut(local,.10,.94);
+      const a=fadeInOut(local,.06,.96),lines=String(caption).split('\n');
       ctx.save();ctx.globalAlpha=a;ctx.textAlign='left';
-      ctx.fillStyle='#df8065';ctx.fillRect(38,TH-64,34,4);
-      ctx.fillStyle='#f4f1e2';ctx.font='600 31px Arial';ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=10;
-      ctx.fillText(caption,38,TH-26);ctx.restore();
+      // Bandeau documentaire sombre, texte gros et lisible même sur mobile.
+      ctx.fillStyle='rgba(8,20,15,.78)';ctx.fillRect(0,TH-112,TW,96);
+      ctx.fillStyle='#df8065';ctx.fillRect(38,TH-112,34,4);
+      const fit=(text,weight,size)=>{let px=size;ctx.font=`${weight} ${px}px Arial`;while(ctx.measureText(text).width>TW-76&&px>15){px-=1;ctx.font=`${weight} ${px}px Arial`;}return px;};
+      ctx.fillStyle='#f4f1e2';ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=8;
+      fit(lines[0],700,31);ctx.fillText(lines[0],38,TH-68);
+      if(lines[1]){ctx.fillStyle='#e8e2cf';fit(lines[1],600,25);ctx.fillText(lines[1],38,TH-32);}
+      ctx.restore();
     }
   }
   function drawTitleCard(ctx,progress,big,small,photo){
@@ -213,7 +218,7 @@ function start(){
     ctx.fillStyle=`rgba(8,22,16,${.34+.26*clamp01(progress*2)})`;ctx.fillRect(0,0,TW,TH);
     const a=clamp01(progress/.22),rise=(1-a)*16;
     ctx.save();ctx.globalAlpha=a;ctx.textAlign='center';
-    ctx.fillStyle='#f4f1e2';ctx.font='92px Georgia';ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=18;
+    ctx.fillStyle='#f4f1e2';let titlePx=92;ctx.font=`${titlePx}px Georgia`;while(ctx.measureText(big).width>TW-70&&titlePx>34){titlePx-=2;ctx.font=`${titlePx}px Georgia`;}ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=18;
     ctx.fillText(big,TW/2,TH/2+18+rise);
     ctx.font='600 25px Arial';ctx.fillStyle='#e8c9a8';
     ctx.fillText(small.split('').join('  '),TW/2,TH/2+66+rise);

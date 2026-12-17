@@ -64,22 +64,24 @@ export class PortfolioUI{
  openList(){this.showPanel('list','PROJETS',`<h1 id="panel-title">Projets</h1><div class="project-grid">${this.indices.map(i=>{const p=this.data.projects[i];return`<button data-project="${i}"><img src="${assetURL(p.image)}" alt="" loading="lazy"><h2>${esc(p.title)}</h2><span class="eyebrow">${esc(p.categories[0]||'')}</span></button>`;}).join('')}</div>`);}
  showPanel(kind,label,html){document.body.dataset.panel=kind;const open=this.isOpen;if(!open)this.returnFocus=document.activeElement;this.panelKind=kind;this.dialog.dataset.kind=kind;this.$('#panel-object').textContent=label;this.panel.innerHTML=html;this.$('.panel-footer [data-action="next"]').hidden=this.guide<0;this.$('.panel-footer [data-action="next"]').textContent=this.guide===5?'Fin':'Suite ›';if(!open)this.dialog.showModal();this.$('.panel-scroll').scrollTop=0;this.$('.panel-close').focus();}
  chapters(){const shot=(src,caption,contain=false,fy)=>({src,caption,contain,fy});return[
-  {kind:'title',title:'Cynthia',text:'Designer UX/UI',big:'Cynthia',small:'DESIGNER UX/UI',duration:5200,shots:[shot('assets/portrait-home.webp',null,false,0)]},
-  {title:'Parcours',text:'Madagascar, hackathons, Paris 8',duration:12800,shots:[
-    shot('assets/gallery-04.webp','Hackathon · 2022'),
-    shot('assets/gallery-02.webp','1er prix 🏆'),
-    shot('assets/gallery-01.webp','Frontend Awards · 2023'),
-    shot('assets/portrait-about.webp','Master 2 · Paris 8',false,.08)]},
-  {title:'Métier',text:'Freelance UX/UI, Figma, React',duration:8600,shots:[
-    shot('assets/portrait-secondary.webp','Freelance UX/UI',false,.05),
-    shot('assets/project-04-1.webp','RetailSpot · Refonte',true),
-    shot('assets/project-05-1.webp','Figma · React · Recherche UX',true)]},
-  {title:'Projets',text:'F1nity, Conectim, IINB, SDR',duration:12800,shots:[
-    shot('assets/project-06-1.webp','F1nity · Formule 1',true),
-    shot('assets/project-05-1.webp','Conectim · Sport',true),
-    shot('assets/project-01-1.webp','IINB · Immobilier Nosy Be',true),
-    shot('assets/project-03-1.webp','SDR · Rencontre',true)]},
-  {kind:'end',title:'Stage',text:'Stage 6 mois, février 2027, Paris',big:'Stage 6 mois',small:'FÉVRIER 2027 · PARIS',contact:'cynthiarakotoarison98@gmail.com',duration:7600,shots:[shot('assets/portrait-home.webp',null,false,0)]}
+  {kind:'title',title:'Cynthia Rakotoarison',text:'Cynthia Rakotoarison, designer UX/UI',big:'Cynthia Rakotoarison',small:'DESIGNER UX/UI',duration:5600,shots:[shot('assets/portrait-home.webp',null,false,0)]},
+  {title:'Madagascar',text:'2018–2024, Madagascar : master informatique de gestion, génie logiciel et IA',duration:6000,shots:[
+    shot('assets/portrait-secondary.webp','2018–2024 · Madagascar\nMaster informatique de gestion, génie logiciel & IA',false,.05)]},
+  {title:'Hackathons',text:'2022 hackathon interuniversitaire, 1er prix ; 2023 Frontend Awards',duration:16800,shots:[
+    shot('assets/gallery-04.webp','2022 · Hackathon interuniversitaire\nJe conçois et je code en équipe'),
+    shot('assets/gallery-02.webp','2022 · 1er prix 🏆\nHackathon interuniversitaire — TechZara'),
+    shot('assets/gallery-01.webp','2023 · Frontend Awards\nRécompensée pour le front-end — TechZara')]},
+  {title:'Freelance',text:'2025 freelance UX/UI Solution Numérique La Réunion ; 2025–2026 freelance UX/UI Retailspot',duration:11200,shots:[
+    shot('assets/project-01-1.webp','2025 · Solution Numérique La Réunion\nFreelance UX/UI — refonte web, plateforme immobilière',true),
+    shot('assets/project-04-1.webp','2025–2026 · Retailspot\nFreelance UX/UI — refonte app & design system',true)]},
+  {title:'Projets',text:'F1nity suivi de Formule 1, Conectim mise en relation de sportifs, Diafrique produits naturels, SDR rencontre malgache',duration:21600,shots:[
+    shot('assets/project-06-1.webp','F1nity\nApplication de suivi de Formule 1',true),
+    shot('assets/project-05-1.webp','Conectim\nMise en relation de sportifs',true),
+    shot('assets/project-02-1.webp','Diafrique\nProduits naturels africains, demande de devis',true),
+    shot('assets/project-03-1.webp','SDR\nRencontres au sein de la population malgache',true)]},
+  {title:'Paris 8',text:'2026, master 2 Humanités numériques à l’Université Paris 8',duration:6000,shots:[
+    shot('assets/portrait-about.webp','2026 · Université Paris 8\nMaster 2 Humanités numériques',false,.08)]},
+  {kind:'end',title:'Stage',text:'Février 2027 : je cherche un stage UX/UI de 6 mois à Paris',big:'Stage UX/UI — 6 mois',small:'FÉVRIER 2027 · PARIS',contact:'cynthiarakotoarison98@gmail.com',duration:7600,shots:[shot('assets/portrait-home.webp',null,false,0)]}
  ];}
  startDocumentary(reduced,onChapter){this.docChapters=this.chapters();this.docReduced=reduced;this.onChapter=onChapter;this.docPaused=reduced;this.$('.tv-remote').hidden=false;this.$('.room-footer').hidden=true;this.$('.guide').hidden=true;this.hideWelcome();document.body.dataset.seated='true';this.showChapter(0);this.$('[data-action="doc-quit"]').focus();}
  stopDocumentary(){clearInterval(this.docTimer);this.docTimer=null;this.$('.tv-remote').hidden=true;delete document.body.dataset.seated;if(this.view==='room'&&this.guide<0)this.$('.room-footer').hidden=false;}
