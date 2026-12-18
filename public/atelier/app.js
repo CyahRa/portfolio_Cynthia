@@ -167,145 +167,69 @@ function start(){
   [...idlePhotos,...portfolio.projects.map(p=>p.image)].forEach(filmImage);
   const clamp01=v=>Math.max(0,Math.min(1,v));
   const fadeInOut=(t,a=.12,b=.88)=>clamp01(Math.min(t/a,(1-t)/(1-b)));
-  // Composition du film : colonne gauche (texte + chemin du parcours), photo à droite.
-  const COL=242,PX=COL,PW=TW-COL;
-  const PATH_STEPS=['2018–24 · Madagascar','2022 · Hackathon','2023 · Frontend Awards','2025 · La Réunion','2025–26 · Retailspot','Projets','2026 · Paris 8','2027 · Stage'];
-  const STEP_MAP=[[-1],[0],[1,1,2],[3,4],[5,5,5,5],[6],[7]];
-  function wrapText(ctx,str,maxW){const words=String(str).split(/\s+/),lines=[];let line='';for(const w of words){const test=line?line+' '+w:w;if(ctx.measureText(test).width>maxW&&line){lines.push(line);line=w;}else line=test;}if(line)lines.push(line);return lines;}
-  // Chemin sinueux façon itinéraire : portion parcourue en turquoise, à venir en pointillé.
-  function drawPath(ctx,step,stepFloat){
-    const xs=[52,138,70,150,58,142,76,148],y0=174,dy=28.2;
-    const pts=xs.map((x,i)=>({x,y:y0+i*dy}));
-    // Échantillonnage Catmull-Rom pour une courbe douce qui serpente.
-    const dense=[],sub=24;
-    for(let i=0;i<pts.length-1;i++){
-      const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
-      for(let j=0;j<sub;j++){const t=j/sub,t2=t*t,t3=t2*t;
-        dense.push({x:.5*((2*p1.x)+(-p0.x+p2.x)*t+(2*p0.x-5*p1.x+4*p2.x-p3.x)*t2+(-p0.x+3*p1.x-3*p2.x+p3.x)*t3),
-                    y:.5*((2*p1.y)+(-p0.y+p2.y)*t+(2*p0.y-5*p1.y+4*p2.y-p3.y)*t2+(-p0.y+3*p1.y-3*p2.y+p3.y)*t3)});}
-    }
-    dense.push(pts[pts.length-1]);
-    const trace=(upTo)=>{ctx.beginPath();dense.forEach((p,i)=>{if(i>upTo)return;i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y);});
-      const i=Math.floor(upTo),f=upTo-i;if(f>0&&dense[i+1])ctx.lineTo(dense[i].x+(dense[i+1].x-dense[i].x)*f,dense[i].y+(dense[i+1].y-dense[i].y)*f);ctx.stroke();};
-    ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
-    ctx.setLineDash([2,6]);ctx.strokeStyle='rgba(244,241,226,.38)';ctx.lineWidth=2.5;trace(dense.length-1);
-    ctx.setLineDash([]);
-    const traveled=Math.max(0,Math.min(7,stepFloat))*sub;
-    if(traveled>0){ctx.strokeStyle='#4fc3cf';ctx.lineWidth=3.5;ctx.shadowColor='rgba(99,199,209,.55)';ctx.shadowBlur=6;trace(traveled);ctx.shadowBlur=0;}
-    // Points d'étape + libellés courts, en alternance de côté.
-    pts.forEach((p,i)=>{
-      const active=i===step,done=i<step;
-      ctx.beginPath();ctx.arc(p.x,p.y,active?5:3.5,0,Math.PI*2);
-      if(active||done){ctx.fillStyle='#63c7d1';ctx.fill();}
-      else{ctx.fillStyle='#0e2620';ctx.fill();ctx.strokeStyle='rgba(244,241,226,.55)';ctx.lineWidth=1.5;ctx.stroke();}
-      if(active){ctx.beginPath();ctx.arc(p.x,p.y,8.5,0,Math.PI*2);ctx.strokeStyle='rgba(99,199,209,.75)';ctx.lineWidth=1.5;ctx.stroke();}
-      ctx.font=active?'600 12px Arial':'400 11px Arial';
-      ctx.fillStyle=active?'#f4f1e2':done?'rgba(244,241,226,.72)':'rgba(244,241,226,.45)';
-      if(p.x<105){ctx.textAlign='left';ctx.fillText(PATH_STEPS[i],p.x+13,p.y+4);}
-      else{ctx.textAlign='right';ctx.fillText(PATH_STEPS[i],p.x-13,p.y+4);}
-    });
-    // Marqueur de position, avance au fil du film.
-    const mi=Math.min(dense.length-1,Math.floor(traveled)),mf=traveled-mi;
-    const mp=dense[mi+1]?{x:dense[mi].x+(dense[mi+1].x-dense[mi].x)*mf,y:dense[mi].y+(dense[mi+1].y-dense[mi].y)*mf}:dense[mi];
-    ctx.beginPath();ctx.arc(mp.x,mp.y,10,0,Math.PI*2);ctx.fillStyle='rgba(99,199,209,.22)';ctx.fill();
-    ctx.beginPath();ctx.arc(mp.x,mp.y,4.5,0,Math.PI*2);ctx.fillStyle='#63c7d1';ctx.fill();
-    ctx.beginPath();ctx.arc(mp.x,mp.y,1.8,0,Math.PI*2);ctx.fillStyle='#ffffff';ctx.fill();
-    ctx.restore();ctx.textAlign='left';
-  }
-  function drawLeftColumn(ctx,{caption,big,small,contact,step=-1,stepFloat=0,alpha=1}={}){
-    const grad=ctx.createLinearGradient(0,0,0,TH);grad.addColorStop(0,'#122e23');grad.addColorStop(1,'#0a1d15');
-    ctx.fillStyle=grad;ctx.fillRect(0,0,COL,TH);
-    ctx.fillStyle='rgba(99,199,209,.4)';ctx.fillRect(COL-1,0,1,TH);
-    ctx.save();ctx.textAlign='left';
-    ctx.fillStyle='#63c7d1';ctx.fillRect(24,26,22,2);
-    ctx.font='600 10px Arial';ctx.fillStyle='rgba(127,209,218,.95)';
-    ctx.fillText('MON PARCOURS'.split('').join('  '),24,46);
-    ctx.globalAlpha=alpha;
-    let y=76;
-    if(big){
-      ctx.fillStyle='#f4f1e2';ctx.font='26px Georgia';
-      for(const line of wrapText(ctx,big,COL-48)){ctx.fillText(line,24,y);y+=30;}
-      if(small){y+=2;ctx.font='500 11px Arial';ctx.fillStyle='rgba(232,201,168,.95)';ctx.fillText(small.split('').join('  '),24,y);y+=20;}
-      if(contact){ctx.font='400 11.5px Arial';ctx.fillStyle='rgba(244,241,226,.9)';
-        for(const line of wrapText(ctx,contact,COL-48)){ctx.fillText(line,24,y);y+=17;}}
-    }else if(caption){
-      const lines=String(caption).split('\n');
-      ctx.fillStyle='#f4f1e2';ctx.font='600 17px Arial';
-      for(const line of wrapText(ctx,lines[0],COL-48)){ctx.fillText(line,24,y);y+=21;}
-      if(lines[1]){y+=3;ctx.font='400 13px Arial';ctx.fillStyle='rgba(232,226,207,.88)';
-        for(const line of wrapText(ctx,lines[1],COL-48)){ctx.fillText(line,24,y);y+=17;}}
-    }
-    ctx.restore();ctx.textAlign='left';
-    drawPath(ctx,step,stepFloat);
-  }
-  // Photo (cover) dans une zone, zoom lent + léger panoramique, point focal haut pour garder les visages.
-  function drawPhotoCover(ctx,img,t,seed=0,alpha=1,fy=.22,region=null){
+  // Photo plein écran (cover), zoom lent + léger panoramique, point focal haut pour garder les visages.
+  function drawPhotoCover(ctx,img,t,seed=0,alpha=1,fy=.22){
     if(!img||!img.complete||!img.naturalWidth)return false;
-    const rx=region?region.x:0,rw=region?region.w:TW;
-    const zoom=1.06+.09*t,scale=Math.max(rw/img.naturalWidth,TH/img.naturalHeight)*zoom;
+    const zoom=1.06+.09*t,scale=Math.max(TW/img.naturalWidth,TH/img.naturalHeight)*zoom;
     const w=img.naturalWidth*scale,h=img.naturalHeight*scale;
-    const panX=(seed%2?1:-1)*(t-.5)*Math.min(26,Math.max(0,(w-rw)/2)),panY=(t-.5)*Math.min(14,Math.max(0,(h-TH)/2));
-    const x=rx+(rw-w)/2+panX,y=Math.min(0,(TH-h)*fy)+panY;
+    const panX=(seed%2?1:-1)*(t-.5)*Math.min(26,(w-TW)/2),panY=(t-.5)*Math.min(14,Math.max(0,(h-TH)/2));
+    const x=(TW-w)/2+panX,y=Math.min(0,(TH-h)*fy)+panY;
     ctx.save();ctx.globalAlpha=alpha;ctx.drawImage(img,x,y,w,h);ctx.restore();return true;
   }
-  // Capture projet : fond flouté + image nette contenue, dans la zone photo.
-  function drawShotContain(ctx,img,t,alpha=1,region=null){
+  // Capture projet : fond flouté plein écran + image nette contenue, comme un plan de film.
+  function drawShotContain(ctx,img,t,alpha=1){
     if(!img||!img.complete||!img.naturalWidth)return false;
-    const rx=region?region.x:0,rw=region?region.w:TW;
     ctx.save();ctx.globalAlpha=alpha;
-    ctx.filter='blur(18px) brightness(.55)';const bs=Math.max(rw/img.naturalWidth,TH/img.naturalHeight)*1.15;
-    ctx.drawImage(img,rx+(rw-img.naturalWidth*bs)/2,(TH-img.naturalHeight*bs)/2,img.naturalWidth*bs,img.naturalHeight*bs);
-    ctx.filter='none';const s=Math.min((rw-56)/img.naturalWidth,(TH-56)/img.naturalHeight)*(1+.03*t);
+    ctx.filter='blur(18px) brightness(.55)';const bs=Math.max(TW/img.naturalWidth,TH/img.naturalHeight)*1.15;
+    ctx.drawImage(img,(TW-img.naturalWidth*bs)/2,(TH-img.naturalHeight*bs)/2,img.naturalWidth*bs,img.naturalHeight*bs);
+    ctx.filter='none';const s=Math.min((TW-90)/img.naturalWidth,(TH-56)/img.naturalHeight)*(1+.03*t);
     const w=img.naturalWidth*s,h=img.naturalHeight*s;
     ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=26;ctx.shadowOffsetY=8;
-    ctx.drawImage(img,rx+(rw-w)/2,(TH-h)/2-8,w,h);ctx.restore();return true;
+    ctx.drawImage(img,(TW-w)/2,(TH-h)/2-8,w,h);ctx.restore();return true;
   }
-  function drawShot(ctx,shot,t,seed,alpha,region=null){
+  function drawShot(ctx,shot,t,seed,alpha){
     const img=filmImage(shot.src);
-    return shot.contain?drawShotContain(ctx,img,t,alpha,region):drawPhotoCover(ctx,img,t,seed,alpha,shot.fy??.22,region);
+    return shot.contain?drawShotContain(ctx,img,t,alpha):drawPhotoCover(ctx,img,t,seed,alpha,shot.fy??.22);
   }
-  // Séquence de plans : fondu enchaîné. Avec meta (film assis) : texte + chemin à gauche, photo à droite.
-  // Sans meta (au repos) : photo plein écran, comme avant.
-  function drawSequence(ctx,shots,progress,seedBase=0,meta=null){
+  // Séquence de plans : fondu enchaîné entre photos, sous-titre en bas façon générique.
+  function drawSequence(ctx,shots,progress,seedBase=0){
     ctx.fillStyle='#0d1f18';ctx.fillRect(0,0,TW,TH);
     const n=shots.length,pos=clamp01(progress)*n,idx=Math.min(n-1,Math.floor(pos)),local=pos-idx;
     const fade=.22; // part du plan consacrée au fondu
-    const region=meta?{x:PX,w:PW}:null;
-    if(region){ctx.save();ctx.beginPath();ctx.rect(PX,0,PW,TH);ctx.clip();}
-    drawShot(ctx,shots[idx],local,seedBase+idx,1,region);
-    if(idx>0&&local<fade)drawShot(ctx,shots[idx-1],1,seedBase+idx-1,1-local/fade,region);
-    if(region)ctx.restore();
-    if(meta){
-      const steps=meta.steps||shots.map(()=>0);
-      const step=steps[idx]??0,nextStep=steps[Math.min(n-1,idx+1)]??step;
-      const stepFloat=step+(nextStep-step)*local;
-      drawLeftColumn(ctx,{caption:shots[idx].caption,big:meta.big,small:meta.small,contact:meta.contact,
-        step,stepFloat,alpha:meta.big?clamp01(progress/.25):fadeInOut(local,.06,.96)});
-      return;
-    }
-    // Au repos : voile bas léger, la photo domine.
+    drawShot(ctx,shots[idx],local,seedBase+idx,1);
+    if(idx>0&&local<fade)drawShot(ctx,shots[idx-1],1,seedBase+idx-1,1-local/fade);
+    // Voile bas léger pour le sous-titre, la photo domine.
     const grad=ctx.createLinearGradient(0,TH-84,0,TH);grad.addColorStop(0,'rgba(8,20,15,0)');grad.addColorStop(1,'rgba(8,20,15,.5)');
     ctx.fillStyle=grad;ctx.fillRect(0,TH-84,TW,84);
     const caption=shots[idx].caption;
     if(caption){
       const a=fadeInOut(local,.06,.96),lines=String(caption).split('\n');
       ctx.save();ctx.globalAlpha=a;ctx.textAlign='left';
+      // Légende discrète façon générique : petit texte léger, bandeau fin et transparent.
       ctx.fillStyle='rgba(8,20,15,.42)';ctx.fillRect(0,TH-66,TW,50);
       ctx.fillStyle='rgba(223,128,101,.85)';ctx.fillRect(38,TH-66,22,2);
+      const fit=(text,weight,size)=>{let px=size;ctx.font=`${weight} ${px}px Arial`;while(ctx.measureText(text).width>TW-76&&px>12){px-=1;ctx.font=`${weight} ${px}px Arial`;}return px;};
       ctx.fillStyle='#f4f1e2';ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=5;
-      ctx.font='600 20px Arial';ctx.fillText(lines[0],38,TH-40);
-      if(lines[1]){ctx.fillStyle='rgba(232,226,207,.92)';ctx.font='400 17px Arial';ctx.fillText(lines[1],38,TH-20);}
+      fit(lines[0],600,20);ctx.fillText(lines[0],38,TH-40);
+      if(lines[1]){ctx.fillStyle='rgba(232,226,207,.92)';fit(lines[1],400,17);ctx.fillText(lines[1],38,TH-20);}
       ctx.restore();
     }
   }
   function drawTitleCard(ctx,progress,big,small,photo){
     ctx.fillStyle='#0d1f18';ctx.fillRect(0,0,TW,TH);
-    ctx.save();ctx.beginPath();ctx.rect(PX,0,PW,TH);ctx.clip();
-    drawPhotoCover(ctx,filmImage(photo),progress,1,1,0,{x:PX,w:PW});
-    ctx.restore();
-    drawLeftColumn(ctx,{big,small,step:-1,stepFloat:0,alpha:clamp01(progress/.22)});
+    drawPhotoCover(ctx,filmImage(photo),progress,1,1,0);
+    // Léger voile bas seulement : la photo domine, titre discret en bas à gauche façon générique.
+    const grad=ctx.createLinearGradient(0,TH-120,0,TH);grad.addColorStop(0,'rgba(8,22,16,0)');grad.addColorStop(1,`rgba(8,22,16,${.42+.18*clamp01(progress*2)})`);
+    ctx.fillStyle=grad;ctx.fillRect(0,TH-120,TW,120);
+    const a=clamp01(progress/.22),rise=(1-a)*8;
+    ctx.save();ctx.globalAlpha=a;ctx.textAlign='left';
+    ctx.fillStyle='#f4f1e2';ctx.font='30px Georgia';ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=8;
+    ctx.fillText(big,38,TH-58+rise);
+    ctx.font='500 12px Arial';ctx.fillStyle='rgba(232,201,168,.95)';
+    ctx.fillText(small.split('').join('  '),39,TH-36+rise);
+    ctx.restore();ctx.textAlign='left';
   }
-  // Au repos : défilement de photos en boucle plein écran, comme avant.
+  // Au repos : défilement de photos en boucle, comme avant.
   function drawIdleTV(time){
     const ctx=tvContext,per=4.2,n=idlePhotos.length;
     if(reduced){drawSequence(ctx,[{src:idlePhotos[0],fy:0,caption:'Cynthia · Designer UX/UI'}],.5);tvTexture.needsUpdate=true;return;}
@@ -320,12 +244,22 @@ function start(){
   function drawTVChapter(i,c,state={}){
     const ctx=tvContext,total=state.total||5,progress=state.progress??0;
     if(c.kind==='title')drawTitleCard(ctx,progress,c.big,c.small,c.shots[0].src);
-    else if(c.kind==='end')drawSequence(ctx,c.shots,progress,i*7,{steps:STEP_MAP[i],big:c.big,small:c.small,contact:c.contact});
-    else drawSequence(ctx,c.shots,progress,i*7,{steps:STEP_MAP[i]});
-    // Progression discrète, dans l'écran, sous la photo
-    const bw=PW-36,bx=PX+18,by=TH-12;
+    else if(c.kind==='end'){
+      drawSequence(ctx,c.shots,progress,i*7);
+      const grad=ctx.createLinearGradient(0,TH-130,0,TH);grad.addColorStop(0,'rgba(8,22,16,0)');grad.addColorStop(1,'rgba(8,22,16,.55)');
+      ctx.fillStyle=grad;ctx.fillRect(0,TH-130,TW,130);
+      const a=clamp01(progress/.25);ctx.save();ctx.globalAlpha=a;ctx.textAlign='left';
+      ctx.fillStyle='#f4f1e2';ctx.font='28px Georgia';ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=8;
+      ctx.fillText(c.big,38,TH-72);
+      ctx.font='500 12px Arial';ctx.fillStyle='rgba(232,201,168,.95)';ctx.fillText(c.small.split('').join('  '),39,TH-50);
+      ctx.font='400 15px Arial';ctx.fillStyle='rgba(244,241,226,.94)';ctx.fillText(c.contact,38,TH-26);
+      ctx.restore();ctx.textAlign='left';
+    }
+    else drawSequence(ctx,c.shots,progress,i*7);
+    // Progression discrète, dans l'écran
+    const bw=TW-76,bx=38,by=TH-12;
     ctx.fillStyle='rgba(244,241,226,.28)';ctx.fillRect(bx,by,bw,3);
-    ctx.fillStyle='#4fc3cf';ctx.fillRect(bx,by,bw*((i+progress)/total),3);
+    ctx.fillStyle='#df8065';ctx.fillRect(bx,by,bw*((i+progress)/total),3);
     if(state.paused&&!state.reduced)text(ctx,i===total-1?'↺':'❚❚',TW-52,48,24,'#f4f1e2');
     tvTexture.needsUpdate=true;
   }
