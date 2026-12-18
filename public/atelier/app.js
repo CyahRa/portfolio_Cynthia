@@ -5,6 +5,7 @@ import { RoomTour } from './RoomTour.js';
 import { createAtelierWorld } from './AtelierWorld.js';
 import {loadPortfolio,createArtwork,palette,assetURL,drawImageFit} from './PortfolioContent.js';
 import {PortfolioUI,sections} from './PortfolioUI.js';
+import {createQuestGame} from './CynthiaQuest.js';
 
 const $ = (id) => document.getElementById(id);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -34,7 +35,7 @@ function start(){
   let entryState='door',entryStart=0,knockStart=0,knockTimer=0,doorPivot=null,seated=false,seatAmount=0;
   const ui=new PortfolioUI(portfolio,{
     navigate:navigateSection,preview:previewSection,home:goHome,back:backRoom,
-    light:toggleLight,release:()=>tour.release(),project:chooseProject,cycle:cycleProject,knock:knockAndEnter,standUp:()=>standUp(true),chapter:(i,c,state)=>drawTVChapter(i,c,state),
+    light:toggleLight,release:()=>tour.release(),project:chooseProject,cycle:cycleProject,knock:knockAndEnter,standUp:()=>standUp(true),gameInput:(n,d)=>quest.setInput(n,d),gameSkip:()=>quest.skip(),gameReplay:()=>{quest.replay();ui.setGameFinal(false);drawQuest();},
     filter:indices=>{activeIndices=indices;focusIndex=indices.includes(focusIndex)?focusIndex:indices[0];keyboardSelection=true;},
     dismiss:kind=>{if(kind==='project'){state='gallery';document.body.dataset.view=state;ui.setView(state);}}
   });
@@ -45,8 +46,8 @@ function start(){
   function ensureInside(){if(entryState==='inside')return;clearTimeout(knockTimer);finishEntry();}
   function previewSection(id){cancelPending();ensureInside();ui.dismiss(false);backRoom();ui.hideWelcome();tour.focusObject(id);document.body.dataset.activeSection=id;}
   function navigateSection(id){if(id==='about'){sitDown();return;}standUp(false);previewSection(id);pendingOpen=setTimeout(()=>{if(id==='projects')openGallery();else ui.openSection(id);},reduced?0:1250);}
-  function sitDown(){cancelPending();ensureInside();ui.dismiss(false);ui.endGuide();backRoom();ui.hideWelcome();tour.focus('salon');seated=true;ui.startDocumentary(reduced,(i,c,state)=>drawTVChapter(i,c,state));ui.announce('Assieds-toi, le documentaire commence.');}
-  function standUp(announce){if(!seated)return;seated=false;ui.stopDocumentary();drawIdleTV(tvTime);tour.focus('salon');if(announce)ui.announce('Debout. Continue à explorer librement.');}
+  function sitDown(){cancelPending();ensureInside();ui.dismiss(false);ui.endGuide();backRoom();ui.hideWelcome();tour.focus('salon');seated=true;ui.startGame();quest.start();drawQuest();ui.announce('Cynthia Quest commence. Avance avec les flèches ou les boutons, saute pour ramasser les étoiles et découvrir Cynthia.');}
+  function standUp(announce){if(!seated)return;seated=false;ui.stopGame();quest.stop();drawQuest();tour.focus('salon');if(announce)ui.announce('Debout. Continue à explorer librement.');}
   function goHome(){cancelPending();standUp(false);ensureInside();ui.dismiss(false);backRoom();tour.focus('overview');ui.showWelcome();}
   function toggleLight(){night=!night;document.body.dataset.theme=night?'night':'day';ui.setLight(night);}
   function cycleProject(direction){keyboardSelection=true;hovered=null;pointer.set(9,9);const at=activeIndices.indexOf(focusIndex);focusIndex=activeIndices[(at+direction+activeIndices.length)%activeIndices.length];ui.setSelected(focusIndex);}
@@ -155,114 +156,18 @@ function start(){
     const shadow=new THREE.Mesh(new THREE.PlaneGeometry(size.x+.24,size.z+.24),shadowMaterial);shadow.rotation.x=-Math.PI/2;shadow.position.set(center.x,.002,center.z);shadow.userData.decorative=true;model.add(shadow);
   }
   function tagModel(model,type,zone,section){model.traverse(o=>{if(!o.isMesh||o.userData.decorative)return;o.userData={...o.userData,type,zone,section};hitTargets.push(o);for(const m of(Array.isArray(o.material)?o.material:[o.material]))materialActions.set(m,{type,zone});});}
-  /* --- Télé-film : photos plein écran, fondu enchaîné, Ken Burns, titres façon générique --- */
-  const tvCanvas=canvas(1440,800),tvContext=tvCanvas.getContext('2d');tvContext.scale(2,2);const tvTexture=tex(tvCanvas);tvTexture.anisotropy=8;
+  /* --- Cynthia Quest : jeu jouable dans la télé (texture allégée pour mobile) --- */
+  const tvCanvas=canvas(1080,600),tvContext=tvCanvas.getContext('2d');tvContext.scale(1.5,1.5);const tvTexture=tex(tvCanvas);tvTexture.anisotropy=4;
   const tvMaterial=new THREE.MeshStandardMaterial({map:tvTexture,emissiveMap:tvTexture,emissive:'#ffffff',emissiveIntensity:.95,roughness:.26});
   const tvGlow=new THREE.PointLight('#9bcbbd',.5,5,2);tvGlow.position.set(-3.25,2.0,1.45);scene.add(tvGlow);
-  const TW=720,TH=400;
-  const filmImages=new Map();
-  function filmImage(path){if(!filmImages.has(path)){const img=new Image();img.src=assetURL(path);img.decode().then(()=>{if(reduced&&!seated)drawIdleTV(0);}).catch(()=>{});filmImages.set(path,img);}return filmImages.get(path);}
-  // Préchargement : portraits, photos hackathon/awards, captures projets.
-  const idlePhotos=['assets/portrait-home.webp','assets/gallery-01.webp','assets/gallery-02.webp','assets/gallery-03.webp','assets/gallery-04.webp','assets/portrait-about.webp','assets/project-04-1.webp','assets/project-06-1.webp','assets/portrait-secondary.webp'];
-  [...idlePhotos,...portfolio.projects.map(p=>p.image)].forEach(filmImage);
-  const clamp01=v=>Math.max(0,Math.min(1,v));
-  const fadeInOut=(t,a=.12,b=.88)=>clamp01(Math.min(t/a,(1-t)/(1-b)));
-  // Photo plein écran (cover), zoom lent + léger panoramique, point focal haut pour garder les visages.
-  function drawPhotoCover(ctx,img,t,seed=0,alpha=1,fy=.22){
-    if(!img||!img.complete||!img.naturalWidth)return false;
-    const zoom=1.06+.09*t,scale=Math.max(TW/img.naturalWidth,TH/img.naturalHeight)*zoom;
-    const w=img.naturalWidth*scale,h=img.naturalHeight*scale;
-    const panX=(seed%2?1:-1)*(t-.5)*Math.min(26,(w-TW)/2),panY=(t-.5)*Math.min(14,Math.max(0,(h-TH)/2));
-    const x=(TW-w)/2+panX,y=Math.min(0,(TH-h)*fy)+panY;
-    ctx.save();ctx.globalAlpha=alpha;ctx.drawImage(img,x,y,w,h);ctx.restore();return true;
+  const questImages={};
+  for(const [key,path] of Object.entries({portrait:'assets/portrait-home.webp',portrait2:'assets/portrait-about.webp',hackathon:'assets/gallery-02.webp',awards:'assets/gallery-01.webp',iinb:'assets/project-01-1.webp',retailspot:'assets/project-04-1.webp',f1nity:'assets/project-06-1.webp'})){
+    const img=new Image();img.src=assetURL(path);img.decode().then(()=>drawQuest()).catch(()=>{});questImages[key]=img;
   }
-  // Capture projet : fond flouté plein écran + image nette contenue, comme un plan de film.
-  function drawShotContain(ctx,img,t,alpha=1){
-    if(!img||!img.complete||!img.naturalWidth)return false;
-    ctx.save();ctx.globalAlpha=alpha;
-    ctx.filter='blur(18px) brightness(.55)';const bs=Math.max(TW/img.naturalWidth,TH/img.naturalHeight)*1.15;
-    ctx.drawImage(img,(TW-img.naturalWidth*bs)/2,(TH-img.naturalHeight*bs)/2,img.naturalWidth*bs,img.naturalHeight*bs);
-    ctx.filter='none';const s=Math.min((TW-90)/img.naturalWidth,(TH-56)/img.naturalHeight)*(1+.03*t);
-    const w=img.naturalWidth*s,h=img.naturalHeight*s;
-    ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=26;ctx.shadowOffsetY=8;
-    ctx.drawImage(img,(TW-w)/2,(TH-h)/2-8,w,h);ctx.restore();return true;
-  }
-  function drawShot(ctx,shot,t,seed,alpha){
-    const img=filmImage(shot.src);
-    return shot.contain?drawShotContain(ctx,img,t,alpha):drawPhotoCover(ctx,img,t,seed,alpha,shot.fy??.22);
-  }
-  // Séquence de plans : fondu enchaîné entre photos, sous-titre en bas façon générique.
-  function drawSequence(ctx,shots,progress,seedBase=0){
-    ctx.fillStyle='#0d1f18';ctx.fillRect(0,0,TW,TH);
-    const n=shots.length,pos=clamp01(progress)*n,idx=Math.min(n-1,Math.floor(pos)),local=pos-idx;
-    const fade=.22; // part du plan consacrée au fondu
-    drawShot(ctx,shots[idx],local,seedBase+idx,1);
-    if(idx>0&&local<fade)drawShot(ctx,shots[idx-1],1,seedBase+idx-1,1-local/fade);
-    // Voile bas léger pour le sous-titre, la photo domine.
-    const grad=ctx.createLinearGradient(0,TH-84,0,TH);grad.addColorStop(0,'rgba(8,20,15,0)');grad.addColorStop(1,'rgba(8,20,15,.5)');
-    ctx.fillStyle=grad;ctx.fillRect(0,TH-84,TW,84);
-    const caption=shots[idx].caption;
-    if(caption){
-      const a=fadeInOut(local,.06,.96),lines=String(caption).split('\n');
-      ctx.save();ctx.globalAlpha=a;ctx.textAlign='left';
-      // Légende discrète façon générique : petit texte léger, bandeau fin et transparent.
-      ctx.fillStyle='rgba(8,20,15,.42)';ctx.fillRect(0,TH-66,TW,50);
-      ctx.fillStyle='rgba(223,128,101,.85)';ctx.fillRect(38,TH-66,22,2);
-      const fit=(text,weight,size)=>{let px=size;ctx.font=`${weight} ${px}px Arial`;while(ctx.measureText(text).width>TW-76&&px>12){px-=1;ctx.font=`${weight} ${px}px Arial`;}return px;};
-      ctx.fillStyle='#f4f1e2';ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=5;
-      fit(lines[0],600,20);ctx.fillText(lines[0],38,TH-40);
-      if(lines[1]){ctx.fillStyle='rgba(232,226,207,.92)';fit(lines[1],400,17);ctx.fillText(lines[1],38,TH-20);}
-      ctx.restore();
-    }
-  }
-  function drawTitleCard(ctx,progress,big,small,photo){
-    ctx.fillStyle='#0d1f18';ctx.fillRect(0,0,TW,TH);
-    drawPhotoCover(ctx,filmImage(photo),progress,1,1,0);
-    // Léger voile bas seulement : la photo domine, titre discret en bas à gauche façon générique.
-    const grad=ctx.createLinearGradient(0,TH-120,0,TH);grad.addColorStop(0,'rgba(8,22,16,0)');grad.addColorStop(1,`rgba(8,22,16,${.42+.18*clamp01(progress*2)})`);
-    ctx.fillStyle=grad;ctx.fillRect(0,TH-120,TW,120);
-    const a=clamp01(progress/.22),rise=(1-a)*8;
-    ctx.save();ctx.globalAlpha=a;ctx.textAlign='left';
-    ctx.fillStyle='#f4f1e2';ctx.font='30px Georgia';ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=8;
-    ctx.fillText(big,38,TH-58+rise);
-    ctx.font='500 12px Arial';ctx.fillStyle='rgba(232,201,168,.95)';
-    ctx.fillText(small.split('').join('  '),39,TH-36+rise);
-    ctx.restore();ctx.textAlign='left';
-  }
-  // Au repos : défilement de photos en boucle, comme avant.
-  function drawIdleTV(time){
-    const ctx=tvContext,per=4.2,n=idlePhotos.length;
-    if(reduced){drawSequence(ctx,[{src:idlePhotos[0],fy:0,caption:'Cynthia · Designer UX/UI'}],.5);tvTexture.needsUpdate=true;return;}
-    const pos=(time/per)%n,idx=Math.floor(pos),local=pos-idx;
-    drawSequence(ctx,idlePhotos.map(src=>({src,fy:src.includes('portrait-home')?0:src.includes('portrait')?.08:.22})),(idx+local)/n);
-    ctx.save();ctx.globalAlpha=.88;ctx.fillStyle='#f4f1e2';ctx.font='500 15px Arial';ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=5;
-    ctx.fillText('Cynthia · Designer UX/UI',38,TH-24);ctx.restore();
-    tvTexture.needsUpdate=true;
-  }
-  drawIdleTV(0);
-  // Assis : le film, séquence par séquence (piloté par la télécommande).
-  function drawTVChapter(i,c,state={}){
-    const ctx=tvContext,total=state.total||5,progress=state.progress??0;
-    if(c.kind==='title')drawTitleCard(ctx,progress,c.big,c.small,c.shots[0].src);
-    else if(c.kind==='end'){
-      drawSequence(ctx,c.shots,progress,i*7);
-      const grad=ctx.createLinearGradient(0,TH-130,0,TH);grad.addColorStop(0,'rgba(8,22,16,0)');grad.addColorStop(1,'rgba(8,22,16,.55)');
-      ctx.fillStyle=grad;ctx.fillRect(0,TH-130,TW,130);
-      const a=clamp01(progress/.25);ctx.save();ctx.globalAlpha=a;ctx.textAlign='left';
-      ctx.fillStyle='#f4f1e2';ctx.font='28px Georgia';ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=8;
-      ctx.fillText(c.big,38,TH-72);
-      ctx.font='500 12px Arial';ctx.fillStyle='rgba(232,201,168,.95)';ctx.fillText(c.small.split('').join('  '),39,TH-50);
-      ctx.font='400 15px Arial';ctx.fillStyle='rgba(244,241,226,.94)';ctx.fillText(c.contact,38,TH-26);
-      ctx.restore();ctx.textAlign='left';
-    }
-    else drawSequence(ctx,c.shots,progress,i*7);
-    // Progression discrète, dans l'écran
-    const bw=TW-76,bx=38,by=TH-12;
-    ctx.fillStyle='rgba(244,241,226,.28)';ctx.fillRect(bx,by,bw,3);
-    ctx.fillStyle='#df8065';ctx.fillRect(bx,by,bw*((i+progress)/total),3);
-    if(state.paused&&!state.reduced)text(ctx,i===total-1?'↺':'❚❚',TW-52,48,24,'#f4f1e2');
-    tvTexture.needsUpdate=true;
-  }
+  const quest=createQuestGame({images:questImages,reduced,announce:t=>ui.announce(t),onFinal:()=>ui.setGameFinal(true)});
+  function drawQuest(){quest.draw(tvContext);tvTexture.needsUpdate=true;}
+  drawQuest();
+  window.__cynthiaQuest=quest;
   tagModel(books,'section','bureau','skills');
   for(const [j,label] of ['PARCOURS','CHALLENGES'].entries()){
     const frame=group(.95+j*1.77,2.56,-4.30),c=canvas(480,650),ctx=c.getContext('2d');ctx.fillStyle=j?'#e7bd77':'#a9c5cb';ctx.fillRect(0,0,480,650);text(ctx,label,30,62,24,'#304936');text(ctx,j?'Créer.':'Grandir.',30,168,62,'#304936','Georgia');ctx.strokeStyle=j?'#9b615c':'#5d8494';ctx.lineWidth=5;for(let i=0;i<10;i++){ctx.beginPath();for(let x=45;x<440;x+=3){const y=370+Math.sin(x*.017+i*.13)*70+i*11;ctx.lineTo(x,y);}ctx.stroke();}text(ctx,j?'RENCONTRES & EXPÉRIENCES':'MADAGASCAR · MULTIMÉDIA',30,610,15);box(1.28,1.73,.045,black,0,0,0,frame);const art=new THREE.Mesh(new THREE.PlaneGeometry(1.20,1.65),new THREE.MeshBasicMaterial({map:tex(c)}));art.position.z=.026;frame.add(art);tagModel(frame,'section','chambre','parcours');assemble(frame,2.8+j*.25,.5,.04);
@@ -361,10 +266,17 @@ function start(){
     if(state==='gallery'){if(Math.abs(delta)>5&&performance.now()-lastGalleryWheel>550){cycleProject(delta>0?1:-1);lastGalleryWheel=performance.now();}return;}
     if(state==='room')changeTour(THREE.MathUtils.clamp(delta,-400,400));
   },{passive:false});
-  renderer.domElement.tabIndex=0;renderer.domElement.setAttribute('role','application');renderer.domElement.setAttribute('aria-label','Atelier fermé de Cynthia. Frappe à la porte ou clique-la pour entrer, puis balade-toi librement. Appartement interactif. Fais défiler ou glisse verticalement pour visiter le salon, le coin nuit puis le bureau. Clique sur un meuble pour t’en approcher, sur la télévision pour découvrir Cynthia, sur les cadres pour son parcours, sur le lit pour changer la lumière, sur l’ordinateur pour explorer les projets. Le menu Explorer donne accès aux six rubriques. Flèches haut et bas : étape précédente ou suivante. Origine : vue d’ensemble. Fin : bureau. Entrée : projets. Échap : retour.');
+  renderer.domElement.tabIndex=0;renderer.domElement.setAttribute('role','application');renderer.domElement.setAttribute('aria-label','Atelier fermé de Cynthia. Frappe à la porte ou clique-la pour entrer, puis balade-toi librement. Appartement interactif. Fais défiler ou glisse verticalement pour visiter le salon, le coin nuit puis le bureau. Clique sur un meuble pour t’en approcher, sur la télévision pour jouer à Cynthia Quest et découvrir Cynthia, sur les cadres pour son parcours, sur le lit pour changer la lumière, sur l’ordinateur pour explorer les projets. Le menu Explorer donne accès aux six rubriques. Flèches haut et bas : étape précédente ou suivante. Origine : vue d’ensemble. Fin : bureau. Entrée : projets. Échap : retour.');
   document.addEventListener('keydown',e=>{
     if(e.ctrlKey||e.metaKey||e.altKey||ui.isOpen||ui.menuOpen||e.target.closest?.('button,a,input,textarea,select'))return;
     if(entryState==='knocking'||entryState==='opening')return;
+    if(seated){
+      const k=e.key.toLowerCase();
+      if(['arrowleft','a','q'].includes(k)){e.preventDefault();quest.setInput('left',true);return;}
+      if(['arrowright','d'].includes(k)){e.preventDefault();quest.setInput('right',true);return;}
+      if(['arrowup','w','z',' '].includes(k)||e.code==='Space'){e.preventDefault();if(!e.repeat)quest.setInput('jump',true);return;}
+      if(e.key!=='Escape')return;
+    }
     if(e.key==='Escape'){if(entryState==='door')return;cancelPending();if(state==='focus'){state='gallery';ui.setView(state);}else if(state==='gallery')backRoom();else{ui.endGuide();goHome();}document.body.dataset.view=state;return;}
     if(state==='room'){
       if(['ArrowDown','ArrowRight','PageDown','+','='].includes(e.key)){e.preventDefault();if(entryState==='door'){knockAndEnter();return;}ui.hideWelcome();if(ui.guide>=0)ui.nextGuide();else tour.step(1);}
@@ -377,6 +289,7 @@ function start(){
       if(e.key==='Enter'&&!e.repeat)chooseProject(focusIndex);
     }
   });
+  document.addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(['arrowleft','a','q'].includes(k))quest.setInput('left',false);if(['arrowright','d'].includes(k))quest.setInput('right',false);});
   renderer.domElement.addEventListener('pointermove',e=>{
     keyboardSelection=false;pointerMoved=true;
     mouse.set((e.clientX/innerWidth-.5)*2,(e.clientY/innerHeight-.5)*2);lastMouseMove=performance.now();
@@ -452,7 +365,7 @@ function start(){
     else if(entryDrive){const easeC=reduced?1:1-Math.exp(-dt*3.2);camera.position.lerp(camPos,easeC);renderLook.lerp(look,easeC);}
     else{camera.position.lerp(camPos,reduced?1:1-Math.exp(-dt*6));renderLook.lerp(look,reduced?1:1-Math.exp(-dt*5));}
     camera.lookAt(renderLook);
-    if(!seated&&galleryAmount<.1){if(!reduced){tvTime+=dt;if(now-lastTVFrame>33){lastTVFrame=now;drawIdleTV(tvTime);}}}
+    if(galleryAmount<.1&&now-lastTVFrame>33){lastTVFrame=now;quest.update(seated?dt:Math.min(dt,.05));drawQuest();}
     
     const vx=0,vy=isMobile&&state==='room'?innerHeight*.03*(1-Math.max(tour.progress,tour.shotMix)):0;camera.setViewOffset(innerWidth,innerHeight,vx,vy,innerWidth,innerHeight);camera.updateProjectionMatrix();
     // Cards unfold from the screen into a navigable arc; the apartment remains behind them.
