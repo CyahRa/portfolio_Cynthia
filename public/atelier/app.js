@@ -156,7 +156,10 @@ function start(){
   }
   function tagModel(model,type,zone,section){model.traverse(o=>{if(!o.isMesh||o.userData.decorative)return;o.userData={...o.userData,type,zone,section};hitTargets.push(o);for(const m of(Array.isArray(o.material)?o.material:[o.material]))materialActions.set(m,{type,zone});});}
   /* --- Télé-film : photos plein écran, fondu enchaîné, Ken Burns, titres façon générique --- */
-  const tvCanvas=canvas(2880,1600),tvContext=tvCanvas.getContext('2d');tvContext.scale(4,4);const tvTexture=tex(tvCanvas);tvTexture.anisotropy=renderer.capabilities.getMaxAnisotropy();
+  // Résolution modérée : une texture géante ré-uploadée à chaque frame sature le GPU mobile
+  // (tremblements, écran noir). Les textes restent grands, dessinés en unités logiques 720×400.
+  const tvScale=innerWidth<=760?2:3;
+  const tvCanvas=canvas(720*tvScale,400*tvScale),tvContext=tvCanvas.getContext('2d');tvContext.scale(tvScale,tvScale);const tvTexture=tex(tvCanvas);tvTexture.anisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),4);tvTexture.generateMipmaps=false;tvTexture.minFilter=THREE.LinearFilter;
   const tvMaterial=new THREE.MeshStandardMaterial({map:tvTexture,emissiveMap:tvTexture,emissive:'#ffffff',emissiveIntensity:.95,roughness:.26});
   const tvGlow=new THREE.PointLight('#9bcbbd',.5,5,2);tvGlow.position.set(-3.25,2.0,1.45);scene.add(tvGlow);
   const TW=720,TH=400;
@@ -317,8 +320,12 @@ function start(){
   }
   drawIdleTV(0);
   // Assis : le film, séquence par séquence (piloté par la télécommande).
+  let lastTVDraw=0,lastTVKey='';
   function drawTVChapter(i,c,state={}){
     const ctx=tvContext,total=state.total||5,progress=state.progress??0;
+    const key=i+'|'+(state.paused?'p':'r'),nowMs=performance.now();
+    if(key===lastTVKey&&progress<1&&nowMs-lastTVDraw<66)return; // ~15 fps max : upload texture allégé
+    lastTVKey=key;lastTVDraw=nowMs;
     if(c.kind==='title')drawTitleCard(ctx,progress,c.big,c.small,c.shots[0].src);
     else if(c.kind==='end')drawSequence(ctx,c.shots,progress,i*7,{steps:STEP_MAP[i],big:c.big,small:c.small,contact:c.contact});
     else drawSequence(ctx,c.shots,progress,i*7,{steps:STEP_MAP[i]});
@@ -402,7 +409,7 @@ function start(){
   const roomCam=new THREE.Vector3(),roomTarget=new THREE.Vector3(),galleryCam=new THREE.Vector3(),galleryTarget=new THREE.Vector3(),camPos=new THREE.Vector3(),look=new THREE.Vector3(),focusCam=new THREE.Vector3(),focusTarget=new THREE.Vector3(),doorCam=new THREE.Vector3(),seatedCam=new THREE.Vector3(.55,1.42,1.45),seatedTarget=new THREE.Vector3(-3.8,1.95,1.45),doorTarget=new THREE.Vector3(2.0,1.28,5.58),entryWaypoint=new THREE.Vector3(2.0,1.62,4.35);let isMobile=innerWidth<=760;const renderLook=new THREE.Vector3();let lastGalleryWheel=0;
   function layout(){
     isMobile=innerWidth<=760;camera.aspect=innerWidth/innerHeight;camera.fov=isMobile?58:46;
-    renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,isMobile?1.75:2));
+    renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,isMobile?1.5:2));
     if(isMobile){
       roomTarget.set(-.9,1.1,-.8);roomCam.set(2.9,2.5,4.9);doorCam.set(2.0,1.55,8.55);seatedCam.set(.95,1.44,1.45); // un peu plus haut : on voit par-dessus le vase de la table basse
       galleryCam.set(-.6,2.05,3.25);galleryTarget.set(-.6,1.85,-1.8);
@@ -518,7 +525,7 @@ function start(){
     else if(entryDrive){const easeC=reduced?1:1-Math.exp(-dt*3.2);camera.position.lerp(camPos,easeC);renderLook.lerp(look,easeC);}
     else{camera.position.lerp(camPos,reduced?1:1-Math.exp(-dt*6));renderLook.lerp(look,reduced?1:1-Math.exp(-dt*5));}
     camera.lookAt(renderLook);
-    if(!seated&&galleryAmount<.1){if(!reduced){tvTime+=dt;if(now-lastTVFrame>33){lastTVFrame=now;drawIdleTV(tvTime);}}}
+    if(!seated&&galleryAmount<.1){if(!reduced){tvTime+=dt;if(now-lastTVFrame>66){lastTVFrame=now;drawIdleTV(tvTime);}}}
     
     const vx=0,vy=isMobile&&state==='room'?innerHeight*.03*(1-Math.max(tour.progress,tour.shotMix)):0;camera.setViewOffset(innerWidth,innerHeight,vx,vy,innerWidth,innerHeight);camera.updateProjectionMatrix();
     // Cards unfold from the screen into a navigable arc; the apartment remains behind them.
