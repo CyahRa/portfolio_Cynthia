@@ -56,7 +56,7 @@ function start(){
   function cyl(rt,rb,h,material,x,y,z,parent=room,segments=32){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,segments),material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}
   function sphere(r,material,x,y,z,parent=room){const m=new THREE.Mesh(new THREE.SphereGeometry(r,24,16),material);m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m;}
   function group(x=0,y=0,z=0){const g=new THREE.Group();g.position.set(x,y,z);room.add(g);return g;}
-  function assemble(obj,at,offset=1,rotation=.08){tracks.push({obj,at:reduced?0:at,duration:reduced?.01:1.2,pos:obj.position.clone(),scale:obj.scale.clone(),rot:obj.rotation.clone(),offset,rotation});obj.visible=false;}
+  function assemble(obj,at,offset=1,rotation=.08,grow=.3){tracks.push({obj,at:reduced?0:at*.5,duration:reduced?.01:.75,pos:obj.position.clone(),scale:obj.scale.clone(),rot:obj.rotation.clone(),offset:offset*.55,rotation:rotation*.6,grow});obj.visible=false;}
   function tex(c){const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),8);return t;}
   let seed=88;function rand(){seed=(seed*16807)%2147483647;return(seed-1)/2147483646;}
   const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),mat('#c7dce5'));ground.rotation.x=-Math.PI/2;ground.position.y=-.16;ground.receiveShadow=true;scene.add(ground);
@@ -67,33 +67,36 @@ function start(){
   // Shell pieces never cast shadows, so the interior stays bright and readable.
   const shellMat=mat('#e9dcc4',.95),ceilingMat=mat('#f4ecdb',.95),corridorMat=mat('#dcc7a8',.95);
   function shellBox(w,h,d,material,x,y,z){const m=box(w,h,d,material,x,y,z);m.castShadow=false;return m;}
-  shellBox(8.3,.14,11.4,ceilingMat,0,3.66,0);                       // plafond
-  shellBox(8.3,3.66,.14,shellMat,0,1.83,-5.62);                     // mur du fond
-  shellBox(.14,3.66,11.4,shellMat,-4.07,1.83,0);                    // mur gauche
-  shellBox(.14,3.66,11.4,shellMat,4.07,1.83,0);                     // mur droit
-  shellBox(5.57,3.66,.14,shellMat,-1.365,1.83,5.58);                // façade, gauche de la porte
-  shellBox(1.57,3.66,.14,shellMat,3.365,1.83,5.58);                 // façade, droite de la porte
-  shellBox(1.16,1.30,.14,shellMat,2.0,3.01,5.58);                   // linteau au-dessus de la porte
-  for(const z of[-3.6,0,3.6])shellBox(8.3,.16,.18,wood,0,3.52,z);   // poutres
+  assemble(shellBox(8.3,3.66,.14,shellMat,0,1.83,-5.62),.7,.5,0,.94);   // mur du fond
+  assemble(shellBox(.14,3.66,11.4,shellMat,-4.07,1.83,0),.9,.5,0,.94);  // mur gauche
+  assemble(shellBox(.14,3.66,11.4,shellMat,4.07,1.83,0),1.1,.5,0,.94);  // mur droit
+  assemble(shellBox(8.3,.14,11.4,ceilingMat,0,3.66,0),1.5,.45,0,.96);   // plafond
+  assemble(shellBox(5.57,3.66,.14,shellMat,-1.365,1.83,5.58),1.9,.5,0,.94); // façade, gauche de la porte
+  assemble(shellBox(1.57,3.66,.14,shellMat,3.365,1.83,5.58),2.05,.5,0,.94); // façade, droite de la porte
+  assemble(shellBox(1.16,1.30,.14,shellMat,2.0,3.01,5.58),2.2,.4,0,.94);    // linteau au-dessus de la porte
+  [-3.6,0,3.6].forEach((z,i)=>assemble(shellBox(8.3,.16,.18,wood,0,3.52,z),1.65+i*.12,.35,0,.97)); // poutres
   const bulbMat=new THREE.MeshStandardMaterial({color:'#ffe2ae',emissive:'#ffc36a',emissiveIntensity:1.6,roughness:.4});
-  for(const[x,z]of[[-.85,1.45],[-2.1,-3.35],[2.03,-2.89]]){        // suspensions
-    cyl(.012,.012,.55,black,x,3.32,z).castShadow=false;
-    cyl(.15,.27,.24,mat('#df8065',.6),x,2.98,z).castShadow=false;
-    sphere(.06,bulbMat,x,2.88,z).castShadow=false;
-  }
+  [[-.85,1.45],[-2.1,-3.35],[2.03,-2.89]].forEach(([x,z],i)=>{      // suspensions
+    const lampGroup=group(x,0,z);
+    cyl(.012,.012,.55,black,0,3.32,0,lampGroup).castShadow=false;
+    cyl(.15,.27,.24,mat('#df8065',.6),0,2.98,0,lampGroup).castShadow=false;
+    sphere(.06,bulbMat,0,2.88,0,lampGroup).castShadow=false;
+    assemble(lampGroup,2.3+i*.15,.3,0,.9);
+  });
   const ceilingGlow=new THREE.PointLight('#ffd9a0',7,11,1.6);ceilingGlow.position.set(0,3.1,.4);scene.add(ceilingGlow);
   // Couloir d'arrivée, face à la porte
-  shellBox(4.6,.08,3.9,mat('#c9ae8d',1),2.0,-.04,7.5);
-  shellBox(.14,3.66,3.9,corridorMat,-.37,1.83,7.5);
-  shellBox(.14,3.66,3.9,corridorMat,4.37,1.83,7.5);
-  shellBox(4.9,.14,3.9,ceilingMat,2.0,3.66,7.5);
-  shellBox(1.5,.03,.85,mat('#df8065',1),2.0,.015,6.3);              // paillasson
-  for(const x of[-.28,4.28]){sphere(.07,bulbMat,x,2.45,7.3).castShadow=false;}
+  assemble(shellBox(4.6,.08,3.9,mat('#c9ae8d',1),2.0,-.04,7.5),0,.3,0,.96); // sol du couloir
+  assemble(shellBox(.14,3.66,3.9,corridorMat,-.37,1.83,7.5),1.3,.5,0,.94);
+  assemble(shellBox(.14,3.66,3.9,corridorMat,4.37,1.83,7.5),1.45,.5,0,.94);
+  assemble(shellBox(4.9,.14,3.9,ceilingMat,2.0,3.66,7.5),1.7,.45,0,.96);    // plafond du couloir
+  assemble(shellBox(1.5,.03,.85,mat('#df8065',1),2.0,.015,6.3),3.4,.25,0,.9); // paillasson
+  [-.28,4.28].forEach((x,i)=>{const sconce=sphere(.07,bulbMat,x,2.45,7.3);sconce.castShadow=false;assemble(sconce,2.5+i*.15,.25,0,.6);});
   const corridorLight=new THREE.PointLight('#ffcf96',9,8,1.7);corridorLight.position.set(2.0,2.7,7.7);scene.add(corridorLight);
   // Encadrement + porte pivotante (charnière à gauche, ouverture vers l'intérieur)
   const doorWood=mat('#8a5a3b',.65);
-  shellBox(.1,2.46,.22,doorWood,1.40,1.23,5.58);shellBox(.1,2.46,.22,doorWood,2.60,1.23,5.58);
-  shellBox(1.32,.1,.22,doorWood,2.0,2.44,5.58);
+  assemble(shellBox(.1,2.46,.22,doorWood,1.40,1.23,5.58),2.6,.4,0,.95);
+  assemble(shellBox(.1,2.46,.22,doorWood,2.60,1.23,5.58),2.7,.4,0,.95);
+  assemble(shellBox(1.32,.1,.22,doorWood,2.0,2.44,5.58),2.8,.35,0,.95);
   doorPivot=new THREE.Group();doorPivot.position.set(1.44,0,5.58);room.add(doorPivot);
   const doorMat=mat('#276b76',.55),doorPanelMat=mat('#1f5963',.55);
   box(1.12,2.36,.07,doorMat,.56,1.18,0,doorPivot);
@@ -112,7 +115,7 @@ function start(){
   sphere(.055,brass,1.0,1.05,.10,doorPivot);
   const knobStem=cyl(.018,.018,.09,brass,1.0,1.05,.05,doorPivot);knobStem.rotation.x=Math.PI/2;
   sphere(.045,brass,1.0,1.05,-.10,doorPivot);
-  doorPivot.traverse(o=>{if(o.isMesh){o.userData={type:'door'};hitTargets.push(o);}});
+  doorPivot.traverse(o=>{if(o.isMesh){o.userData={type:'door'};hitTargets.push(o);}});assemble(doorPivot,3.0,.35,0,.96); // la porte turquoise se pose en dernier
 
   // Keep the original interactive desk as one scaled workstation in the apartment.
   const workstation=group(-2.10,0,-2.66);workstation.scale.setScalar(.64);
@@ -289,7 +292,7 @@ function start(){
     }[file];
     if(finishes)model.traverse(o=>{if(o.isMesh)for(const m of(Array.isArray(o.material)?o.material:[o.material]))if(finishes[m.name]){m.color.set(finishes[m.name]);m.map=null;m.roughness=.88;m.needsUpdate=true;}});
     if(file==='bed.glb')groundBed(model);if(file==='tv.glb')mountTelevision(model);const interaction={'bed.glb':['bed','chambre'],'tv.glb':['section','salon','about'],'sofa.glb':['section','salon','about'],'coffee-table.glb':['zone','salon'],'desk.glb':['zone','bureau'],'chair.glb':['zone','bureau'],'laptop.glb':['zone','bureau']}[file];if(interaction)tagModel(model,...interaction);model.name=file;model.position.set(...pos);model.rotation.y=rot;parent.add(model);
-    const availableAt=(performance.now()-clockStart)/1000+.05;
+    const availableAt=(performance.now()-clockStart)/500+.1;
     if(file==='apartment.glb'){
       let importedWall;model.traverse(o=>{if(o.isMesh&&o.material?.name==='walls')importedWall=o.material;});
       if(importedWall){
@@ -302,7 +305,7 @@ function start(){
     }
     else assemble(model,Math.max(at,availableAt),.85,.12);
     modelInfo.push({file,size:new THREE.Box3().setFromObject(model).getSize(new THREE.Vector3()).toArray()});
-  }catch(e){failedAssets++;console.error(`Modèle ${file}`,e);if(file==='desk.glb'){const g=group(0,0,-1.03);workstation.add(g);box(3.8,.10,1.68,wood,0,deskTop-.05,0,g);for(const x of[-1.65,1.65])for(const z of[-.6,.6])box(.08,deskTop,.08,black,x,deskTop/2,z,g);assemble(g,1.85,.9,.1);}}finally{loaded++;}})).then(()=>{rememberRoomMaterials();if(failedAssets){$('error-banner').textContent='Certains éléments 3D n’ont pas pu être chargés. La visite reste disponible.';$('error-banner').hidden=false;}});
+  }catch(e){failedAssets++;console.error(`Modèle ${file}`,e);if(file==='desk.glb'){const g=group(0,0,-1.03);workstation.add(g);box(3.8,.10,1.68,wood,0,deskTop-.05,0,g);for(const x of[-1.65,1.65])for(const z of[-.6,.6])box(.08,deskTop,.08,black,x,deskTop/2,z,g);assemble(g,Math.max(1.85,(performance.now()-clockStart)/500+.1),.9,.1);}}finally{loaded++;}})).then(()=>{rememberRoomMaterials();if(failedAssets){$('error-banner').textContent='Certains éléments 3D n’ont pas pu être chargés. La visite reste disponible.';$('error-banner').hidden=false;}});
   // Project cards unfold into an original curved exhibition inside the apartment.
   const ribbon=new THREE.Group();scene.add(ribbon);ribbon.visible=false;
   const ribbonCount=projects.length;
@@ -409,8 +412,8 @@ function start(){
   const ease=t=>1-Math.pow(1-t,3),smooth=t=>t*t*(3-2*t),projected=new THREE.Vector3();
   function tick(now){
     requestAnimationFrame(tick);if(document.hidden){lastTime=now;return;}const dt=Math.min((now-lastTime)/1000,renderer.isCompatibilityRenderer?.25:.06);lastTime=now;const elapsed=(now-clockStart)/1000;
-    for(const t of tracks){const p=THREE.MathUtils.clamp((elapsed-t.at)/t.duration,0,1);t.obj.visible=p>0;if(p===0)continue;const e=ease(p);t.obj.position.copy(t.pos);t.obj.position.y+=(1-e)*t.offset;t.obj.scale.copy(t.scale).multiplyScalar(.02+.98*e);t.obj.rotation.set(t.rot.x,t.rot.y+(1-e)*t.rotation,t.rot.z);}
-    const endAt=Math.max(reduced?.1:5.2,...tracks.map(t=>t.at+t.duration));const progress=Math.min(100,Math.floor((Math.min(elapsed/endAt,1)*.7+loaded/assets.length*.3)*100));if(progress!==lastProgress){lastProgress=progress;$('world').dataset.progress=String(progress);ui.setProgress(progress);}
+    for(const t of tracks){const p=THREE.MathUtils.clamp((elapsed-t.at)/t.duration,0,1);t.obj.visible=p>0;if(p===0)continue;const e=ease(p);t.obj.position.copy(t.pos);t.obj.position.y+=(1-e)*t.offset;t.obj.scale.copy(t.scale).multiplyScalar(t.grow+(1-t.grow)*e);t.obj.rotation.set(t.rot.x,t.rot.y+(1-e)*t.rotation,t.rot.z);}
+    const endAt=reduced?.1:2.6;const progress=Math.min(100,Math.floor((Math.min(elapsed/endAt,1)*.7+loaded/assets.length*.3)*100));if(progress!==lastProgress){lastProgress=progress;$('world').dataset.progress=String(progress);ui.setProgress(progress);}
     if(!ready&&loaded===assets.length&&elapsed>=endAt){ready=true;ui.setReady();if(requestedGallery)openGallery();}
     const rate=reduced?1:Math.min(1,dt*4);galleryAmount=THREE.MathUtils.lerp(galleryAmount,state!=='room'?1:0,rate);if(galleryAmount<.001)galleryAmount=0;if(galleryAmount>.999)galleryAmount=1;
     focusAmount=THREE.MathUtils.lerp(focusAmount,state==='focus'?1:0,rate);
