@@ -179,9 +179,11 @@ function start(){
     const now=new Date(),hh=String(now.getHours()).padStart(2,'0'),mm=String(now.getMinutes()).padStart(2,'0'),colon=now.getSeconds()%2===0?':':' ',shown=hh+colon+mm;
     if(shown===clockShown)return;clockShown=shown; // redraw seulement quand l'affichage change (1×/s, deux-points clignotants)
     clockCtx.fillStyle='#050505';clockCtx.fillRect(0,0,512,512);
+    clockCtx.save();clockCtx.translate(512,512);clockCtx.scale(-1,-1); // face du modèle vue de dos (double-sided, UV inversés) : dessin tourné à 180° pour lire l'heure dans le bon sens
     clockCtx.textAlign='center';clockCtx.textBaseline='middle';clockCtx.font='700 118px "Courier New",monospace';
     clockCtx.fillStyle='rgba(245,239,226,.08)';clockCtx.fillText('88:88',256,264); // segments éteints, comme un vrai réveil digital
     clockCtx.fillStyle='#f5efe2';clockCtx.fillText(shown,256,264);
+    clockCtx.restore();
     clockTexture.needsUpdate=true;
   }
   drawClock();setInterval(drawClock,500);
