@@ -1,11 +1,26 @@
 import {assetURL,escapeHTML as esc,safeURL} from './PortfolioContent.js';
+/* Icônes SVG fines dessinées en code (style Lucide/Feather, trait 1.5,
+   currentColor) — aucun symbole unicode, aucune image générée. */
+const ICON_PATHS={
+ tv:'<rect x="3" y="7" width="18" height="12" rx="2"/><path d="m17 2-5 5-5-5"/>',
+ route:'<circle cx="5" cy="19" r="1.8"/><circle cx="19" cy="5" r="1.8"/><path d="M6.8 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h8.2" stroke-dasharray="0.1 3.4"/>',
+ monitor:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M7 8.5h4M7 11.5h7"/>',
+ book:'<path d="M5 4a2 2 0 0 1 2-2h12v18H7a2 2 0 0 0-2 2z"/><path d="M5 20a2 2 0 0 1 2-2h12"/>',
+ file:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>',
+ phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+ compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+ guide:'<circle cx="6" cy="18" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9.5a3 3 0 0 1 0-6H16"/><path d="m14 3.5 2.5 2.5L14 8.5"/>',
+ home:'<path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>',
+ moon:'<path d="M20 13.5A8 8 0 1 1 10.5 4a6.5 6.5 0 0 0 9.5 9.5z"/>'
+};
+const icon=name=>`<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICON_PATHS[name]||''}</svg>`;
 export const sections=[
- {id:'about',title:'Cynthia',object:'La télé',label:'Télé',zone:'salon',symbol:'◉',hint:''},
- {id:'parcours',title:'Parcours',object:'Le mur',label:'Parcours',zone:'chambre',symbol:'▧',hint:''},
- {id:'projects',title:'Projets',object:'Le PC',label:'Projets',zone:'bureau',symbol:'▣',hint:''},
- {id:'skills',title:'Outils',object:'Les livres',label:'Outils',zone:'bureau',symbol:'▥',hint:''},
- {id:'cv',title:'CV',object:'La table',label:'CV',zone:'bureau',symbol:'▤',hint:''},
- {id:'contact',title:'Contact',object:'Le téléphone',label:'Contact',zone:'bureau',symbol:'◫',hint:''}
+ {id:'about',title:'Cynthia',object:'La télé',label:'Télé',zone:'salon',icon:'tv',hint:''},
+ {id:'parcours',title:'Parcours',object:'Le mur',label:'Parcours',zone:'chambre',icon:'route',hint:''},
+ {id:'projects',title:'Projets',object:'Le PC',label:'Projets',zone:'bureau',icon:'monitor',hint:''},
+ {id:'skills',title:'Outils',object:'Les livres',label:'Outils',zone:'bureau',icon:'book',hint:''},
+ {id:'cv',title:'CV',object:'La table',label:'CV',zone:'bureau',icon:'file',hint:''},
+ {id:'contact',title:'Contact',object:'Le téléphone',label:'Contact',zone:'bureau',icon:'phone',hint:''}
 ];
 const tags=a=>a.map(t=>`<span class="tag">${esc(t)}</span>`).join('');
 export class PortfolioUI{
@@ -14,12 +29,12 @@ export class PortfolioUI{
   this.root=document.createElement('div');this.root.id='interface';document.body.append(this.root);
   this.root.innerHTML=`
   <div class="loading-note" role="status"><span>L’atelier se met en place…</span><strong id="load-percent">0%</strong><div class="loading-line"><i></i></div></div>
-  <header class="hud" hidden><button class="signature" data-action="home" aria-label="Cynthia Rakotoarison — vue d’ensemble"><b>c.</b><span>Cynthia Rakotoarison<small>DESIGNER UX/UI · STAGE 6 MOIS</small></span></button><nav class="quick-nav" aria-label="Accès direct"><button data-section="projects">Projets</button><button data-section="cv">CV</button><button data-section="contact">Contact</button></nav><div><button class="quiet-button" data-action="guide">Me guider</button><button class="menu-toggle" data-action="menu" aria-expanded="false" aria-controls="explore-menu">Explorer <span aria-hidden="true">☰</span></button></div></header>
-  <nav id="explore-menu" aria-label="Plan de l’atelier" hidden><h2>Explorer</h2><button class="menu-guide" data-action="guide"><i aria-hidden="true">◉</i><span>Visite guidée</span></button>${sections.map(s=>`<button data-section="${s.id}"><i aria-hidden="true">${s.symbol}</i><span>${s.title}</span></button>`).join('')}<a href="./credits.html" target="_blank" rel="noopener">Crédits</a></nav>
-  <div class="hotspots" aria-label="Objets à explorer">${sections.map(s=>`<button class="hotspot" data-hotspot="${s.id}" data-section="${s.id}" aria-label="${s.object} : ${s.title}" hidden><i aria-hidden="true">${s.symbol}</i><span>${s.label||s.title}</span></button>`).join('')}</div>
+  <header class="hud" hidden><button class="signature" data-action="home" aria-label="Cynthia Rakotoarison — vue d’ensemble"><b>c.</b><span>Cynthia Rakotoarison<small>DESIGNER UX/UI · STAGE 6 MOIS</small></span></button><nav class="quick-nav" aria-label="Accès direct"><button data-section="projects">${icon('monitor')}<span>Projets</span></button><button data-section="cv">${icon('file')}<span>CV</span></button><button data-section="contact">${icon('phone')}<span>Contact</span></button></nav><div><button class="quiet-button" data-action="guide">${icon('guide')}<span>Me guider</span></button><button class="menu-toggle" data-action="menu" aria-expanded="false" aria-controls="explore-menu"><span>Explorer</span>${icon('compass')}</button></div></header>
+  <nav id="explore-menu" aria-label="Plan de l’atelier" hidden><h2>Explorer</h2><button class="menu-guide" data-action="guide">${icon('guide')}<span>Visite guidée</span></button>${sections.map(s=>`<button data-section="${s.id}">${icon(s.icon)}<span>${s.title}</span></button>`).join('')}<a href="./credits.html" target="_blank" rel="noopener">Crédits</a></nav>
+  <div class="hotspots" aria-label="Objets à explorer">${sections.map(s=>`<button class="hotspot" data-hotspot="${s.id}" data-section="${s.id}" aria-label="${s.object} : ${s.title}" hidden>${icon(s.icon)}<span>${s.label||s.title}</span></button>`).join('')}</div>
   <div class="door-invite" hidden><h1>Cynthia</h1><p class="door-role">Designer UX/UI</p><p class="door-stage">Stage 6 mois · fév. 2027 · Paris</p><button class="primary door-button" data-action="knock" aria-label="Frapper à la porte et entrer dans l'atelier"><span class="knock-dot" aria-hidden="true"></span><span class="door-button-text">Frapper à la porte</span></button></div>
-  <aside class="welcome" hidden><h1>Cynthia<br><em>Rakotoarison</em></h1><p>Designer UX/UI · Stage 6 mois, fév. 2027</p><div class="button-row"><button class="primary" data-action="explore">Explorer</button><button class="text-button" data-action="guide">Me guider</button></div></aside>
-  <div class="room-footer" hidden><span id="scene-hint">Glisse · clique</span><div><button class="text-button" data-action="home" aria-label="Vue d’ensemble">⌂</button><button class="icon-button" data-action="light" aria-label="Passer en ambiance nuit" aria-pressed="false">◐</button></div></div>
+  <aside class="welcome" hidden><h1>Cynthia<br><em>Rakotoarison</em></h1><p>Designer UX/UI · Stage 6 mois, fév. 2027</p><div class="button-row"><button class="primary" data-action="explore">${icon('compass')}<span>Explorer</span></button><button class="text-button" data-action="guide">${icon('guide')}<span>Me guider</span></button></div></aside>
+  <div class="room-footer" hidden><span id="scene-hint">Glisse · clique</span><div><button class="text-button" data-action="home" aria-label="Vue d’ensemble">${icon('home')}</button><button class="icon-button" data-action="light" aria-label="Passer en ambiance nuit" aria-pressed="false">${icon('moon')}</button></div></div>
   <aside class="guide" aria-label="Visite guidée" hidden><div class="guide-top"><span class="eyebrow" id="guide-count"></span><button class="text-button" data-action="end-guide" aria-label="Quitter la visite guidée">×</button></div><div class="guide-progress">${sections.map((s,i)=>`<button data-step="${i}" aria-label="Étape ${i+1} : ${s.title}"><span></span></button>`).join('')}</div><div class="guide-body"><h2 id="guide-title"></h2><button class="primary" data-action="discover">Ouvrir</button></div><div class="guide-bottom"><button class="text-button" data-action="previous" aria-label="Étape précédente">‹</button><button class="text-button" data-action="next">Suivant ›</button></div></aside>
   <section class="gallery-ui" aria-label="Galerie de projets" hidden><div class="gallery-heading"><button class="text-button" data-action="back" aria-label="Retour à l’atelier">‹ Atelier</button><h1>Projets</h1><div class="filters" role="group" aria-label="Filtrer les projets">${['UX/UI','Tous','Développement'].map(f=>`<button data-filter="${f}" aria-pressed="${f==='UX/UI'}">${f}</button>`).join('')}</div></div><div class="gallery-footer"><div><p class="eyebrow" id="project-count"></p><h2 id="project-title"></h2></div><div class="gallery-nav"><button class="text-button" data-action="previous-project" aria-label="Projet précédent">‹</button><button class="primary" data-action="open-project">Ouvrir</button><button class="text-button" data-action="next-project" aria-label="Projet suivant">›</button><button class="text-button" data-action="list">Liste</button><button class="text-button continue-guide" data-action="next" hidden>Suite ›</button></div></div></section>
   <div class="game-controls" aria-label="Contrôles du jeu Cynthia Quest" hidden>
