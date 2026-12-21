@@ -1,4 +1,4 @@
-export const palette = ['#9a7b68','#6d7683','#3f7d84','#b08d57','#5c6e7a','#8a7a72'];
+export const palette = ['#c8a276','#8a7a63','#3f7d84','#d8c9ae','#57504a','#b08d57'];
 export const assetURL = path => new URL(`./assets/portfolio/${path}`, import.meta.url).href;
 export const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function safeURL(value){try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:'#';}catch{return '#';}}
