@@ -191,6 +191,24 @@ function start(){
     ['chair.glb',1.12,[.35,.035,.74],Math.PI+.15,3.2,workstation],
     ['laptop.glb',.54,[-.85,deskTop+.05,-1.19],.12,3.1,workstation]
   ];
+  // Veilleuses + réveil sur les tables de chevet (plateau à y≈.43) : géométrie simple, assortie crème/bois/noir mat
+  const bedsideGlow=new THREE.PointLight('#ffb468',.55,2.4,2);bedsideGlow.position.set(2.03,.80,-3.78);scene.add(bedsideGlow); // une seule lumière faible partagée, léger pour mobile
+  const globeMat=new THREE.MeshStandardMaterial({color:'#ffe9c4',emissive:'#ffbe78',emissiveIntensity:1.6,roughness:.5});
+  function bedsideLamp(parent,x,z){const lamp=new THREE.Group();lamp.position.set(x,0,z);parent.add(lamp);cyl(.055,.065,.02,black,0,.01,0,lamp);cyl(.011,.011,.15,black,0,.09,0,lamp);sphere(.075,globeMat,0,.235,0,lamp).castShadow=false;return lamp;}
+  const clockCanvas=canvas(256,128),clockCtx=clockCanvas.getContext('2d');clockCtx.fillStyle='#211d1a';clockCtx.fillRect(0,0,256,128);clockCtx.textAlign='center';text(clockCtx,'07:30',128,84,58,'#ffd9a0','Georgia');
+  const clockScreenMat=new THREE.MeshStandardMaterial({map:tex(clockCanvas),emissive:'#ffffff',emissiveMap:tex(clockCanvas),emissiveIntensity:.55,roughness:.4});
+  [[.82,-1,2.05],[3.24,1,2.15]].forEach(([tableX,side,at],i)=>{
+    const decor=group(tableX,.435,-3.84);
+    bedsideLamp(decor,side*.10,-.10); // veilleuse globe chaude, côté extérieur arrière de chaque table
+    if(i===0){ // réveil sur la table de gauche, côté lit, face à la pièce
+      const clock=new THREE.Group();clock.position.set(.10,0,.13);clock.rotation.y=-.18;decor.add(clock);
+      box(.17,.095,.035,black,0,.055,0,clock);
+      const face=new THREE.Mesh(new THREE.PlaneGeometry(.145,.07),clockScreenMat);face.position.set(0,.055,.019);clock.add(face);
+      cyl(.014,.014,.012,black,-.045,.108,0,clock);cyl(.014,.014,.012,black,.045,.108,0,clock); // boutons du dessus
+      box(.13,.012,.05,black,0,.006,0,clock); // socle
+    }
+    assemble(decor,at,.3,.04);
+  });
   async function loadBase64GLB(file){const text=await (await fetch(`./assets/${file}`)).text();const bin=atob(text.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return loader.parseAsync(bytes.buffer,'./assets/');} // lit optimisé 891 Ko encodé base64 (push GitHub texte uniquement)
   const modelInfo=[];
   Promise.all(assets.map(async([file,width,pos,rot,at,parent])=>{try{
@@ -339,7 +357,7 @@ function start(){
     const galleryBackground=new THREE.Color('#33291f');scene.background.copy(dayBg).lerp(nightBg,themeAmount).lerp(galleryBackground,stageReveal);
     ground.material.color.copy(scene.background);ground.visible=true;room.visible=true;
     for(const[m,base]of roomMaterials){m.opacity=base.opacity;m.transparent=base.transparent;m.depthWrite=base.depthWrite;const action=materialActions.get(m),lit=hovered?.zone&&action?.zone===hovered.zone;const shade=(1-themeAmount*(m.isMeshBasicMaterial ? .46 : .22))*(1-stageReveal*.38);m.color.copy(base.color).multiplyScalar(shade);if(lit)m.color.lerp(new THREE.Color('#e7e7c9'),.06);}
-    ambient.intensity=THREE.MathUtils.lerp(3.2-themeAmount*2.0,2.4,stageReveal);sun.intensity=THREE.MathUtils.lerp(5.0-themeAmount*4.0,3.6,stageReveal);fill.intensity=THREE.MathUtils.lerp(1.6-themeAmount*.7,1.7,stageReveal);lampLight.intensity=(1.4+themeAmount*2.8)*(1-stageReveal);shadeMat.emissiveIntensity=.45+themeAmount*.8;tvGlow.intensity=(.25+themeAmount*.8)*(1-stageReveal);
+    ambient.intensity=THREE.MathUtils.lerp(3.2-themeAmount*2.0,2.4,stageReveal);sun.intensity=THREE.MathUtils.lerp(5.0-themeAmount*4.0,3.6,stageReveal);fill.intensity=THREE.MathUtils.lerp(1.6-themeAmount*.7,1.7,stageReveal);lampLight.intensity=(1.4+themeAmount*2.8)*(1-stageReveal);shadeMat.emissiveIntensity=.45+themeAmount*.8;tvGlow.intensity=(.25+themeAmount*.8)*(1-stageReveal);bedsideGlow.intensity=(.55+themeAmount*1.3)*(1-stageReveal);globeMat.emissiveIntensity=1.6+themeAmount*.9;
     cyanRim.intensity=stageReveal*5;violetRim.intensity=stageReveal*4;
     scene.environment=stageReveal>.1?studioEnvironment:null;
     // Ease the pointer like a slow head turn; drift back to centre when it rests.
