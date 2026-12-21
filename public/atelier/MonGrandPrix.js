@@ -9,8 +9,8 @@ const W = 720, H = 400;
 const TRACK_W = 56;                 // largeur de piste
 const SAMPLES = 240;                // points du tracé lissé
 const LAPS = 3;
-const MAX_SPEED = 195;              // px/s sur piste
-const OFF_SPEED = 62;               // px/s hors piste
+const MAX_SPEED = 162;              // px/s sur piste, maîtrisée
+const OFF_SPEED = 72;               // px/s hors piste, ralenti doux
 const STORE_KEY = 'mon-grand-prix-v1';
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -26,16 +26,12 @@ const angDiff = (a, b) => {
   return d;
 };
 
-// Circuit d'exemple inspiré de Barcelone-Catalunya (touche Cynthia, dans
-// « Mes circuits »), dessiné comme une boucle fermée vue de dessus.
+// Circuit Barcelone-Catalunya de Cynthia (modèle GLB fourni le 21/12/2026) :
+// ligne centrale extraite des bords de piste du modèle (squelettisation),
+// tournée pour remplir l'écran télé sans déformation, 240 points.
+const BARCELONA_RAW = [[450.4,92.4],[440.5,94.3],[430.7,96.4],[420.9,98.9],[411.1,101.1],[401.3,103.5],[391.4,105.5],[381.6,107.6],[371.8,110],[363.6,115.1],[353.7,115.6],[343.8,117],[333.9,117.1],[324.1,119],[314.3,121.2],[304.4,123],[294.6,124.9],[284.8,126.8],[274.9,128.9],[265.1,130.7],[255.3,132.9],[245.4,134.7],[235.6,136.7],[225.8,138.9],[216,141.1],[208.4,146.1],[202.4,144.5],[193,146.8],[184.7,150.8],[178.3,153.9],[179.5,163.7],[181.8,173.5],[173.6,176.8],[170.8,172.2],[166.8,162.9],[161.5,154.3],[152.6,156.7],[142.7,157.7],[132.9,159.9],[123,162.1],[113.2,164.7],[105.7,171.1],[103.3,181.1],[103.8,191],[106.3,200.8],[106.1,210.7],[97.3,211.5],[97.5,220.7],[91.7,228.8],[84.2,235.4],[75.8,241.1],[67.8,247.1],[59.8,252.5],[52.3,259],[45.9,266.5],[41,275.5],[37.7,285.5],[36.2,295.5],[36.7,305.4],[38.7,315.2],[42.9,324.8],[48.4,333.4],[55.1,340.7],[62.7,347.2],[71.1,352.6],[80.6,356.9],[90.7,360.2],[100.7,362.2],[110.7,363.7],[120.6,364.5],[130.5,364],[140.4,363],[150.2,361.2],[160,358.7],[169.8,356.8],[179.7,354.7],[189.5,352.2],[199.3,349.9],[209.1,347.9],[218.9,345.6],[228.8,343.5],[238.6,341.2],[248.4,338.9],[258.2,336.8],[265.4,330.7],[272.2,323.6],[276.2,314.2],[276.8,304.3],[273.7,294.5],[268.3,285.7],[260.8,279.2],[252.1,274.1],[242.3,270.5],[232.3,269],[222.4,269],[212.6,270.8],[202.7,273],[192.9,275.5],[183.3,278.1],[174.4,280.8],[164.5,281.8],[154.7,284],[144.9,286.1],[135.1,288.6],[125.2,289.2],[116,285],[111,276.3],[111.8,266.4],[117.3,258],[124.2,250.8],[131,243.7],[137.7,236.4],[144.4,229],[151.7,222.3],[158.4,215.1],[165.5,208],[172.1,201],[180.2,196.7],[188.9,191.2],[197.7,188.6],[204.9,183.5],[214.4,182.2],[224.2,180],[234,177.6],[243.8,175.4],[253.7,173.2],[263.6,172.9],[272.7,177.2],[278.3,185.4],[280.8,195.2],[283,205],[287.6,214.6],[293.8,222.5],[301,229.4],[308.3,236],[315.6,242.7],[323,249.3],[330.5,255.8],[337.6,262.7],[344.8,269.6],[352.3,276],[359.5,282.8],[367.9,288.3],[377.7,291.8],[387.7,293.3],[397.5,292.1],[407,288.4],[415.1,283.8],[423.8,278.5],[430.4,271.2],[438.1,268.6],[447.7,266.5],[457.2,261.7],[466.7,257],[475.3,251.5],[481.8,244],[485.6,234],[487.3,224],[490.4,218.2],[495.7,209.6],[502.4,202.3],[509.5,195.4],[516.6,188.5],[523.6,182.2],[530.7,175.3],[536.9,167.6],[545.3,162.4],[552.5,155.5],[559.7,148.8],[566.9,141.9],[574.3,135.2],[577.2,126.5],[584.3,119.5],[591.5,112.7],[598.7,105.9],[608.1,104.5],[617.3,108.7],[624.2,115.8],[628.5,124.5],[629.3,134.4],[627.7,144.4],[624.4,154.4],[620.5,164.2],[615,172.6],[607.6,179.3],[599.4,185.2],[590.1,189.7],[581.2,193.1],[575,200.9],[572.6,210.9],[572.7,220.9],[576.8,230.4],[583.9,237.3],[593.5,241.6],[603.4,242.4],[613,239.2],[622,234.1],[630.8,228.6],[639.7,223.4],[648.4,217.9],[657.2,212.5],[666.1,207.3],[674.9,201.9],[681.2,194.2],[681.2,185.9],[676,177.1],[674.4,167.3],[672.3,158.7],[669.9,150.1],[663.2,142.6],[664.5,132.7],[660.9,124],[662.6,114.4],[671,108.9],[677,101.7],[677.3,91.8],[673.6,82.7],[668.8,73.2],[662.9,65],[655.2,58.7],[646,54.1],[635.9,51.7],[626,51.8],[616.2,53.7],[606.4,55.8],[596.6,58.3],[586.7,60.5],[576.9,62.6],[567.1,64.8],[557.3,67],[547.5,69.4],[537.6,71.5],[527.8,73.8],[518,76.5],[509.4,80.9],[499.4,81],[489.6,83.2],[479.8,85.3],[470,87.6],[460.2,89.9]];
 function barcelonaPoints() {
-  const raw = [
-    [120, 300], [300, 312], [470, 306], [585, 282], [625, 238], [600, 196],
-    [528, 182], [470, 196], [420, 168], [398, 116], [438, 78], [520, 70],
-    [596, 92], [620, 140], [566, 128], [500, 122], [440, 140], [372, 128],
-    [322, 88], [246, 76], [176, 96], [140, 150], [168, 202], [128, 248],
-  ].map(([x, y]) => ({ x, y }));
-  return smoothLoop(raw);
+  return BARCELONA_RAW.map(([x, y]) => ({ x, y }));
 }
 
 function resample(points, step) {
@@ -85,7 +81,7 @@ export function createGrandPrix({ reduced = false, announce = () => {}, onFinal 
   if (!Array.isArray(data.circuits)) data.circuits = [];
   if (!data.records || typeof data.records !== 'object') data.records = {};
   const save = () => { try { store?.setItem(STORE_KEY, JSON.stringify(data)); } catch { /* plein : on ignore */ } };
-  const example = { id: 'barcelone', name: 'Barcelone (exemple)', points: barcelonaPoints(), example: true };
+  const example = { id: 'barcelone-catalunya', name: 'Barcelone-Catalunya', points: barcelonaPoints(), example: true, width: 48 };
   const allCircuits = () => [example, ...data.circuits];
 
   // Monoplace de Cynthia : Scuderia Ferrari SF23 (USDZ fourni) pré-rendue vue
@@ -101,6 +97,19 @@ export function createGrandPrix({ reduced = false, announce = () => {}, onFinal 
     }).catch(() => {});
   } catch { /* repli dessin */ }
 
+  // Décor Barcelone pré-rendu depuis le modèle de Cynthia (vue de dessus,
+  // WebP 44 Ko base64), aligné sur la ligne centrale ci-dessus.
+  let barcelonaBg = null;
+  try {
+    fetch('./assets/barcelona-bg.webp.b64.txt').then(r => r.text()).then(t => {
+      const bin = atob(t.replace(/\s/g, '')), bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const img = new Image();
+      img.onload = () => { barcelonaBg = img; };
+      img.src = URL.createObjectURL(new Blob([bytes], { type: 'image/webp' }));
+    }).catch(() => {});
+  } catch { /* fond vert de repli */ }
+
   let mode = 'idle'; // idle|home|draw|name|list|countdown|race|pause|result|contact
   let time = 0, attract = 0;
   let homeIndex = 0, listIndex = 0, pauseIndex = 0, resultIndex = 0;
@@ -113,7 +122,7 @@ export function createGrandPrix({ reduced = false, announce = () => {}, onFinal 
   function startRace(c) {
     circuit = c;
     const p0 = c.points[0], p1 = c.points[1];
-    car = { x: p0.x, y: p0.y, angle: Math.atan2(p1.y - p0.y, p1.x - p0.x), speed: 0 };
+    car = { x: p0.x, y: p0.y, angle: Math.atan2(p1.y - p0.y, p1.x - p0.x), vx: 0, vy: 0, speed: 0, steer: 0 };
     race = {
       t: 0, lap: 1, lapStart: 0, lapTimes: [], bestLap: null,
       lastIndex: 0, progress: 0, quarters: 0, offTrack: false,
@@ -156,7 +165,7 @@ export function createGrandPrix({ reduced = false, announce = () => {}, onFinal 
     if (mode !== 'race') return;
     race.t += dt;
     const near = nearestIndex(car.x, car.y, race.lastIndex);
-    race.offTrack = near.dist > TRACK_W / 2;
+    race.offTrack = near.dist > (circuit.width || TRACK_W) / 2 + 3;
     // Progression dépliée : un tour ne compte que si tout le circuit est parcouru.
     let delta = near.index - race.lastIndex;
     if (delta > SAMPLES / 2) delta -= SAMPLES;
@@ -164,16 +173,51 @@ export function createGrandPrix({ reduced = false, announce = () => {}, onFinal 
     if (Math.abs(delta) <= 60) race.progress += delta;
     race.lastIndex = near.index;
     race.quarters = Math.max(race.quarters, Math.floor(((race.progress % SAMPLES) + SAMPLES) % SAMPLES / (SAMPLES / 4)));
-    // Conduite : accélération automatique, frein, hors piste = ralenti.
-    const target = input.brake ? 46 : (race.offTrack ? OFF_SPEED : MAX_SPEED);
-    const rate = input.brake ? 260 : (car.speed < target ? 105 : 190);
-    car.speed += clamp(target - car.speed, -rate * dt, rate * dt);
-    const steer = (input.left ? -1 : 0) + (input.right ? 1 : 0);
-    const steerRate = 2.35 * clamp(car.speed / 110, 0.25, 1);
-    car.angle += steer * steerRate * dt;
-    car.x += Math.cos(car.angle) * car.speed * dt;
-    car.y += Math.sin(car.angle) * car.speed * dt;
-    car.x = clamp(car.x, 8, W - 8); car.y = clamp(car.y, 8, H - 8);
+    // Conduite réaliste vue de dessus (modèle bicyclette) :
+    // - braquage progressif : l'appui monte en douceur, le relâche revient
+    //   au neutre, aucun à-coup de rotation ;
+    // - rotation proportionnelle à la vitesse : à l'arrêt la voiture ne
+    //   pivote pas sur place, en roulant elle suit un arc dont le rayon
+    //   dépend du braquage (plus de braquage à basse vitesse, moins à
+    //   haute vitesse, comme une vraie direction) ;
+    // - inertie : la vitesse est un vecteur, l'adhérence ramène la
+    //   trajectoire dans l'axe de la voiture avec une légère dérive.
+    const steerTarget = (input.left ? -1 : 0) + (input.right ? 1 : 0);
+    const steerRate = steerTarget !== 0 ? 3.4 : 5.2;
+    car.steer += clamp(steerTarget - car.steer, -steerRate * dt, steerRate * dt);
+    const fwd = car.vx * Math.cos(car.angle) + car.vy * Math.sin(car.angle);
+    const maxSteerAngle = 1.0 - 0.58 * clamp(fwd / MAX_SPEED, 0, 1);
+    let yawRate = fwd * Math.tan(car.steer * maxSteerAngle) / 30;
+    if (input.brake && Math.abs(car.steer) > 0.3) yawRate *= 1.18; // frein en courbe : tourne plus court
+    car.angle += clamp(yawRate, -2.7, 2.7) * dt;
+    // Aide légère de récupération hors piste : léger rappel vers le sens
+    // de la piste, sans piloter à la place du joueur.
+    if (race.offTrack && fwd > 20) {
+      const ahead = circuit.points[(race.lastIndex + 10) % SAMPLES];
+      const want = Math.atan2(ahead.y - car.y, ahead.x - car.x);
+      car.angle += clamp(angDiff(want, car.angle), -0.38 * dt, 0.38 * dt);
+    }
+    // Accélération automatique progressive, frein dosable, hors piste doux.
+    const target = input.brake ? 34 : (race.offTrack ? OFF_SPEED : MAX_SPEED);
+    let accel;
+    if (fwd < target) accel = 82 * (1 - fwd / 300);
+    else accel = input.brake ? -168 : (race.offTrack ? -96 : -58);
+    if (input.brake && fwd <= target) accel = 0;
+    car.vx += Math.cos(car.angle) * accel * dt;
+    car.vy += Math.sin(car.angle) * accel * dt;
+    // Adhérence : la composante latérale de la vitesse se résorbe.
+    const grip = race.offTrack ? 3.4 : (input.brake ? 5.6 : 8.6);
+    const fx = Math.cos(car.angle), fy = Math.sin(car.angle);
+    const f2 = car.vx * fx + car.vy * fy;
+    let lx = car.vx - fx * f2, ly = car.vy - fy * f2;
+    const keep = Math.exp(-grip * dt);
+    lx *= keep; ly *= keep;
+    car.vx = fx * f2 + lx; car.vy = fy * f2 + ly;
+    car.x += car.vx * dt;
+    car.y += car.vy * dt;
+    if (car.x < 8 || car.x > W - 8) { car.x = clamp(car.x, 8, W - 8); car.vx = 0; }
+    if (car.y < 8 || car.y > H - 8) { car.y = clamp(car.y, 8, H - 8); car.vy = 0; }
+    car.speed = Math.hypot(car.vx, car.vy);
     // Fantôme : enregistrement du tour en cours.
     race.ghostTimer += dt;
     if (race.ghostTimer >= 0.1) {
@@ -349,36 +393,36 @@ export function createGrandPrix({ reduced = false, announce = () => {}, onFinal 
   }
 
   // ---------- Rendu ----------
-  function drawTrack(ctx, points, { dim = false } = {}) {
+  function drawTrack(ctx, points, { dim = false, width = TRACK_W } = {}) {
     const path = () => {
       ctx.beginPath();
       points.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
       ctx.closePath();
     };
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    path(); ctx.strokeStyle = '#e8e4da'; ctx.lineWidth = TRACK_W + 12; ctx.stroke();
-    path(); ctx.strokeStyle = '#c8102e'; ctx.lineWidth = TRACK_W + 12;
+    path(); ctx.strokeStyle = '#e8e4da'; ctx.lineWidth = width + 10; ctx.stroke();
+    path(); ctx.strokeStyle = '#c8102e'; ctx.lineWidth = width + 10;
     ctx.setLineDash([26, 26]); ctx.stroke(); ctx.setLineDash([]);
-    path(); ctx.strokeStyle = dim ? '#3a3f45' : '#43484f'; ctx.lineWidth = TRACK_W; ctx.stroke();
+    path(); ctx.strokeStyle = dim ? '#3a3f45' : '#43484f'; ctx.lineWidth = width; ctx.stroke();
     path(); ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 2;
     ctx.setLineDash([14, 18]); ctx.stroke(); ctx.setLineDash([]);
     // Ligne de départ en damier.
     const p0 = points[0], p1 = points[1];
     const a = Math.atan2(p1.y - p0.y, p1.x - p0.x);
     ctx.save(); ctx.translate(p0.x, p0.y); ctx.rotate(a);
-    const sq = TRACK_W / 6;
+    const sq = width / 6;
     for (let r = 0; r < 2; r++) for (let c = 0; c < 6; c++) {
       ctx.fillStyle = (r + c) % 2 ? '#111' : '#fff';
-      ctx.fillRect(-sq / 2 + r * sq / 1.4, -TRACK_W / 2 + c * sq, sq / 1.4, sq);
+      ctx.fillRect(-sq / 2 + r * sq / 1.4, -width / 2 + c * sq, sq / 1.4, sq);
     }
     ctx.restore();
   }
   function drawCar(ctx, x, y, angle, alpha = 1) {
     ctx.save(); ctx.translate(x, y); ctx.rotate(angle + Math.PI / 2); ctx.globalAlpha = alpha;
     ctx.fillStyle = 'rgba(0,0,0,.35)';
-    ctx.beginPath(); ctx.ellipse(2, 4, 15, 34, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(2, 4, 12, 27, 0, 0, Math.PI * 2); ctx.fill();
     if (carSprite) {
-      ctx.drawImage(carSprite, -17, -48, 34, 97);
+      ctx.drawImage(carSprite, -13, -37, 26, 74);
     } else {
       ctx.fillStyle = '#151515';
       [[-15, -30], [9, -30], [-15, 18], [9, 18]].forEach(([wx, wy]) => ctx.fillRect(wx, wy, 7, 15));
@@ -429,7 +473,8 @@ export function createGrandPrix({ reduced = false, announce = () => {}, onFinal 
   function draw(ctx) {
     background(ctx);
     if (mode === 'idle') {
-      drawTrack(ctx, example.points, { dim: true });
+      if (barcelonaBg) ctx.drawImage(barcelonaBg, 0, 0, W, H);
+      drawTrack(ctx, example.points, { dim: true, width: example.width });
       const i = Math.floor(attract * 26) % SAMPLES, p = example.points[i], q = example.points[(i + 2) % SAMPLES];
       drawCar(ctx, p.x, p.y, Math.atan2(q.y - p.y, q.x - p.x));
       panel(ctx, 150, 128, 420, 144, 20); ctx.fillStyle = 'rgba(8,20,30,.82)'; ctx.fill();
@@ -504,7 +549,8 @@ export function createGrandPrix({ reduced = false, announce = () => {}, onFinal 
       return;
     }
     // countdown / race / pause / result : le circuit
-    if (circuit) drawTrack(ctx, circuit.points);
+    if (circuit?.example && barcelonaBg) ctx.drawImage(barcelonaBg, 0, 0, W, H);
+    if (circuit) drawTrack(ctx, circuit.points, { width: circuit.width || TRACK_W });
     if ((mode === 'race' || mode === 'pause') && race) {
       const ghost = ghostAt(race.t - race.lapStart);
       if (ghost) drawCar(ctx, ghost.x, ghost.y, ghost.angle, 0.42);

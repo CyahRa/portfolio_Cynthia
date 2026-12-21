@@ -45,10 +45,10 @@ export class PortfolioUI{
   <dialog class="portfolio-dialog" aria-labelledby="panel-title"><header class="panel-top"><span class="eyebrow" id="panel-object"></span><button class="panel-close" data-action="close" aria-label="Fermer et revenir à la visite"><span aria-hidden="true">×</span></button></header><div class="panel-scroll"><article id="panel-content"></article><footer class="panel-footer"><button class="text-button" data-action="close">‹ Retour</button><button class="primary" data-action="next" hidden>Suite ›</button></footer></div></dialog><p class="sr-only" id="announcer" role="status" aria-live="polite"></p>`;
   this.dialog=this.$('dialog');this.panel=this.$('#panel-content');this.points=new Map([...this.root.querySelectorAll('[data-hotspot]')].map(e=>[e.dataset.hotspot,e]));this.root.addEventListener('click',e=>this.click(e));
   for(const b of this.root.querySelectorAll('[data-game]')){
-    const name=b.dataset.game;
-    const on=e=>{e.preventDefault();b.classList.add('is-down');this.actions.gameInput?.(name,true);};
-    const off=e=>{e.preventDefault();b.classList.remove('is-down');this.actions.gameInput?.(name,false);};
-    b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off);b.addEventListener('contextmenu',e=>e.preventDefault());
+    const name=b.dataset.game;const active=new Set();
+    const on=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch{}active.add(e.pointerId);b.classList.add('is-down');this.actions.gameInput?.(name,true);};
+    const off=e=>{if(!active.has(e.pointerId))return;active.delete(e.pointerId);if(active.size)return;e.preventDefault();b.classList.remove('is-down');this.actions.gameInput?.(name,false);};
+    b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);b.addEventListener('contextmenu',e=>e.preventDefault());
   }this.dialog.addEventListener('cancel',e=>{e.preventDefault();this.dismiss();});this.dialog.addEventListener('click',e=>{if(e.target===this.dialog){const b=this.dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)this.dismiss();}});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!this.$('.game-controls').hidden&&!this.isOpen){e.preventDefault();e.stopImmediatePropagation();if(!this.actions.gameEscape?.())this.actions.standUp?.();return;}if(e.key==='Escape'&&this.menuOpen&&!this.isOpen){e.preventDefault();e.stopImmediatePropagation();this.toggleMenu(false);this.$('[data-action="menu"]').focus();}},true);this.setSelected(0);
  }
