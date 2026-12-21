@@ -101,7 +101,7 @@ function start(){
   assemble(shellBox(.1,2.46,.22,doorWood,2.60,1.23,5.58),2.7,.4,0,.95);
   assemble(shellBox(1.32,.1,.22,doorWood,2.0,2.44,5.58),2.8,.35,0,.95);
   doorPivot=new THREE.Group();doorPivot.position.set(1.44,0,5.58);room.add(doorPivot);
-  const doorMat=mat('#276b76',.55),doorPanelMat=mat('#1f5963',.55);
+  const doorMat=mat('#bd9264',.6),doorPanelMat=mat('#a87e52',.6); // porte bois clair assortie à l'ambiance crème/bois (21/12/2026)
   box(1.12,2.36,.07,doorMat,.56,1.18,0,doorPivot);
   box(.84,.82,.025,doorPanelMat,.56,1.74,.045,doorPivot);
   box(.84,.82,.025,doorPanelMat,.56,.60,.045,doorPivot);
@@ -114,11 +114,11 @@ function start(){
   plaqueCtx.textAlign='center';text(plaqueCtx,'DESIGNER UX/UI',256,178,34,'#8a6a4a');
   const plaque=new THREE.Mesh(new THREE.PlaneGeometry(.64,.30),new THREE.MeshBasicMaterial({map:tex(plaqueCanvas)}));
   plaque.position.set(.56,1.74,.062);doorPivot.add(plaque);
-  const brass=mat('#c9973f',.35,.8);
+  const brass=mat('#2b2723',.5,.2); // poignée noire mate
   sphere(.055,brass,1.0,1.05,.10,doorPivot);
   const knobStem=cyl(.018,.018,.09,brass,1.0,1.05,.05,doorPivot);knobStem.rotation.x=Math.PI/2;
   sphere(.045,brass,1.0,1.05,-.10,doorPivot);
-  doorPivot.traverse(o=>{if(o.isMesh){o.userData={type:'door'};hitTargets.push(o);}});assemble(doorPivot,3.0,.35,0,.96); // la porte turquoise se pose en dernier
+  doorPivot.traverse(o=>{if(o.isMesh){o.userData={type:'door'};hitTargets.push(o);}});assemble(doorPivot,3.0,.35,0,.96); // la porte se pose en dernier
 
   // Keep the original interactive desk as one scaled workstation in the apartment.
   const workstation=group(-2.10,0,-2.66);workstation.scale.setScalar(.64);
@@ -172,7 +172,7 @@ function start(){
   window.__cynthiaQuest=quest;
   tagModel(books,'section','bureau','skills');
   for(const [j,label] of ['PARCOURS','CHALLENGES'].entries()){
-    const frame=group(.95+j*1.77,2.56,-4.30),c=canvas(480,650),ctx=c.getContext('2d');ctx.fillStyle=j?'#e3d5bd':'#f0e6d4';ctx.fillRect(0,0,480,650);text(ctx,label,30,62,24,'#2c2c28');text(ctx,j?'Créer.':'Grandir.',30,168,62,'#2c2c28','Georgia');ctx.strokeStyle=j?'#8a7a63':'#276b76';ctx.lineWidth=5;for(let i=0;i<10;i++){ctx.beginPath();for(let x=45;x<440;x+=3){const y=370+Math.sin(x*.017+i*.13)*70+i*11;ctx.lineTo(x,y);}ctx.stroke();}text(ctx,j?'RENCONTRES & EXPÉRIENCES':'MADAGASCAR · MULTIMÉDIA',30,610,15);box(1.28,1.73,.045,black,0,0,0,frame);const art=new THREE.Mesh(new THREE.PlaneGeometry(1.20,1.65),new THREE.MeshBasicMaterial({map:tex(c)}));art.position.z=.026;frame.add(art);tagModel(frame,'section','chambre','parcours');assemble(frame,2.8+j*.25,.5,.04);
+    const frame=group(.95+j*1.77,2.56,-4.30),c=canvas(480,650),ctx=c.getContext('2d');ctx.fillStyle=j?'#e3d5bd':'#f0e6d4';ctx.fillRect(0,0,480,650);text(ctx,label,30,62,24,'#2c2c28');text(ctx,j?'Créer.':'Grandir.',30,168,62,'#2c2c28','Georgia');ctx.strokeStyle=j?'#8a7a63':'#a67c52';ctx.lineWidth=5;for(let i=0;i<10;i++){ctx.beginPath();for(let x=45;x<440;x+=3){const y=370+Math.sin(x*.017+i*.13)*70+i*11;ctx.lineTo(x,y);}ctx.stroke();}text(ctx,j?'RENCONTRES & EXPÉRIENCES':'MADAGASCAR · MULTIMÉDIA',30,610,15);box(1.28,1.73,.045,black,0,0,0,frame);const art=new THREE.Mesh(new THREE.PlaneGeometry(1.20,1.65),new THREE.MeshBasicMaterial({map:tex(c)}));art.position.z=.026;frame.add(art);tagModel(frame,'section','chambre','parcours');assemble(frame,2.8+j*.25,.5,.04);
   }
   function mountTelevision(model){model.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(model,true),size=b.getSize(new THREE.Vector3());const panel=new THREE.Mesh(new THREE.PlaneGeometry(size.x*.95,size.y*.91),tvMaterial);panel.position.set(0,b.min.y+size.y*.51,b.max.z+.006);model.add(panel);}
   function explore(hit){if(hit.type==='door'){knockAndEnter();return;}if(hit.section){navigateSection(hit.section);return;}if(hit.type==='bed'){toggleLight();tour.focus('chambre');}else if(hit.zone){ui.endGuide();ui.hideWelcome();tour.focus(hit.zone);}hovered=null;pointerMoved=true;}
@@ -181,7 +181,7 @@ function start(){
   const assets=[
     ['apartment.glb',8,[0,0,0],0,.15,room],
     ['plant.glb',1.15,[-3.40,0,-2.28],.15,3.4,room],
-    ['bed.glb.b64.txt',1.9,[2.03,0,-2.89],0,1.7,room],
+    ['bed.glb.b64.txt',1.9,[2.03,0,-2.89],Math.PI,1.7,room], // tête de lit du modèle côté +z : 180° pour la mettre contre le mur du fond
     ['sofa.glb',2.95,[1.38,.03,1.45],-Math.PI/2,2.15,room],
     ['coffee-table.glb',1.8,[-.85,.05,1.45],Math.PI/2,2.65,room],
     ['tv.glb',2.15,[-3.86,1.50,1.45],Math.PI/2,2.35,room],
@@ -195,7 +195,7 @@ function start(){
     const gltf=file.endsWith('.b64.txt')?await loadBase64GLB(file):await loader.loadAsync(`./assets/${file}`);const model=normalize(gltf.scene,width,[file.startsWith('bed'),'plant.glb'===file].includes(true));
     const finishes={
       'apartment.glb':{walls:'#f0e6d4',painting:'#8a7a63'},
-      'sofa.glb':{FABRIC_BLUE:'#276b76'},
+      'sofa.glb':{FABRIC_BLUE:'#c8b096'}, // canapé beige chaud assorti crème/bois/noir
     }[file];
     if(finishes)model.traverse(o=>{if(o.isMesh)for(const m of(Array.isArray(o.material)?o.material:[o.material]))if(finishes[m.name]){m.color.set(finishes[m.name]);m.map=null;m.roughness=.88;m.needsUpdate=true;}});
     if(file.startsWith('bed'))groundBed(model);if(file==='tv.glb')mountTelevision(model);const interaction={'bed.glb.b64.txt':['bed','chambre'],'tv.glb':['section','salon','about'],'sofa.glb':['section','salon','about'],'coffee-table.glb':['zone','salon'],'desk.glb':['zone','bureau'],'chair.glb':['zone','bureau'],'laptop.glb':['zone','bureau']}[file];if(interaction)tagModel(model,...interaction);model.name=file;model.position.set(...pos);model.rotation.y=rot;parent.add(model);
