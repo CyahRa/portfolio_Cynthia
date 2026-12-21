@@ -1,7 +1,8 @@
 // Mon Grand Prix — jeu de course vu de dessus dans la télé de l'atelier.
 // Cahier des charges de Cynthia (21/12/2026) : le joueur dessine son circuit
 // au doigt ou à la souris, le tracé est lissé et fermé, course de 3 tours,
-// accélération automatique, boutons gauche / droite / frein, sortie de piste
+// bouton AVANCER à maintenir (relâcher = ralentir jusqu'à l'arrêt),
+// boutons gauche / droite / frein, sortie de piste
 // qui ralentit, fantôme du meilleur tour, circuits et records sauvegardés
 // sur l'appareil (localStorage). Interface en français.
 // Canvas télé logique 720×400 (texture 1080×600, redraw ~30 fps).
@@ -116,7 +117,7 @@ export function createGrandPrix({ reduced = false, announce = () => {}, onFinal 
   let stroke = [], drawing = false, pendingPoints = null, pendingName = '';
   let circuit = null;              // circuit courant {id,name,points}
   let car = null, race = null;     // état course
-  const input = { left: false, right: false, brake: false };
+  const input = { left: false, right: false, brake: false, gas: false };
 
   // ---------- Course ----------
   function startRace(c) {
@@ -132,7 +133,7 @@ export function createGrandPrix({ reduced = false, announce = () => {}, onFinal 
     };
     mode = 'countdown';
     onPlay();
-    announce(`Course sur ${c.name}. 3 tours. Accélération automatique, boutons gauche, droite et frein.`);
+    announce(`Course sur ${c.name}. 3 tours. Maintiens AVANCER pour rouler, relâche pour ralentir. Gauche, droite et frein.`);
   }
   function nearestIndex(x, y, around) {
     let best = around, bestD = Infinity;
@@ -197,12 +198,21 @@ export function createGrandPrix({ reduced = false, announce = () => {}, onFinal 
       const want = Math.atan2(ahead.y - car.y, ahead.x - car.x);
       car.angle += clamp(angDiff(want, car.angle), -0.38 * dt, 0.38 * dt);
     }
-    // Accélération automatique progressive, frein dosable, hors piste doux.
-    const target = input.brake ? 34 : (race.offTrack ? OFF_SPEED : MAX_SPEED);
+    // AVANCER à maintenir : appui = accélération progressive, relâche =
+    // décélération naturelle jusqu'à l'arrêt complet, pas de croisière
+    // automatique. Frein = ralentissement fort, puis marche arrière douce
+    // si on continue d'appuyer à l'arrêt. Hors piste : drag supplémentaire.
     let accel;
-    if (fwd < target) accel = 82 * (1 - fwd / 300);
-    else accel = input.brake ? -168 : (race.offTrack ? -96 : -58);
-    if (input.brake && fwd <= target) accel = 0;
+    if (input.brake) {
+      accel = fwd > 4 ? -175 : (fwd > -38 ? -62 : 0);
+    } else if (input.gas) {
+      const cap = race.offTrack ? OFF_SPEED : MAX_SPEED;
+      accel = fwd < cap ? 92 * (1 - Math.max(fwd, 0) / 310) : -70;
+    } else {
+      accel = fwd > 0 ? -(36 + fwd * 0.5) : (fwd < 0 ? 60 : 0);
+      if (Math.abs(fwd) < 3) accel = -fwd * 8;
+    }
+    if (race.offTrack && fwd > OFF_SPEED && !input.brake) accel -= 55;
     car.vx += Math.cos(car.angle) * accel * dt;
     car.vy += Math.sin(car.angle) * accel * dt;
     // Adhérence : la composante latérale de la vitesse se résorbe.
@@ -338,7 +348,7 @@ export function createGrandPrix({ reduced = false, announce = () => {}, onFinal 
 
   // ---------- Entrées ----------
   function setInput(name, down) {
-    if (name === 'left' || name === 'right' || name === 'brake') input[name] = down;
+    if (name === 'left' || name === 'right' || name === 'brake' || name === 'gas') input[name] = down;
     if (!down) return;
     const nav = (delta, count, get, set) => { if (count) set((get() + delta + count) % count); };
     if (mode === 'home') {
@@ -490,7 +500,7 @@ export function createGrandPrix({ reduced = false, announce = () => {}, onFinal 
       title(ctx, 'Dessine ton circuit, puis bats ton meilleur temps');
       drawButtons(ctx, homeIndex === 0 ? 'new' : 'list');
       ctx.font = '400 20px Arial'; ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.textAlign = 'center';
-      ctx.fillText('Tactile ou clavier · sans compte · records sur cet appareil', W / 2, 372);
+      ctx.fillText('◀ ▶ direction · AVANCER à maintenir · FREIN', W / 2, 372);
       return;
     }
     if (mode === 'draw') {
@@ -576,6 +586,8 @@ export function createGrandPrix({ reduced = false, announce = () => {}, onFinal 
       ctx.fillText(race.countdown > 0.35 ? String(Math.min(3, n)) : 'GO !', W / 2, 210);
       ctx.font = '700 26px Arial'; ctx.fillStyle = '#fff';
       ctx.fillText(circuit.name, W / 2, 282);
+      ctx.font = '400 22px Arial'; ctx.fillStyle = '#ffd9a0';
+      ctx.fillText('Maintiens AVANCER pour rouler !', W / 2, 318);
     }
     if (mode === 'pause') {
       ctx.fillStyle = 'rgba(5,12,18,.62)'; ctx.fillRect(0, 0, W, H);
@@ -603,7 +615,7 @@ export function createGrandPrix({ reduced = false, announce = () => {}, onFinal 
 
   return {
     start() { if (mode === 'idle' || mode === 'contact') mode = 'home'; onPlay(); announce('Mon Grand Prix. Nouveau circuit ou Mes circuits.'); },
-    stop() { if (mode !== 'idle') mode = 'idle'; input.left = input.right = input.brake = false; },
+    stop() { if (mode !== 'idle') mode = 'idle'; input.left = input.right = input.brake = input.gas = false; },
     update(dt) {
       time += dt;
       if (mode === 'idle') attract += dt;

@@ -324,7 +324,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--turq-light);outline
 .game-pad[hidden],.game-jump[hidden]{display:none}
 .game-pad button{width:72px;height:72px;border-radius:50%;font-size:1.5rem;display:grid;place-items:center}
 .game-jump{width:84px;height:84px;border-radius:50%;background:#d7263d;border-color:#fff;font-size:1.9rem;line-height:.9;display:grid;place-items:center}
-.game-jump small{font-size:.62rem;font-weight:800;letter-spacing:.08em}
+.game-jump small,.game-gas small{font-size:.58rem;font-weight:800;letter-spacing:.06em}
+.game-pedals{display:flex;gap:10px;align-items:flex-end}
+.game-gas{width:88px;height:88px;border-radius:50%;background:#1d9e57;border-color:#fff;font-size:1.9rem;line-height:.9;display:grid;place-items:center}
 .game-actions{display:flex;gap:8px;align-items:center;padding-bottom:8px}
 .game-actions button{min-height:44px;padding:0 16px;border-radius:999px;font-size:.95rem;font-weight:700}
 .game-actions .game-contact{background:#d7263d;border-color:#fff}
@@ -332,7 +334,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--turq-light);outline
 @media (max-width:760px){
   .game-controls{padding:0 12px 96px}
   .game-pad button{width:70px;height:70px}
-  .game-jump{width:82px;height:82px}
+  .game-jump{width:76px;height:76px}
+  .game-gas{width:84px;height:84px}
   .game-actions{flex-direction:column-reverse;align-items:center;padding-bottom:0}
 }
 
