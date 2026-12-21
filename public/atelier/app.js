@@ -122,7 +122,7 @@ function start(){
 
   // Keep the original interactive desk as one scaled workstation in the apartment.
   const workstation=group(-2.10,0,-2.66);workstation.scale.setScalar(.64);
-  monitorGlow.position.set(-2.10,1.5,-3.2);lampLight.position.set(-1.04,1.3,-3.65); // halo chaud de la veilleuse, revenue à sa place sur le bureau
+  monitorGlow.position.set(-2.10,1.5,-3.2);lampLight.position.set(3.24,.95,-3.88); // halo chaud des veilleuses IKEA des tables de chevet
   const deskTop=1.52;
   const shelf=group(0,deskTop+.13,-1.29);box(2.6,.075,.55,wood,0,0,0,shelf);box(.055,.24,.45,black,-1.12,-.14,0,shelf);box(.055,.24,.45,black,1.12,-.14,0,shelf);assemble(shelf,2.4,.8,.05);
   const computer=group(0,0,0);box(.54,.035,.35,black,0,deskTop+.19,-1.36,computer);box(.055,.34,.07,black,0,deskTop+.33,-1.48,computer);box(1.82,1.10,.075,black,0,2.35,-1.48,computer);box(.025,.025,.003,mat('#7d8d7f'),0,1.82,-1.438,computer);
@@ -142,12 +142,11 @@ function start(){
   const phone=box(.18,.34,.023,black,.91,deskTop+.33,-.92,accessories);phone.rotation.x=-.15;const pc=canvas(128,256),pctx=pc.getContext('2d');pctx.fillStyle='#1b2925';pctx.fillRect(0,0,128,256);text(pctx,'cr.',12,120,72,'#e6e8c7','Georgia');text(pctx,'CONTACT',14,192,18,'#e6e8c7');const ph=new THREE.Mesh(new THREE.PlaneGeometry(.16,.29),new THREE.MeshBasicMaterial({map:tex(pc)}));ph.position.set(.91,deskTop+.33,-.905);ph.rotation.x=-.15;accessories.add(ph);box(.25,.035,.16,black,.91,deskTop+.16,-.92,accessories);
   phone.userData={type:'section',section:'contact',zone:'bureau'};ph.userData={...phone.userData};hitTargets.push(phone,ph);
   const paper=canvas(320,420),paperCtx=paper.getContext('2d');paperCtx.fillStyle='#f8f6ea';paperCtx.fillRect(0,0,320,420);text(paperCtx,'CYNTHIA',28,55,26);text(paperCtx,'Curriculum vitae',28,94,20,'#4e664e','Georgia');for(let i=0;i<11;i++){paperCtx.fillStyle=i%4===0?'#687b62':'#b8c2ad';paperCtx.fillRect(28,128+i*22,i%3===0?180:250,i%4===0?5:3);}const documentMesh=new THREE.Mesh(new THREE.PlaneGeometry(.34,.45),new THREE.MeshBasicMaterial({map:tex(paper)}));documentMesh.rotation.x=-Math.PI/2;documentMesh.position.set(1.28,deskTop+.025,-.27);documentMesh.userData={type:'section',section:'cv',zone:'bureau'};accessories.add(documentMesh);hitTargets.push(documentMesh);
-  // Veilleuse remise à sa place d'origine, coin arrière du bureau, à la demande de Cynthia
-  const lamp=group(1.69,deskTop,-1.53);cyl(.13,.16,.025,black,0,.03,0,lamp);cyl(.012,.012,.43,black,0,.25,0,lamp);const shadeMat=new THREE.MeshStandardMaterial({color:'#f2ddac',emissive:'#ffc36a',emissiveIntensity:.25,roughness:.7});cyl(.16,.23,.23,shadeMat,0,.53,0,lamp);assemble(lamp,3.5,.5,.1);assemble(accessories,3.0,.8,.1);
+  assemble(accessories,3.0,.8,.1); // ancienne veilleuse code retirée : modèle IKEA de Cynthia sur les tables de chevet
   const potmat=mat('#c5ae8d');
   const books=group(2.22,0,-1.79);box(.56,.58,.61,wood,0,.3,0,books);box(.6,.035,.65,black,0,.61,0,books);for(let i=0;i<5;i++)box(.07,.26+rand()*.12,.32,mat(['#efe6d4','#2e2a26','#c8a276','#8a7a63','#f5efe3'][i]),-.17+i*.085,.8,-.08,books);assemble(books,3.7,.8,-.15);
   const mug=group(-1.0,deskTop,-.46);cyl(.068,.055,.14,mat('#d5c0a0'),0,.07,0,mug);cyl(.057,.057,.005,mat('#47382b'),0,.142,0,mug);const handle=new THREE.Mesh(new THREE.TorusGeometry(.045,.012,8,20),potmat);handle.position.set(-.065,.075,0);mug.add(handle);assemble(mug,3.9,.5,.1);
-  for(const part of [shelf,computer,accessories,lamp,books,mug])workstation.add(part);
+  for(const part of [shelf,computer,accessories,books,mug])workstation.add(part);
   function normalize(model,width,precise=false){let bounds=new THREE.Box3().setFromObject(model,precise),size=bounds.getSize(new THREE.Vector3());model.scale.multiplyScalar(width/size.x);bounds=new THREE.Box3().setFromObject(model,precise);const center=bounds.getCenter(new THREE.Vector3());model.position.x-=center.x;model.position.z-=center.z;model.position.y-=bounds.min.y;const wrap=new THREE.Group();wrap.add(model);model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){const mats=Array.isArray(o.material)?o.material:[o.material];for(const m of mats){m.envMapIntensity=.4;}}}});return wrap;}
   function groundBed(model){
     model.updateMatrixWorld(true);
@@ -185,22 +184,15 @@ function start(){
     ['bed.glb.b64.txt',1.9,[2.03,0,-2.89],Math.PI,1.7,room], // tête de lit du modèle côté +z : 180° pour la mettre contre le mur du fond
     ['side-table.glb.b64.txt',.48,[.82,0,-3.84],0,1.85,room], // table de chevet chêne de Cynthia optimisée 212 Ko, à gauche du lit
     ['side-table.glb.b64.txt',.48,[3.24,0,-3.84],0,1.95,room], // même table à droite du lit
+    ['night-lamp.glb.b64.txt',.21,[.82,.435,-3.88],0,2.05,room], // veilleuse IKEA de Cynthia optimisée 281 Ko, table de chevet gauche
+    ['night-lamp.glb.b64.txt',.21,[3.24,.435,-3.88],0,2.15,room], // même veilleuse, table de chevet droite
     ['sofa.glb.b64.txt',2.6,[1.55,.03,1.45],-Math.PI/2,2.15,room], // nouveau canapé de Cynthia optimisé 184 Ko ; dossier modèle côté -z, -90° = assise face à la télé
     ['coffee-table.glb',1.8,[-.85,.05,1.45],Math.PI/2,2.65,room],
     ['tv.glb',2.15,[-3.86,1.50,1.45],Math.PI/2,2.35,room],
     ['desk.glb',3.8,[0,0,-1.03],0,1.85,workstation],
     ['chair.glb',1.12,[.35,.035,.74],Math.PI+.15,3.2,workstation],
-    ['laptop.glb',.54,[-.85,deskTop+.05,-1.19],.12,3.1,workstation]
+    ['alarm-clock.glb.b64.txt',.42,[1.68,deskTop,-1.25],-.18,3.5,workstation] // réveil de Cynthia optimisé 118 Ko sur le bureau, face à la chaise ; laptop noir retiré à sa demande
   ];
-  // Réveil sur le bureau, juste devant la veilleuse revenue à sa place, face à la chaise
-  const clockCanvas=canvas(256,128),clockCtx=clockCanvas.getContext('2d');clockCtx.fillStyle='#211d1a';clockCtx.fillRect(0,0,256,128);clockCtx.textAlign='center';text(clockCtx,'07:30',128,84,58,'#ffd9a0','Georgia');
-  const clockScreenMat=new THREE.MeshStandardMaterial({map:tex(clockCanvas),emissive:'#ffffff',emissiveMap:tex(clockCanvas),emissiveIntensity:.55,roughness:.4});
-  const clock=group(1.69,deskTop,-1.08);clock.rotation.y=-.18;clock.scale.setScalar(1.35);
-  box(.17,.095,.035,black,0,.055,0,clock);
-  const clockFace=new THREE.Mesh(new THREE.PlaneGeometry(.145,.07),clockScreenMat);clockFace.position.set(0,.055,.019);clock.add(clockFace);
-  cyl(.014,.014,.012,black,-.045,.108,0,clock);cyl(.014,.014,.012,black,.045,.108,0,clock); // boutons du dessus
-  box(.13,.012,.05,black,0,.006,0,clock); // socle
-  workstation.add(clock);assemble(clock,3.5,.5,.1);
   async function loadBase64GLB(file){const text=await (await fetch(`./assets/${file}`)).text();const bin=atob(text.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return loader.parseAsync(bytes.buffer,'./assets/');} // lit optimisé 891 Ko encodé base64 (push GitHub texte uniquement)
   const modelInfo=[];
   Promise.all(assets.map(async([file,width,pos,rot,at,parent])=>{try{
@@ -210,7 +202,8 @@ function start(){
       'sofa.glb.b64.txt':{pillows:'#e0d0b4',sits:'#c8b096',base:'#c8b096',legsbacks:'#35302a'}, // canapé beige/crème, pieds et dossier noir mat assortis
     }[file];
     if(finishes)model.traverse(o=>{if(o.isMesh)for(const m of(Array.isArray(o.material)?o.material:[o.material]))if(finishes[m.name]){m.color.set(finishes[m.name]);m.map=null;m.roughness=.88;m.needsUpdate=true;}});
-    if(file.startsWith('bed'))groundBed(model);if(file==='tv.glb')mountTelevision(model);const interaction={'bed.glb.b64.txt':['bed','chambre'],'tv.glb':['section','salon','about'],'sofa.glb.b64.txt':['section','salon','about'],'coffee-table.glb':['zone','salon'],'desk.glb':['zone','bureau'],'chair.glb':['zone','bureau'],'laptop.glb':['zone','bureau']}[file];if(interaction)tagModel(model,...interaction);model.name=file;model.position.set(...pos);model.rotation.y=rot;parent.add(model);
+    if(file.startsWith('night-lamp'))model.traverse(o=>{if(o.isMesh)for(const m of(Array.isArray(o.material)?o.material:[o.material])){if(['emission','bulb.001'].includes(m.name)){m.emissive?.set('#ffc36a');m.emissiveIntensity=1.2;}else if(['White_material','Chalk.001'].includes(m.name)){m.emissive?.set('#ffdfae');m.emissiveIntensity=.35;}}}); // abat-jour et ampoule chauds
+    if(file.startsWith('bed'))groundBed(model);if(file==='tv.glb')mountTelevision(model);const interaction={'bed.glb.b64.txt':['bed','chambre'],'tv.glb':['section','salon','about'],'sofa.glb.b64.txt':['section','salon','about'],'coffee-table.glb':['zone','salon'],'desk.glb':['zone','bureau'],'chair.glb':['zone','bureau'],'alarm-clock.glb.b64.txt':['zone','bureau'],'night-lamp.glb.b64.txt':['bed','chambre']}[file];if(interaction)tagModel(model,...interaction);model.name=file;model.position.set(...pos);model.rotation.y=rot;parent.add(model);
     const availableAt=(performance.now()-clockStart)/500+.1;
     if(file==='apartment.glb'){
       let importedWall;model.traverse(o=>{if(o.isMesh&&o.material?.name==='walls')importedWall=o.material;});
@@ -349,7 +342,7 @@ function start(){
     const galleryBackground=new THREE.Color('#33291f');scene.background.copy(dayBg).lerp(nightBg,themeAmount).lerp(galleryBackground,stageReveal);
     ground.material.color.copy(scene.background);ground.visible=true;room.visible=true;
     for(const[m,base]of roomMaterials){m.opacity=base.opacity;m.transparent=base.transparent;m.depthWrite=base.depthWrite;const action=materialActions.get(m),lit=hovered?.zone&&action?.zone===hovered.zone;const shade=(1-themeAmount*(m.isMeshBasicMaterial ? .46 : .22))*(1-stageReveal*.38);m.color.copy(base.color).multiplyScalar(shade);if(lit)m.color.lerp(new THREE.Color('#e7e7c9'),.06);}
-    ambient.intensity=THREE.MathUtils.lerp(3.2-themeAmount*2.0,2.4,stageReveal);sun.intensity=THREE.MathUtils.lerp(5.0-themeAmount*4.0,3.6,stageReveal);fill.intensity=THREE.MathUtils.lerp(1.6-themeAmount*.7,1.7,stageReveal);lampLight.intensity=(1.4+themeAmount*2.8)*(1-stageReveal);shadeMat.emissiveIntensity=.45+themeAmount*.8;tvGlow.intensity=(.25+themeAmount*.8)*(1-stageReveal);
+    ambient.intensity=THREE.MathUtils.lerp(3.2-themeAmount*2.0,2.4,stageReveal);sun.intensity=THREE.MathUtils.lerp(5.0-themeAmount*4.0,3.6,stageReveal);fill.intensity=THREE.MathUtils.lerp(1.6-themeAmount*.7,1.7,stageReveal);lampLight.intensity=(.8+themeAmount*2.6)*(1-stageReveal);tvGlow.intensity=(.25+themeAmount*.8)*(1-stageReveal);
     cyanRim.intensity=stageReveal*5;violetRim.intensity=stageReveal*4;
     scene.environment=stageReveal>.1?studioEnvironment:null;
     // Ease the pointer like a slow head turn; drift back to centre when it rests.
