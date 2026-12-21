@@ -3,13 +3,13 @@
 // T1-T3 rapides, secteur technique, dernier secteur. Tout est dessiné en code
 // sur le canvas 720×400 de la télé (texture 1080×600, aucun asset externe).
 const W = 720, H = 400;
-const SEG = 200;                 // longueur d'un segment (unités monde)
+const SEG = 150;                 // longueur d'un segment (unités monde)
 const ROAD_W = 2000;             // demi-largeur de piste
 const CAM_H = 1050;
 const CAM_D = 0.84;              // profondeur caméra (FOV ~100°)
 const PLAYER_Z = CAM_H * CAM_D;
 const DRAW = 96;                 // segments dessinés devant
-const MAX_SPEED = 8500;          // ≈ 306 km/h affichés
+const MAX_SPEED = 7200;          // turbo ; croisière auto ~6100
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const easeInOut = (a, b, t) => a + (b - a) * (-Math.cos(t * Math.PI) / 2 + 0.5);
@@ -112,6 +112,18 @@ export function createF1Game({ reduced = false, announce = () => {}, onFinal = (
   let soundOn = false;
   try { soundOn = store?.getItem('cynthia-f1-sound') === 'on'; } catch { /* ignore */ }
 
+  // Monoplace de Cynthia : modèle Ferrari F1 2019 (USDZ fourni) pré-rendu en
+  // 3 sprites (gauche/centre/droite), WebP 78 Ko encodé base64. Repli : dessin code.
+  let carSprite = null;
+  try {
+    fetch('./assets/f1-sprite.webp.b64.txt').then(r => r.text()).then(t => {
+      const bin = atob(t.replace(/\s/g, '')), bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const img = new Image();
+      img.onload = () => { carSprite = img; };
+      img.src = URL.createObjectURL(new Blob([bytes], { type: 'image/webp' }));
+    }).catch(() => {});
+  } catch { /* repli dessin */ }
   let mode = 'idle'; // idle | menu | records | countdown | racing | paused | final
   let menuIndex = 0, pauseIndex = 0;
   let position = 0, playerX = 0, speed = 0, steer = 0;
@@ -165,7 +177,7 @@ export function createF1Game({ reduced = false, announce = () => {}, onFinal = (
   function startRace() {
     resetRace(); mode = 'countdown'; countdown = 2.4; onPlay();
     ensureAudio(); beep(440, 0.12);
-    announce('Course de Barcelone. Quatre checkpoints : Madagascar, Freelance, Paris 8, Stage UX/UI. Gaz avec flèche haut ou le bouton GAS, direction avec gauche et droite.');
+    announce('Course de Barcelone. La voiture avance toute seule : dirige avec gauche et droite, GAS pour le turbo. Quatre checkpoints : Madagascar, Freelance, Paris 8, Stage UX/UI.');
   }
   function replay() { startRace(); }
   function finish(wasSkipped = false) {
@@ -255,16 +267,17 @@ export function createF1Game({ reduced = false, announce = () => {}, onFinal = (
     raceTime += dt;
     const playerSegment = findSegment(position + PLAYER_Z);
     const speedPct = speed / MAX_SPEED;
-    const dx = dt * 2.3 * speedPct;
+    const dx = dt * 1.5 * speedPct;
     const startPosition = position;
-    steer = lerp(steer, (input.right ? 1 : 0) - (input.left ? 1 : 0), Math.min(1, dt * 10));
+    steer = lerp(steer, (input.right ? 1 : 0) - (input.left ? 1 : 0), Math.min(1, dt * 7));
     playerX += dx * steer;
-    playerX -= dx * speedPct * playerSegment.curve * 0.32; // force centrifuge douce
-    if (input.gas) speed += 2700 * dt;
-    else if (input.brake) speed -= 6500 * dt;
-    else speed -= 850 * dt;
-    if (Math.abs(playerX) > 1 && speed > 3200) speed -= 4200 * dt; // hors piste : on ralentit, sans punir
-    playerX = clamp(playerX, -2.4, 2.4);
+    playerX -= dx * speedPct * playerSegment.curve * 0.07; // centrifuge très douce, aide au virage
+    if (!input.left && !input.right) playerX -= playerX * dt * 0.5; // aide : retour doux vers le centre
+    // Avance automatique : pas besoin de tenir GAS sur mobile, GAS = turbo.
+    const target = input.brake ? 2600 : input.gas ? MAX_SPEED : 6100;
+    speed += clamp(target - speed, -5200 * dt, 1900 * dt);
+    if (Math.abs(playerX) > 0.98 && speed > 4200) speed -= 2600 * dt; // vibreurs : léger ralentissement
+    playerX = clamp(playerX, -1.3, 1.3);
     speed = clamp(speed, 0, MAX_SPEED);
     position += speed * dt;
     // Étoiles + checkpoints traversés
@@ -428,7 +441,7 @@ export function createF1Game({ reduced = false, announce = () => {}, onFinal = (
     const playerSegment = findSegment(pos + PLAYER_Z);
     const playerPercent = ((pos + PLAYER_Z) % SEG) / SEG;
     const playerY = lerp(playerSegment.p1.world.y, playerSegment.p2.world.y, playerPercent);
-    let maxy = H, x = 0, dx = -(baseSegment.curve * basePercent);
+    let maxy = H, x = 0, dx = -(baseSegment.curve * 0.58 * basePercent);
     const rendered = [];
     for (let n = 0; n < DRAW; n++) {
       const seg = segments[(baseSegment.index + n) % segments.length];
@@ -437,7 +450,7 @@ export function createF1Game({ reduced = false, announce = () => {}, onFinal = (
       const clip = maxy;
       project(seg.p1, pX * ROAD_W - x, CAM_H + playerY, pos - (looped ? trackLength : 0));
       project(seg.p2, pX * ROAD_W - x - dx, CAM_H + playerY, pos - (looped ? trackLength : 0));
-      x += dx; dx += seg.curve;
+      x += dx; dx += seg.curve * 0.58;
       seg.clip = clip; seg.fog = fog;
       if (seg.p1.camera.z <= CAM_D || seg.p2.screen.y >= seg.p1.screen.y || seg.p2.screen.y >= maxy) continue;
       const alt = Math.floor(seg.index / 3) % 2;
@@ -476,6 +489,21 @@ export function createF1Game({ reduced = false, announce = () => {}, onFinal = (
     }
   }
   function drawCar(ctx, cx, cy, scale = 1, tilt = 0, gas = false) {
+    if (carSprite) {
+      const w = 238 * scale, h = w * 320 / 640;
+      const frame = tilt < -0.32 ? 0 : tilt > 0.32 ? 2 : 1;
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(tilt * 0.02);
+      ctx.fillStyle = 'rgba(0,0,0,.45)';
+      ctx.beginPath(); ctx.ellipse(0, 3 * scale, w * 0.5, 11 * scale, 0, 0, 7); ctx.fill();
+      if (gas) {
+        const glow = ctx.createRadialGradient(0, -h * 0.22, 0, 0, -h * 0.22, w * 0.26);
+        glow.addColorStop(0, 'rgba(255,150,60,.75)'); glow.addColorStop(1, 'rgba(255,150,60,0)');
+        ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(0, -h * 0.22, w * 0.26, 0, 7); ctx.fill();
+      }
+      ctx.drawImage(carSprite, frame * 640, 0, 640, 320, -w / 2, -h, w, h);
+      ctx.restore();
+      return;
+    }
     const w = 252 * scale, h = 118 * scale;
     ctx.save(); ctx.translate(cx, cy); ctx.rotate(tilt * 0.035);
     // ombre + lueur d'échappement
@@ -615,7 +643,7 @@ export function createF1Game({ reduced = false, announce = () => {}, onFinal = (
         const items = ['START RACE', 'RECORDS', `SOUND ${soundOn ? 'ON' : 'OFF'}`];
         menuList(ctx, items, mode === 'menu' ? menuIndex : 0, W / 2, 198, 43, 28);
         ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.font = '700 20px Arial'; ctx.shadowColor = 'rgba(0,0,0,.9)'; ctx.shadowBlur = 7;
-        ctx.fillText(mode === 'idle' ? 'Assieds-toi devant la télé pour jouer' : '◀ ▶ choisir · GAS valider', W / 2, 362);
+        ctx.fillText(mode === 'idle' ? 'Assieds-toi devant la télé pour jouer' : '◀ ▶ choisir · GAS valider · en course : avance auto', W / 2, 362);
       }
       ctx.textAlign = 'left';
     } else if (mode === 'final') {
