@@ -176,6 +176,19 @@ function start(){
   }
   function mountTelevision(model){model.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(model,true),size=b.getSize(new THREE.Vector3());const panel=new THREE.Mesh(new THREE.PlaneGeometry(size.x*.95,size.y*.91),tvMaterial);panel.position.set(0,b.min.y+size.y*.51,b.max.z+.006);model.add(panel);}
   function explore(hit){if(hit.type==='door'){knockAndEnter();return;}if(hit.section){navigateSection(hit.section);return;}if(hit.type==='bed'){toggleLight();tour.focus('chambre');}else if(hit.zone){ui.endGuide();ui.hideWelcome();tour.focus(hit.zone);}hovered=null;pointerMoved=true;}
+  /* --- Réveil table de chevet : heure réelle du visiteur, texture canvas légère --- */
+  const clockCanvas=canvas(512,512),clockCtx=clockCanvas.getContext('2d'),clockTexture=tex(clockCanvas);clockTexture.flipY=false; // même orientation que la texture d'origine du modèle
+  let clockShown='';
+  function drawClock(){
+    const now=new Date(),hh=String(now.getHours()).padStart(2,'0'),mm=String(now.getMinutes()).padStart(2,'0'),colon=now.getSeconds()%2===0?':':' ',shown=hh+colon+mm;
+    if(shown===clockShown)return;clockShown=shown; // redraw seulement quand l'affichage change (1×/s, deux-points clignotants)
+    clockCtx.fillStyle='#050505';clockCtx.fillRect(0,0,512,512);
+    clockCtx.textAlign='center';clockCtx.textBaseline='middle';clockCtx.font='700 118px "Courier New",monospace';
+    clockCtx.fillStyle='rgba(245,239,226,.08)';clockCtx.fillText('88:88',256,264); // segments éteints, comme un vrai réveil digital
+    clockCtx.fillStyle='#f5efe2';clockCtx.fillText(shown,256,264);
+    clockTexture.needsUpdate=true;
+  }
+  drawClock();setInterval(drawClock,500);
   const atelier=createAtelierWorld({room,assemble,tagModel,reduced});
   const loader=new GLTFLoader();
   const assets=[
@@ -201,6 +214,7 @@ function start(){
       'sofa.glb.b64.txt':{pillows:'#e0d0b4',sits:'#c8b096',base:'#c8b096',legsbacks:'#35302a'}, // canapé beige/crème, pieds et dossier noir mat assortis
     }[file];
     if(finishes)model.traverse(o=>{if(o.isMesh)for(const m of(Array.isArray(o.material)?o.material:[o.material]))if(finishes[m.name]){m.color.set(finishes[m.name]);m.map=null;m.roughness=.88;m.needsUpdate=true;}});
+    if(file.startsWith('alarm-clock'))model.traverse(o=>{if(o.isMesh)for(const m of(Array.isArray(o.material)?o.material:[o.material]))if(m.name==='material'){m.map=clockTexture;m.emissiveMap=clockTexture;m.emissive?.set('#ffffff');m.emissiveIntensity=.85;m.needsUpdate=true;}}); // face du réveil : heure réelle en temps réel
     if(file.startsWith('night-lamp'))model.traverse(o=>{if(o.isMesh)for(const m of(Array.isArray(o.material)?o.material:[o.material])){if(['emission','bulb.001'].includes(m.name)){m.emissive?.set('#ffc36a');m.emissiveIntensity=1.2;}else if(['White_material','Chalk.001'].includes(m.name)){m.emissive?.set('#ffdfae');m.emissiveIntensity=.35;}}}); // abat-jour et ampoule chauds
     if(file.startsWith('bed'))groundBed(model);if(file==='tv.glb')mountTelevision(model);const interaction={'bed.glb.b64.txt':['bed','chambre'],'tv.glb':['section','salon','about'],'sofa.glb.b64.txt':['section','salon','about'],'coffee-table.glb':['zone','salon'],'desk.glb':['zone','bureau'],'chair.glb':['zone','bureau'],'alarm-clock.glb.b64.txt':['bed','chambre'],'night-lamp.glb.b64.txt':['bed','chambre']}[file];if(interaction)tagModel(model,...interaction);model.name=file;model.position.set(...pos);model.rotation.y=rot;parent.add(model);
     const availableAt=(performance.now()-clockStart)/500+.1;
