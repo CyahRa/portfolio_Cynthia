@@ -5,7 +5,7 @@ import { RoomTour } from './RoomTour.js';
 import { createAtelierWorld } from './AtelierWorld.js';
 import {loadPortfolio,createArtwork,palette,assetURL,drawImageFit} from './PortfolioContent.js';
 import {PortfolioUI,sections} from './PortfolioUI.js';
-import {createQuestGame} from './CynthiaQuest.js';
+import {createF1Game} from './CynthiaF1.js';
 
 const $ = (id) => document.getElementById(id);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -35,7 +35,7 @@ function start(){
   let entryState='door',entryStart=0,knockStart=0,knockTimer=0,doorPivot=null,seated=false,seatAmount=0;
   const ui=new PortfolioUI(portfolio,{
     navigate:navigateSection,preview:previewSection,home:goHome,back:backRoom,
-    light:toggleLight,release:()=>tour.release(),project:chooseProject,cycle:cycleProject,knock:knockAndEnter,standUp:()=>standUp(true),gameInput:(n,d)=>quest.setInput(n,d),gameSkip:()=>quest.skip(),gameReplay:()=>{quest.replay();ui.setGameFinal(false);drawQuest();},
+    light:toggleLight,release:()=>tour.release(),project:chooseProject,cycle:cycleProject,knock:knockAndEnter,standUp:()=>standUp(true),gameInput:(n,d)=>quest.setInput(n,d),gameSkip:()=>quest.skip(),gameReplay:()=>{quest.replay();ui.setGameFinal(false);drawQuest();},gameEscape:()=>{if(!seated)return false;const handled=quest.escape();drawQuest();return handled;},
     filter:indices=>{activeIndices=indices;focusIndex=indices.includes(focusIndex)?focusIndex:indices[0];keyboardSelection=true;},
     dismiss:kind=>{if(kind==='project'){state='gallery';document.body.dataset.view=state;ui.setView(state);}}
   });
@@ -46,7 +46,7 @@ function start(){
   function ensureInside(){if(entryState==='inside')return;clearTimeout(knockTimer);finishEntry();}
   function previewSection(id){cancelPending();ensureInside();ui.dismiss(false);backRoom();ui.hideWelcome();tour.focusObject(id);document.body.dataset.activeSection=id;}
   function navigateSection(id){if(id==='about'){sitDown();return;}standUp(false);previewSection(id);pendingOpen=setTimeout(()=>{if(id==='projects')openGallery();else ui.openSection(id);},reduced?0:1250);}
-  function sitDown(){cancelPending();ensureInside();ui.dismiss(false);ui.endGuide();backRoom();ui.hideWelcome();tour.focus('salon');seated=true;ui.startGame();quest.start();drawQuest();ui.announce('Cynthia Quest commence. Avance avec les flèches ou les boutons, saute pour ramasser les étoiles et découvrir Cynthia.');}
+  function sitDown(){cancelPending();ensureInside();ui.dismiss(false);ui.endGuide();backRoom();ui.hideWelcome();tour.focus('salon');seated=true;ui.startGame();quest.start();drawQuest();ui.announce('Cynthia F1. Menu Start Race, Records, Sound. Choisis avec les flèches ou les boutons, valide avec Entrée ou GAS.');}
   function standUp(announce){if(!seated)return;seated=false;ui.stopGame();quest.stop();drawQuest();tour.focus('salon');if(announce)ui.announce('Debout. Continue à explorer librement.');}
   function goHome(){cancelPending();standUp(false);ensureInside();ui.dismiss(false);backRoom();tour.focus('overview');ui.showWelcome();}
   function toggleLight(){night=!night;document.body.dataset.theme=night?'night':'day';ui.setLight(night);}
@@ -158,18 +158,14 @@ function start(){
     const shadow=new THREE.Mesh(new THREE.PlaneGeometry(size.x+.24,size.z+.24),shadowMaterial);shadow.rotation.x=-Math.PI/2;shadow.position.set(center.x,.002,center.z);shadow.userData.decorative=true;model.add(shadow);
   }
   function tagModel(model,type,zone,section){model.traverse(o=>{if(!o.isMesh||o.userData.decorative)return;o.userData={...o.userData,type,zone,section};hitTargets.push(o);for(const m of(Array.isArray(o.material)?o.material:[o.material]))materialActions.set(m,{type,zone});});}
-  /* --- Cynthia Quest : jeu jouable dans la télé (texture allégée pour mobile) --- */
+  /* --- Cynthia F1 : course rétro jouable dans la télé (texture 1080×600, aucun asset) --- */
   const tvCanvas=canvas(1080,600),tvContext=tvCanvas.getContext('2d');tvContext.scale(1.5,1.5);const tvTexture=tex(tvCanvas);tvTexture.anisotropy=4;
   const tvMaterial=new THREE.MeshStandardMaterial({map:tvTexture,emissiveMap:tvTexture,emissive:'#ffffff',emissiveIntensity:.95,roughness:.26});
   const tvGlow=new THREE.PointLight('#9bcbbd',.5,5,2);tvGlow.position.set(-3.25,2.0,1.45);scene.add(tvGlow);
-  const questImages={};
-  for(const [key,path] of Object.entries({portrait:'assets/portrait-home.webp',portrait2:'assets/portrait-about.webp',hackathon:'assets/gallery-02.webp',awards:'assets/gallery-01.webp',iinb:'assets/project-01-1.webp',retailspot:'assets/project-04-1.webp',f1nity:'assets/project-06-1.webp'})){
-    const img=new Image();img.src=assetURL(path);img.decode().then(()=>drawQuest()).catch(()=>{});questImages[key]=img;
-  }
-  const quest=createQuestGame({images:questImages,reduced,announce:t=>ui.announce(t),onFinal:()=>ui.setGameFinal(true)});
+  const quest=createF1Game({reduced,announce:t=>ui.announce(t),onFinal:()=>ui.setGameFinal(true),onPlay:()=>ui.setGameFinal(false)});
   function drawQuest(){quest.draw(tvContext);tvTexture.needsUpdate=true;}
   drawQuest();
-  window.__cynthiaQuest=quest;
+  window.__cynthiaF1=quest;
   tagModel(books,'section','bureau','skills');
   for(const [j,label] of ['PARCOURS','CHALLENGES'].entries()){
     const frame=group(.95+j*1.77,2.56,-4.30),c=canvas(480,650),ctx=c.getContext('2d');ctx.fillStyle=j?'#e3d5bd':'#f0e6d4';ctx.fillRect(0,0,480,650);text(ctx,label,30,62,24,'#2c2c28');text(ctx,j?'Créer.':'Grandir.',30,168,62,'#2c2c28','Georgia');ctx.strokeStyle=j?'#8a7a63':'#a67c52';ctx.lineWidth=5;for(let i=0;i<10;i++){ctx.beginPath();for(let x=45;x<440;x+=3){const y=370+Math.sin(x*.017+i*.13)*70+i*11;ctx.lineTo(x,y);}ctx.stroke();}text(ctx,j?'RENCONTRES & EXPÉRIENCES':'MADAGASCAR · MULTIMÉDIA',30,610,15);box(1.28,1.73,.045,black,0,0,0,frame);const art=new THREE.Mesh(new THREE.PlaneGeometry(1.20,1.65),new THREE.MeshBasicMaterial({map:tex(c)}));art.position.z=.026;frame.add(art);tagModel(frame,'section','chambre','parcours');assemble(frame,2.8+j*.25,.5,.04);
@@ -286,15 +282,17 @@ function start(){
     if(state==='gallery'){if(Math.abs(delta)>5&&performance.now()-lastGalleryWheel>550){cycleProject(delta>0?1:-1);lastGalleryWheel=performance.now();}return;}
     if(state==='room')changeTour(THREE.MathUtils.clamp(delta,-400,400));
   },{passive:false});
-  renderer.domElement.tabIndex=0;renderer.domElement.setAttribute('role','application');renderer.domElement.setAttribute('aria-label','Atelier fermé de Cynthia. Frappe à la porte ou clique-la pour entrer, puis balade-toi librement. Appartement interactif. Fais défiler ou glisse verticalement pour visiter le salon, le coin nuit puis le bureau. Clique sur un meuble pour t’en approcher, sur la télévision pour jouer à Cynthia Quest et découvrir Cynthia, sur les cadres pour son parcours, sur le lit pour changer la lumière, sur l’ordinateur pour explorer les projets. Le menu Explorer donne accès aux six rubriques. Flèches haut et bas : étape précédente ou suivante. Origine : vue d’ensemble. Fin : bureau. Entrée : projets. Échap : retour.');
+  renderer.domElement.tabIndex=0;renderer.domElement.setAttribute('role','application');renderer.domElement.setAttribute('aria-label','Atelier fermé de Cynthia. Frappe à la porte ou clique-la pour entrer, puis balade-toi librement. Appartement interactif. Fais défiler ou glisse verticalement pour visiter le salon, le coin nuit puis le bureau. Clique sur un meuble pour t’en approcher, sur la télévision pour jouer à Cynthia F1 et découvrir Cynthia, sur les cadres pour son parcours, sur le lit pour changer la lumière, sur l’ordinateur pour explorer les projets. Le menu Explorer donne accès aux six rubriques. Flèches haut et bas : étape précédente ou suivante. Origine : vue d’ensemble. Fin : bureau. Entrée : projets. Échap : retour.');
   document.addEventListener('keydown',e=>{
     if(e.ctrlKey||e.metaKey||e.altKey||ui.isOpen||ui.menuOpen||e.target.closest?.('button,a,input,textarea,select'))return;
     if(entryState==='knocking'||entryState==='opening')return;
     if(seated){
       const k=e.key.toLowerCase();
-      if(['arrowleft','a','q'].includes(k)){e.preventDefault();quest.setInput('left',true);return;}
-      if(['arrowright','d'].includes(k)){e.preventDefault();quest.setInput('right',true);return;}
-      if(['arrowup','w','z',' '].includes(k)||e.code==='Space'){e.preventDefault();if(!e.repeat)quest.setInput('jump',true);return;}
+      if(['arrowleft','a','q'].includes(k)){e.preventDefault();if(!e.repeat)quest.setInput('left',true);return;}
+      if(['arrowright','d'].includes(k)){e.preventDefault();if(!e.repeat)quest.setInput('right',true);return;}
+      if(['arrowup','w','z'].includes(k)){e.preventDefault();if(!e.repeat){quest.setInput('up',true);quest.setInput('gas',true);}return;}
+      if(['arrowdown','s'].includes(k)){e.preventDefault();if(!e.repeat){quest.setInput('down',true);quest.setInput('brake',true);}return;}
+      if(e.key==='Enter'||e.code==='Space'){e.preventDefault();if(!e.repeat)quest.setInput('ok',true);return;}
       if(e.key!=='Escape')return;
     }
     if(e.key==='Escape'){if(entryState==='door')return;cancelPending();if(state==='focus'){state='gallery';ui.setView(state);}else if(state==='gallery')backRoom();else{ui.endGuide();goHome();}document.body.dataset.view=state;return;}
@@ -309,7 +307,7 @@ function start(){
       if(e.key==='Enter'&&!e.repeat)chooseProject(focusIndex);
     }
   });
-  document.addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(['arrowleft','a','q'].includes(k))quest.setInput('left',false);if(['arrowright','d'].includes(k))quest.setInput('right',false);});
+  document.addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(['arrowleft','a','q'].includes(k))quest.setInput('left',false);if(['arrowright','d'].includes(k))quest.setInput('right',false);if(['arrowup','w','z'].includes(k))quest.setInput('gas',false);if(['arrowdown','s'].includes(k))quest.setInput('brake',false);});
   renderer.domElement.addEventListener('pointermove',e=>{
     keyboardSelection=false;pointerMoved=true;
     mouse.set((e.clientX/innerWidth-.5)*2,(e.clientY/innerHeight-.5)*2);lastMouseMove=performance.now();
