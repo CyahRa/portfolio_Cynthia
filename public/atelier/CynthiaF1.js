@@ -1,7 +1,16 @@
-// Cynthia F1 — mini course rétro jouable dans la télé de l'atelier.
-// Tracé inspiré de Barcelone-Catalunya, simplifié : ligne droite des stands,
-// T1-T3 rapides, secteur technique, dernier secteur. Tout est dessiné en code
-// sur le canvas 720×400 de la télé (texture 1080×600, aucun asset externe).
+// Cynthia F1 — jeu de course rétro caché dans la télé de l'atelier,
+// dans l'esprit de vibe2vibe.it (« VT2 — Vibe Turismo 2 ») : menu titre
+// START RACE / RECORDS / SOUND, choix de la monoplace, course 3e personne
+// vue derrière la voiture, circuit de nuit néon inspiré de Barcelone-
+// Catalunya, 5 adversaires, HUD chrono / position / LAP / vitesse, 3 tours,
+// pause RESUME / RESTART / QUIT, records. Pixel-art, scanlines CRT, très
+// peu de texte. Tout est dessiné en code sur le canvas 720×400 de la télé
+// (texture 1080×600), monoplace = modèle Ferrari de Cynthia pré-rendu en
+// sprite WebP base64, repli dessin code si le sprite ne charge pas.
+//
+// Contrôles (retours de Cynthia) : AVANCER/GAZ à maintenir, relâcher =
+// ralentir jusqu'à l'arrêt, ◀ ▶ direction douce proportionnelle à la
+// vitesse, FREIN fort, multi-touch mobile + clavier flèches/WASD.
 const W = 720, H = 400;
 const SEG = 150;                 // longueur d'un segment (unités monde)
 const ROAD_W = 2000;             // demi-largeur de piste
@@ -9,7 +18,8 @@ const CAM_H = 1050;
 const CAM_D = 0.84;              // profondeur caméra (FOV ~100°)
 const PLAYER_Z = CAM_H * CAM_D;
 const DRAW = 96;                 // segments dessinés devant
-const MAX_SPEED = 7200;          // turbo ; croisière auto ~6100
+const MAX_SPEED = 6800;
+const LAPS = 3;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const easeInOut = (a, b, t) => a + (b - a) * (-Math.cos(t * Math.PI) / 2 + 0.5);
@@ -18,12 +28,22 @@ const overlap = (x1, w1, x2, w2, pct = 1) => {
   return !(x1 + h1 < x2 - h2 || x1 - h1 > x2 + h2);
 };
 
+// Découverte discrète de Cynthia : badges en bord de piste, premier tour.
 const CHECKPOINTS = [
-  { at: 0.18, title: '1/4 · MADAGASCAR', line: 'Informatique · Hackathon 1er prix 2022' },
-  { at: 0.42, title: '2/4 · FREELANCE', line: 'La Réunion · Retailspot · UX/UI' },
-  { at: 0.66, title: '3/4 · PARIS 8', line: 'Master 2 Humanités numériques' },
-  { at: 0.88, title: '4/4 · STAGE UX/UI', line: '6 mois · fév. 2027 · Paris' },
+  { at: 0.20, title: 'MADAGASCAR', line: 'Informatique · Hackathon 1er prix 2022' },
+  { at: 0.45, title: 'FREELANCE', line: 'La Réunion · Retailspot · UX/UI' },
+  { at: 0.70, title: 'PARIS 8', line: 'Master 2 Humanités numériques' },
+  { at: 0.92, title: 'STAGE UX/UI', line: '6 mois · fév. 2027 · Paris' },
 ];
+
+// Livrées sélectionnables (rotation de teinte du sprite Ferrari de Cynthia).
+const CARS = [
+  { name: 'ROSSA', hue: 0, color: '#d7263d' },
+  { name: 'AZZURRA', hue: 205, color: '#2470d7' },
+  { name: 'VERDE', hue: 115, color: '#1d9e57' },
+  { name: 'VIOLA', hue: 275, color: '#8b3fd9' },
+];
+const RIVAL_HUES = [205, 115, 275, 45, 160];
 
 // Sections du tracé : [entrée, tenue, sortie, courbure] en segments.
 // Positif = virage à droite. Inspiré de Barcelone, pas une copie GPS.
@@ -61,36 +81,32 @@ function buildTrack() {
     });
   };
   const addRoad = (enter, hold, leave, curve) => {
-    const startY = 0;
     for (let n = 0; n < enter; n++) addSegment(easeInOut(0, curve, n / enter));
     for (let n = 0; n < hold; n++) addSegment(curve);
     for (let n = 0; n < leave; n++) addSegment(easeInOut(curve, 0, n / leave));
-    void startY;
   };
-  for (const [e, h, l, c] of SECTIONS) addRoad(Math.round(e * 0.82), Math.round(h * 0.82), Math.round(l * 0.82), c); // tour ~65-75 s
+  // Tour ~35-45 s, course 3 tours ~1 min 45 - 2 min.
+  for (const [e, h, l, c] of SECTIONS) addRoad(Math.round(e * 0.42), Math.round(h * 0.42), Math.round(l * 0.42), c);
   const total = segments.length;
-  // Étoiles à ramasser, réparties sur les voies.
   const lanes = [-0.55, 0, 0.55, -0.3, 0.3];
-  for (let i = 0; i < 24; i++) {
-    const idx = Math.floor((i + 0.5) / 24 * total);
-    segments[idx].star = { lane: lanes[i % lanes.length], got: false };
+  for (let i = 0; i < 18; i++) {
+    segments[Math.floor((i + 0.5) / 18 * total)].star = { lane: lanes[i % lanes.length], got: false };
   }
   CHECKPOINTS.forEach((cp, i) => {
     segments[Math.floor(cp.at * total)].checkpoint = i;
   });
-  // Décor : enseignes, tribunes, lampadaires, palmiers stylisés.
   const signs = ['BARCELONA', 'CYNTHIA', 'F1', 'UX/UI', 'PARIS 8', 'FIGMA', 'REACT', 'STAGE'];
-  for (let i = 30; i < total; i += 46) {
-    segments[i].sprites.push({ type: 'lamp', side: i % 92 < 46 ? -1 : 1 });
+  for (let i = 16; i < total; i += 26) {
+    segments[i].sprites.push({ type: 'lamp', side: i % 52 < 26 ? -1 : 1 });
+  }
+  for (let i = 40; i < total; i += 86) {
+    segments[i].sprites.push({ type: 'sign', side: (i / 86) % 2 ? -1 : 1, text: signs[Math.floor(i / 86) % signs.length] });
   }
   for (let i = 70; i < total; i += 150) {
-    segments[i].sprites.push({ type: 'sign', side: (i / 150) % 2 ? -1 : 1, text: signs[Math.floor(i / 150) % signs.length] });
+    segments[i].sprites.push({ type: 'stand', side: (i / 150) % 2 ? 1 : -1 });
   }
-  for (let i = 120; i < total; i += 260) {
-    segments[i].sprites.push({ type: 'stand', side: (i / 260) % 2 ? 1 : -1 });
-  }
-  for (let i = 55; i < total; i += 110) {
-    segments[i].sprites.push({ type: 'palm', side: (i / 110) % 2 ? 1 : -1 });
+  for (let i = 30; i < total; i += 62) {
+    segments[i].sprites.push({ type: 'palm', side: (i / 62) % 2 ? 1 : -1 });
   }
   return segments;
 }
@@ -106,11 +122,14 @@ export function createF1Game({ reduced = false, announce = () => {}, onFinal = (
   const trackLength = segments.length * SEG;
   const store = storage || (() => { try { return window.localStorage; } catch { return null; } })();
   const loadRecords = () => {
-    try { return JSON.parse(store?.getItem('cynthia-f1-records-v1') || 'null') || {}; } catch { return {}; }
+    try { return JSON.parse(store?.getItem('cynthia-f1-records-v2') || 'null') || {}; } catch { return {}; }
   };
   let records = loadRecords();
-  let soundOn = false;
-  try { soundOn = store?.getItem('cynthia-f1-sound') === 'on'; } catch { /* ignore */ }
+  let soundOn = false, carIndex = 0;
+  try {
+    soundOn = store?.getItem('cynthia-f1-sound') === 'on';
+    carIndex = clamp(parseInt(store?.getItem('cynthia-f1-car') || '0', 10) || 0, 0, CARS.length - 1);
+  } catch { /* ignore */ }
 
   // Monoplace de Cynthia : modèle Ferrari F1 2019 (USDZ fourni) pré-rendu en
   // 3 sprites (gauche/centre/droite), WebP 78 Ko encodé base64. Repli : dessin code.
@@ -124,12 +143,17 @@ export function createF1Game({ reduced = false, announce = () => {}, onFinal = (
       img.src = URL.createObjectURL(new Blob([bytes], { type: 'image/webp' }));
     }).catch(() => {});
   } catch { /* repli dessin */ }
-  let mode = 'idle'; // idle | menu | records | countdown | racing | paused | final
+
+  let mode = 'idle'; // idle | menu | car | records | countdown | racing | paused | final
   let menuIndex = 0, pauseIndex = 0;
   let position = 0, playerX = 0, speed = 0, steer = 0;
-  let raceTime = 0, countdown = 0, starsGot = 0, cpGot = 0;
-  let banner = null, time = 0, attract = 0, finished = null, skipped = false;
+  let raceTime = 0, lapStart = 0, lapTimes = [], countdown = 0;
+  let starsGot = 0, cpGot = 0, banner = null, time = 0, attract = 0;
+  let finished = null, skipped = false, rivals = [];
   const input = { left: false, right: false, gas: false, brake: false };
+  const playerDist = () => position + PLAYER_Z;
+  const lap = () => clamp(Math.floor(playerDist() / trackLength) + 1, 1, LAPS);
+  const racePosition = () => 1 + rivals.filter(r => r.dist > playerDist()).length;
 
   // ---------- Son opt-in (WebAudio, aucun son par défaut) ----------
   let audio = null;
@@ -170,42 +194,62 @@ export function createF1Game({ reduced = false, announce = () => {}, onFinal = (
   // ---------- État ----------
   function resetRace() {
     position = 0; playerX = 0; speed = 0; steer = 0;
-    raceTime = 0; starsGot = 0; cpGot = 0; banner = null; skipped = false; finished = null;
+    raceTime = 0; lapStart = 0; lapTimes = []; starsGot = 0; cpGot = 0;
+    banner = null; skipped = false; finished = null;
     for (const s of segments) if (s.star) s.star.got = false;
+    // 5 adversaires devant sur la grille, vitesses variées mais dépassables.
+    rivals = RIVAL_HUES.map((hue, i) => ({
+      hue,
+      dist: PLAYER_Z + 900 + i * 950,
+      lane: [-0.45, 0.4, -0.15, 0.55, -0.55][i],
+      baseSpeed: 5250 + i * 210,
+      speed: 0,
+      wobble: i * 1.7,
+    }));
   }
-  function start() { mode = 'menu'; menuIndex = 0; resetRace(); announce('Cynthia F1. Menu : Start Race, Records, Sound. Flèches ou boutons pour choisir, Entrée ou GAS pour valider.'); }
+  resetRace();
+  function start() {
+    mode = 'menu'; menuIndex = 0; resetRace();
+    announce('Cynthia F1. Menu : Start Race, Records, Sound. Flèches ou boutons ◀ ▶ pour choisir, AVANCER ou Entrée pour valider.');
+  }
   function startRace() {
     resetRace(); mode = 'countdown'; countdown = 2.4; onPlay();
     ensureAudio(); beep(440, 0.12);
-    announce('Course de Barcelone. La voiture avance toute seule : dirige avec gauche et droite, GAS pour le turbo. Quatre checkpoints : Madagascar, Freelance, Paris 8, Stage UX/UI.');
+    announce('Grand Prix de Barcelone, 3 tours, 5 adversaires. Maintiens AVANCER pour rouler, relâche pour ralentir, ◀ ▶ pour diriger, FREIN dans les virages.');
   }
   function replay() { startRace(); }
   function finish(wasSkipped = false) {
     mode = 'final'; skipped = wasSkipped;
-    finished = { time: raceTime, stars: starsGot, cp: cpGot };
+    const pos = racePosition();
+    finished = { time: raceTime, stars: starsGot, position: pos, bestLap: lapTimes.length ? Math.min(...lapTimes) : null };
     if (!wasSkipped && raceTime > 0) {
-      const best = records.bestTime;
       records = {
-        bestTime: best == null || raceTime < best ? raceTime : best,
-        bestStars: Math.max(records.bestStars || 0, starsGot),
+        bestTime: records.bestTime == null || raceTime < records.bestTime ? raceTime : records.bestTime,
+        bestPosition: records.bestPosition == null || pos < records.bestPosition ? pos : records.bestPosition,
+        bestLap: finished.bestLap != null && (records.bestLap == null || finished.bestLap < records.bestLap) ? finished.bestLap : (records.bestLap ?? null),
         races: (records.races || 0) + 1,
       };
-      try { store?.setItem('cynthia-f1-records-v1', JSON.stringify(records)); } catch { /* ignore */ }
+      try { store?.setItem('cynthia-f1-records-v2', JSON.stringify(records)); } catch { /* ignore */ }
       beep(880, 0.14); beep(1174, 0.14, 0.14); beep(1568, 0.22, 0.28);
     }
     input.left = input.right = input.gas = input.brake = false;
-    announce(`Arrivée ! Temps ${fmtTime(raceTime)}, ${starsGot} étoiles. Cynthia cherche un stage UX/UI de 6 mois à Paris, début février 2027. cynthiarakotoarison98@gmail.com`);
+    engineSound();
+    announce(`Arrivée ! Position ${pos} sur 6, temps ${fmtTime(raceTime)}. Cynthia cherche un stage UX/UI de 6 mois à Paris, début février 2027. cynthiarakotoarison98@gmail.com`);
     onFinal();
   }
-  function skip() { if (mode !== 'final') { cpGot = 4; finish(true); } }
+  function skip() { if (mode !== 'final' && mode !== 'idle') finish(true); }
   function stop() { mode = 'idle'; input.left = input.right = input.gas = input.brake = false; engineSound(); }
 
   const MENU = ['START RACE', 'RECORDS', 'SOUND'];
   const PAUSE = ['RESUME', 'RESTART', 'QUIT'];
   function chooseMenu() {
-    if (menuIndex === 0) startRace();
-    else if (menuIndex === 1) { mode = 'records'; announce(`Records. Meilleur temps ${fmtTime(records.bestTime)}, ${records.bestStars || 0} étoiles max.`); }
-    else {
+    if (menuIndex === 0) {
+      mode = 'car';
+      announce(`Choisis ta monoplace : ${CARS[carIndex].name}, ${carIndex + 1} sur ${CARS.length}. ◀ ▶ pour changer, AVANCER pour partir.`);
+    } else if (menuIndex === 1) {
+      mode = 'records';
+      announce(`Records. Meilleur temps ${fmtTime(records.bestTime)}, meilleure position ${records.bestPosition ?? '—'} sur 6.`);
+    } else {
       soundOn = !soundOn;
       try { store?.setItem('cynthia-f1-sound', soundOn ? 'on' : 'off'); } catch { /* ignore */ }
       if (soundOn) { ensureAudio(); beep(880, 0.1); } else engineSound();
@@ -213,14 +257,18 @@ export function createF1Game({ reduced = false, announce = () => {}, onFinal = (
     }
   }
   function choosePause() {
-    if (pauseIndex === 0) { mode = 'racing'; }
+    if (pauseIndex === 0) mode = 'racing';
     else if (pauseIndex === 1) startRace();
-    else { mode = 'menu'; menuIndex = 0; resetRace(); }
+    else { mode = 'menu'; menuIndex = 0; resetRace(); engineSound(); }
   }
   function escape() {
-    if (mode === 'racing' || mode === 'countdown') { mode = 'paused'; pauseIndex = 0; input.left = input.right = input.gas = input.brake = false; engineSound(); return true; }
+    if (mode === 'racing' || mode === 'countdown') {
+      mode = 'paused'; pauseIndex = 0;
+      input.left = input.right = input.gas = input.brake = false;
+      engineSound(); return true;
+    }
     if (mode === 'paused') { mode = 'racing'; return true; }
-    if (mode === 'records') { mode = 'menu'; return true; }
+    if (mode === 'records' || mode === 'car') { mode = 'menu'; return true; }
     return false; // menu / final / idle : Échap = se relever
   }
   function press(name) {
@@ -228,6 +276,14 @@ export function createF1Game({ reduced = false, announce = () => {}, onFinal = (
       if (name === 'up' || name === 'left') menuIndex = (menuIndex + MENU.length - 1) % MENU.length;
       else if (name === 'down' || name === 'right') menuIndex = (menuIndex + 1) % MENU.length;
       else if (name === 'gas' || name === 'ok') chooseMenu();
+    } else if (mode === 'car') {
+      if (name === 'left') carIndex = (carIndex + CARS.length - 1) % CARS.length;
+      else if (name === 'right') carIndex = (carIndex + 1) % CARS.length;
+      else if (name === 'gas' || name === 'ok') {
+        try { store?.setItem('cynthia-f1-car', String(carIndex)); } catch { /* ignore */ }
+        startRace();
+      } else if (name === 'brake') mode = 'menu';
+      if (name === 'left' || name === 'right') announce(`Monoplace ${CARS[carIndex].name}, ${carIndex + 1} sur ${CARS.length}.`);
     } else if (mode === 'records') {
       if (name === 'gas' || name === 'ok' || name === 'brake') mode = 'menu';
     } else if (mode === 'paused') {
@@ -240,18 +296,60 @@ export function createF1Game({ reduced = false, announce = () => {}, onFinal = (
   }
   function setInput(name, down) {
     if (name === 'jump') name = 'gas';
-    if (down && !input[name]) press(name);
-    if (name in input) input[name] = down;
-    if (name === 'ok' && down) press('ok');
-    if (name === 'up' && down) press('up');
-    if (name === 'down' && down) press('down');
+    if (name in input) {
+      if (down && !input[name]) press(name);
+      input[name] = down;
+    } else if (down && (name === 'ok' || name === 'up' || name === 'down')) {
+      press(name);
+    }
+  }
+  // Tap direct sur l'écran télé (menus), coordonnées canvas 720×400.
+  function pointer(x, y, phase) {
+    if (phase !== 'down') return false;
+    if (mode === 'menu') {
+      for (let i = 0; i < MENU.length; i++) {
+        if (Math.abs(x - W / 2) < 190 && Math.abs(y - (198 + i * 43 - 14)) < 24) {
+          if (menuIndex === i) chooseMenu(); else menuIndex = i;
+          return true;
+        }
+      }
+      return false;
+    }
+    if (mode === 'car') {
+      if (x < 150) { press('left'); return true; }
+      if (x > W - 150) { press('right'); return true; }
+      press('gas'); return true;
+    }
+    if (mode === 'records') { mode = 'menu'; return true; }
+    if (mode === 'paused') {
+      for (let i = 0; i < PAUSE.length; i++) {
+        if (Math.abs(x - W / 2) < 190 && Math.abs(y - (190 + i * 50 - 15)) < 26) {
+          if (pauseIndex === i) choosePause(); else pauseIndex = i;
+          return true;
+        }
+      }
+      return false;
+    }
+    return false;
   }
 
   const findSegment = z => segments[Math.floor(z / SEG) % segments.length];
+  function updateRivals(dt) {
+    for (const r of rivals) {
+      const seg = findSegment(r.dist);
+      // Ralentit dans les virages, léger rattrapage élastique pour rester en vue.
+      const gap = r.dist - playerDist();
+      const rubber = clamp(-gap * 0.01, -320, 460); // devant : il lève un peu ; derrière : il pousse
+      const target = r.baseSpeed - Math.abs(seg.curve) * 320 + rubber;
+      r.speed += clamp(target - r.speed, -2600 * dt, 1500 * dt);
+      r.dist += r.speed * dt;
+      r.lane = clamp(r.lane + Math.sin(time * 0.7 + r.wobble) * dt * 0.12, -0.62, 0.62);
+    }
+  }
   function update(dtRaw) {
     const dt = clamp(dtRaw, 0, 0.05);
     time += dt;
-    if (mode === 'idle' || mode === 'menu' || mode === 'records') {
+    if (mode === 'idle' || mode === 'menu' || mode === 'records' || mode === 'car') {
       attract = (attract + dt * (reduced ? 900 : 2600)) % trackLength;
       return;
     }
@@ -259,36 +357,53 @@ export function createF1Game({ reduced = false, announce = () => {}, onFinal = (
       const before = Math.ceil(countdown);
       countdown -= dt;
       if (Math.ceil(countdown) !== before && countdown > 0) beep(440, 0.1);
-      if (countdown <= 0) { mode = 'racing'; beep(880, 0.25); }
+      if (countdown <= 0) { mode = 'racing'; lapStart = 0; beep(880, 0.25); }
       engineSound();
       return;
     }
     if (mode !== 'racing') { engineSound(); return; }
     raceTime += dt;
-    const playerSegment = findSegment(position + PLAYER_Z);
+    const playerSegment = findSegment(playerDist());
     const speedPct = speed / MAX_SPEED;
-    const dx = dt * 1.5 * speedPct;
-    const startPosition = position;
-    steer = lerp(steer, (input.right ? 1 : 0) - (input.left ? 1 : 0), Math.min(1, dt * 7));
+    const startDist = playerDist();
+    const startLap = lap();
+
+    // Direction douce, proportionnelle à la vitesse : pas de pivot à l'arrêt,
+    // pas d'éjection centrifuge, trajectoire en arc.
+    steer = lerp(steer, (input.right ? 1 : 0) - (input.left ? 1 : 0), Math.min(1, dt * 6));
+    const dx = dt * 1.45 * Math.pow(speedPct, 0.8);
     playerX += dx * steer;
-    playerX -= dx * speedPct * playerSegment.curve * 0.07; // centrifuge très douce, aide au virage
-    if (!input.left && !input.right) playerX -= playerX * dt * 0.5; // aide : retour doux vers le centre
-    // Avance automatique : pas besoin de tenir GAS sur mobile, GAS = turbo.
-    const target = input.brake ? 2600 : input.gas ? MAX_SPEED : 6100;
-    speed += clamp(target - speed, -5200 * dt, 1900 * dt);
-    if (Math.abs(playerX) > 0.98 && speed > 4200) speed -= 2600 * dt; // vibreurs : léger ralentissement
-    playerX = clamp(playerX, -1.3, 1.3);
+    playerX -= dx * speedPct * playerSegment.curve * 0.045; // poussée du virage, très douce
+    if (!input.left && !input.right && Math.abs(playerX) > 1) playerX -= playerX * dt * 0.6; // aide retour piste
+
+    // AVANCER à maintenir ; relâcher = décélération jusqu'à l'arrêt complet.
+    if (input.brake) speed -= 3800 * dt;
+    else if (input.gas) speed += 1650 * dt * (1 - speedPct * 0.55);
+    else speed -= (1150 + speed * 0.16) * dt;
+    if (Math.abs(playerX) > 1 && speed > 3200) speed -= 2400 * dt; // hors piste : ralenti doux
+    playerX = clamp(playerX, -1.45, 1.45);
     speed = clamp(speed, 0, MAX_SPEED);
     position += speed * dt;
-    // Étoiles + checkpoints traversés
-    const from = Math.floor((startPosition + PLAYER_Z) / SEG);
-    const to = Math.floor((position + PLAYER_Z) / SEG);
-    for (let i = from + 1; i <= to && i < segments.length; i++) {
-      const seg = segments[i];
+
+    updateRivals(dt);
+    // Contact doux avec un adversaire : on ralentit, on est repoussé, pas de crash.
+    for (const r of rivals) {
+      const gap = r.dist - playerDist();
+      if (gap > -160 && gap < 300 && Math.abs(playerX - r.lane) < 0.44 && speed > r.speed) {
+        speed = Math.max(r.speed * 0.94, speed - 2600 * dt);
+        playerX += (playerX >= r.lane ? 1 : -1) * dt * 0.55;
+        if (!r.bumped || time - r.bumped > 0.8) { r.bumped = time; beep(196, 0.1); }
+      }
+    }
+
+    // Étoiles + badges traversés (badges : premier tour seulement)
+    const from = Math.floor(startDist / SEG), to = Math.floor(playerDist() / SEG);
+    for (let i = from + 1; i <= to; i++) {
+      const seg = segments[i % segments.length];
       if (seg.star && !seg.star.got && overlap(playerX, 0.55, seg.star.lane, 0.55, 1)) {
         seg.star.got = true; starsGot++; beep(1320, 0.08);
       }
-      if (seg.checkpoint >= 0 && seg.checkpoint === cpGot) {
+      if (startLap === 1 && seg.checkpoint >= 0 && seg.checkpoint === cpGot) {
         cpGot++;
         const cp = CHECKPOINTS[seg.checkpoint];
         banner = { title: cp.title, line: cp.line, until: time + 3.2 };
@@ -296,7 +411,20 @@ export function createF1Game({ reduced = false, announce = () => {}, onFinal = (
         beep(880, 0.12); beep(1174, 0.16, 0.12);
       }
     }
-    if (position + PLAYER_Z >= trackLength - SEG * 4) { position = trackLength - PLAYER_Z - SEG * 4; finish(false); }
+    // Tours
+    if (lap() > startLap || playerDist() >= LAPS * trackLength) {
+      lapTimes.push(raceTime - lapStart);
+      lapStart = raceTime;
+      for (const s of segments) if (s.star) s.star.got = false;
+      if (playerDist() >= LAPS * trackLength) { finish(false); engineSound(); return; }
+      banner = {
+        title: lap() === LAPS ? 'FINAL LAP' : `LAP ${lap()}/${LAPS}`,
+        line: `Tour précédent : ${fmtTime(lapTimes[lapTimes.length - 1])}`,
+        until: time + 2.6,
+      };
+      announce(banner.title);
+      beep(880, 0.12);
+    }
     engineSound();
   }
 
@@ -335,7 +463,6 @@ export function createF1Game({ reduced = false, announce = () => {}, onFinal = (
       ctx.fillRect(x, y, i % 6 === 0 ? 2.4 : 1.4, i % 6 === 0 ? 2.4 : 1.4);
     }
     ctx.globalAlpha = 1;
-    // Lune + skyline + colline, parallaxe lente selon la position
     ctx.fillStyle = '#f6ead2'; ctx.beginPath(); ctx.arc(628, 52, 22, 0, 7); ctx.fill();
     ctx.fillStyle = '#0a1c52'; ctx.beginPath(); ctx.arc(640, 46, 19, 0, 7); ctx.fill();
     const off = -(pos * 0.004 % 120);
@@ -359,7 +486,7 @@ export function createF1Game({ reduced = false, announce = () => {}, onFinal = (
     const roadX = seg.p1.screen.x, roadY = seg.p1.screen.y, roadW = seg.p1.screen.w;
     if (roadY < 120 || scale <= 0) return;
     const destX = roadX + sprite.side * (roadW * 1.55);
-    const s = scale * W / 2; // facteur d'échelle écran
+    const s = scale * W / 2;
     if (sprite.type === 'lamp') {
       const h = clamp(5200 * s, 0, 150); if (h < 4) return;
       ctx.strokeStyle = '#9fd8ff'; ctx.lineWidth = Math.max(1, h * 0.03);
@@ -415,7 +542,6 @@ export function createF1Game({ reduced = false, announce = () => {}, onFinal = (
     ctx.fillStyle = '#e8ecf5';
     ctx.fillRect(x - w - postW / 2, y - archH, postW, archH);
     ctx.fillRect(x + w - postW / 2, y - archH, postW, archH);
-    // damier sur les poteaux
     ctx.fillStyle = '#141824';
     const cell = Math.max(3, postW);
     for (let yy = y - archH; yy < y - cell; yy += cell * 2) {
@@ -434,7 +560,7 @@ export function createF1Game({ reduced = false, announce = () => {}, onFinal = (
     }
     star(ctx, x, y - archH - bh - clamp(w * 0.07, 6, 20), clamp(w * 0.055, 5, 16));
   }
-  function drawRoad(ctx, pos, pX) {
+  function drawRoad(ctx, pos, pX, showRivals = false) {
     sky(ctx, pos);
     const baseSegment = findSegment(pos);
     const basePercent = (pos % SEG) / SEG;
@@ -461,7 +587,6 @@ export function createF1Game({ reduced = false, announce = () => {}, onFinal = (
       poly(ctx, x1 - r1, y1, x1 - w1, y1, x2 - w2, y2, x2 - r2, y2, alt ? '#d7263d' : '#f2f2f2');
       poly(ctx, x1 + w1, y1, x1 + r1, y1, x2 + r2, y2, x2 + w2, y2, alt ? '#f2f2f2' : '#d7263d');
       poly(ctx, x1 - w1, y1, x1 + w1, y1, x2 + w2, y2, x2 - w2, y2, alt ? '#2b2f3a' : '#313745');
-      // néon de bord de piste
       const e1 = Math.max(1, w1 * 0.018), e2 = Math.max(1, w2 * 0.018);
       poly(ctx, x1 - w1, y1, x1 - w1 + e1, y1, x2 - w2 + e2, y2, x2 - w2, y2, '#19c2d8');
       poly(ctx, x1 + w1 - e1, y1, x1 + w1, y1, x2 + w2, y2, x2 + w2 - e2, y2, '#ff5d8f');
@@ -471,11 +596,18 @@ export function createF1Game({ reduced = false, announce = () => {}, onFinal = (
           poly(ctx, lx1 - lw1, y1, lx1 + lw1, y1, lx2 + lw2, y2, lx2 - lw2, y2, 'rgba(255,255,255,.75)');
         }
       }
+      // Ligne de départ en damier
+      if (seg.index === 0) {
+        const cell = w1 / 6;
+        for (let i = 0; i < 12; i++) {
+          ctx.fillStyle = i % 2 ? '#f2f2f2' : '#141824';
+          ctx.fillRect(x1 - w1 + i * cell, y2, cell, Math.max(2, y1 - y2));
+        }
+      }
       if (fog > 0.03) { ctx.fillStyle = `rgba(10,28,82,${fog})`; ctx.fillRect(0, y2, W, y1 - y2); }
       rendered.push(seg);
       maxy = y1;
     }
-    // Décor, étoiles et arches, du fond vers l'avant
     for (let n = rendered.length - 1; n >= 0; n--) {
       const seg = rendered[n];
       for (const sprite of seg.sprites) drawSprite(ctx, seg, sprite);
@@ -486,9 +618,21 @@ export function createF1Game({ reduced = false, announce = () => {}, onFinal = (
         if (r > 3) star(ctx, sx, sy + (reduced ? 0 : Math.sin(time * 4 + seg.index) * r * 0.18), r);
       }
       if (seg.checkpoint >= 0) drawArch(ctx, seg, seg.checkpoint);
+      if (showRivals) {
+        for (const r of rivals) {
+          if (Math.floor(r.dist / SEG) % segments.length !== seg.index) continue;
+          const gap = r.dist - playerDist();
+          if (gap < -200 || gap > DRAW * SEG) continue;
+          const w = seg.p1.screen.w;
+          if (w < 26) continue;
+          const cx = seg.p1.screen.x + r.lane * w;
+          const carW = clamp(w * 0.36, 16, 250);
+          drawCar(ctx, cx, seg.p1.screen.y + 2, carW / 238, 0, false, r.hue);
+        }
+      }
     }
   }
-  function drawCar(ctx, cx, cy, scale = 1, tilt = 0, gas = false) {
+  function drawCar(ctx, cx, cy, scale = 1, tilt = 0, gas = false, hue = 0) {
     if (carSprite) {
       const w = 238 * scale, h = w * 320 / 640;
       const frame = tilt < -0.32 ? 0 : tilt > 0.32 ? 2 : 1;
@@ -500,13 +644,15 @@ export function createF1Game({ reduced = false, announce = () => {}, onFinal = (
         glow.addColorStop(0, 'rgba(255,150,60,.75)'); glow.addColorStop(1, 'rgba(255,150,60,0)');
         ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(0, -h * 0.22, w * 0.26, 0, 7); ctx.fill();
       }
+      try { ctx.filter = hue ? `hue-rotate(${hue}deg)` : 'none'; } catch { /* filtre non supporté */ }
       ctx.drawImage(carSprite, frame * 640, 0, 640, 320, -w / 2, -h, w, h);
+      try { ctx.filter = 'none'; } catch { /* ignore */ }
       ctx.restore();
       return;
     }
+    const body = (CARS.find(c => c.hue === hue) || {}).color || '#d7263d';
     const w = 252 * scale, h = 118 * scale;
     ctx.save(); ctx.translate(cx, cy); ctx.rotate(tilt * 0.035);
-    // ombre + lueur d'échappement
     ctx.fillStyle = 'rgba(0,0,0,.45)';
     ctx.beginPath(); ctx.ellipse(0, 4 * scale, w * 0.52, 13 * scale, 0, 0, 7); ctx.fill();
     if (gas) {
@@ -514,34 +660,29 @@ export function createF1Game({ reduced = false, announce = () => {}, onFinal = (
       glow.addColorStop(0, 'rgba(255,150,60,.8)'); glow.addColorStop(1, 'rgba(255,150,60,0)');
       ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(0, -h * 0.18, w * 0.3, 0, 7); ctx.fill();
     }
-    // pneus arrière
     ctx.fillStyle = '#101216';
     rr(ctx, -w * 0.5, -h * 0.52, w * 0.19, h * 0.52, 9 * scale); ctx.fill();
     rr(ctx, w * 0.31, -h * 0.52, w * 0.19, h * 0.52, 9 * scale); ctx.fill();
     ctx.fillStyle = '#23262e';
     rr(ctx, -w * 0.47, -h * 0.48, w * 0.13, h * 0.44, 7 * scale); ctx.fill();
     rr(ctx, w * 0.34, -h * 0.48, w * 0.13, h * 0.44, 7 * scale); ctx.fill();
-    // diffuseur + carrosserie
     ctx.fillStyle = '#1a1d24'; ctx.fillRect(-w * 0.3, -h * 0.2, w * 0.6, h * 0.2);
-    ctx.fillStyle = '#d7263d';
+    ctx.fillStyle = body;
     ctx.beginPath();
     ctx.moveTo(-w * 0.3, 0); ctx.lineTo(-w * 0.2, -h * 0.46); ctx.lineTo(-w * 0.09, -h * 0.62);
     ctx.lineTo(w * 0.09, -h * 0.62); ctx.lineTo(w * 0.2, -h * 0.46); ctx.lineTo(w * 0.3, 0);
     ctx.closePath(); ctx.fill();
     ctx.fillStyle = '#f2f2f2'; ctx.fillRect(-w * 0.045, -h * 0.62, w * 0.09, h * 0.5);
-    // aileron arrière
     ctx.fillStyle = '#141824'; ctx.fillRect(-w * 0.05, -h * 0.86, w * 0.1, h * 0.26);
-    rr(ctx, -w * 0.42, -h * 1.0, w * 0.84, h * 0.17, 5 * scale); ctx.fillStyle = '#d7263d'; ctx.fill();
+    rr(ctx, -w * 0.42, -h * 1.0, w * 0.84, h * 0.17, 5 * scale); ctx.fillStyle = body; ctx.fill();
     ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
     ctx.font = `900 ${Math.round(19 * scale)}px Arial`;
     ctx.fillText('CYNTHIA', 0, -h * 0.865);
     ctx.textAlign = 'left';
-    // halo + casque
     ctx.strokeStyle = '#141824'; ctx.lineWidth = 7 * scale; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.arc(0, -h * 0.66, w * 0.11, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
     ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.arc(0, -h * 0.68, w * 0.075, 0, 7); ctx.fill();
     ctx.fillStyle = '#19c2d8'; ctx.fillRect(-w * 0.075, -h * 0.72, w * 0.15, h * 0.07);
-    // feu pluie clignotant
     if (reduced || Math.floor(time * 3) % 2 === 0) {
       ctx.fillStyle = '#ff2b2b'; ctx.beginPath(); ctx.arc(0, -h * 0.3, 6.5 * scale, 0, 7); ctx.fill();
     }
@@ -562,7 +703,6 @@ export function createF1Game({ reduced = false, announce = () => {}, onFinal = (
     ctx.lineWidth = size * 0.14; ctx.strokeStyle = '#1a0b2e'; ctx.lineJoin = 'round';
     ctx.strokeText('CYNTHIA F1', cx, cy);
     ctx.fillStyle = g; ctx.fillText('CYNTHIA F1', cx, cy);
-    // damier sous le logo
     const cw = size * 0.24, x0 = cx - cw * 6, y0 = cy + 12;
     for (let i = 0; i < 12; i++) for (let j = 0; j < 2; j++) {
       ctx.fillStyle = (i + j) % 2 ? '#f2f2f2' : '#141824';
@@ -588,21 +728,25 @@ export function createF1Game({ reduced = false, announce = () => {}, onFinal = (
     ctx.save();
     ctx.font = '900 24px Arial'; ctx.fillStyle = '#fff';
     ctx.shadowColor = 'rgba(0,0,0,.8)'; ctx.shadowBlur = 6;
-    ctx.fillText(`⏱ ${fmtTime(raceTime)}`, 18, 36);
+    ctx.fillText(fmtTime(raceTime), 18, 36);
     ctx.textAlign = 'center';
-    star(ctx, W / 2 - 44, 28, 13);
-    ctx.fillText(`× ${starsGot}`, W / 2 + 2, 37);
+    ctx.fillText(`LAP ${lap()}/${LAPS}`, W / 2, 36);
     ctx.textAlign = 'right';
-    ctx.fillText(`🏁 ${Math.min(cpGot + 1, 4)}/4`, W - 18, 36);
+    ctx.fillStyle = '#ffd23f';
+    ctx.fillText(`${racePosition()}/6`, W - 18, 36);
     ctx.font = '900 30px Arial'; ctx.fillStyle = '#aef3ff';
     ctx.fillText(`${Math.round(speed / MAX_SPEED * 320)}`, W - 74, H - 22);
     ctx.font = '900 19px Arial'; ctx.fillStyle = '#fff';
     ctx.fillText('km/h', W - 18, H - 22);
     ctx.textAlign = 'left'; ctx.shadowBlur = 0;
-    // progression du tour
+    // progression du tour + étoiles
     rr(ctx, 18, 48, 210, 10, 5); ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.fill();
-    rr(ctx, 18, 48, Math.max(10, 210 * clamp(position / trackLength, 0, 1)), 10, 5);
+    const lapProgress = (playerDist() % trackLength) / trackLength;
+    rr(ctx, 18, 48, Math.max(10, 210 * lapProgress), 10, 5);
     ctx.fillStyle = '#ffb703'; ctx.fill();
+    star(ctx, 32, H - 30, 12);
+    ctx.font = '900 22px Arial'; ctx.fillStyle = '#fff';
+    ctx.fillText(`× ${starsGot}`, 50, H - 22);
     ctx.restore();
   }
   function bannerDraw(ctx) {
@@ -618,38 +762,59 @@ export function createF1Game({ reduced = false, announce = () => {}, onFinal = (
     ctx.fillText(banner.line, W / 2 + 18, y + 60, w - 90);
     ctx.textAlign = 'left';
   }
+  function footer(ctx, text) {
+    ctx.save(); ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.font = '700 19px Arial';
+    ctx.shadowColor = 'rgba(0,0,0,.9)'; ctx.shadowBlur = 7;
+    ctx.fillText(text, W / 2, 378);
+    ctx.restore(); ctx.textAlign = 'left';
+  }
   function draw(ctx) {
-    if (mode === 'idle' || mode === 'menu' || mode === 'records') {
+    if (mode === 'idle' || mode === 'menu' || mode === 'records' || mode === 'car') {
       drawRoad(ctx, attract, Math.sin(attract * 0.00035) * 0.35);
-      drawCar(ctx, W / 2, H - 4, 0.78, Math.sin(attract * 0.00035), true);
+      drawCar(ctx, W / 2, H - 4, 0.78, Math.sin(attract * 0.00035), true, CARS[carIndex].hue);
       const shade = ctx.createLinearGradient(0, 0, 0, H);
       shade.addColorStop(0, 'rgba(4,6,26,.62)'); shade.addColorStop(0.55, 'rgba(4,6,26,.18)'); shade.addColorStop(1, 'rgba(4,6,26,.45)');
       ctx.fillStyle = shade; ctx.fillRect(0, 0, W, H);
-      logo(ctx, W / 2, 92, 72);
-      ctx.textAlign = 'center'; ctx.fillStyle = '#aef3ff'; ctx.font = '900 21px Arial';
-      ctx.fillText('BARCELONA · GRAND PRIX', W / 2, 140);
+      logo(ctx, W / 2, 88, 70);
+      ctx.textAlign = 'center'; ctx.fillStyle = '#aef3ff'; ctx.font = '900 20px Arial';
+      ctx.fillText('BARCELONA · GRAND PRIX', W / 2, 136);
       if (mode === 'records') {
-        rr(ctx, W / 2 - 215, 168, 430, 150, 16);
+        rr(ctx, W / 2 - 225, 158, 450, 168, 16);
         ctx.fillStyle = 'rgba(8,14,40,.94)'; ctx.fill();
         ctx.strokeStyle = '#19c2d8'; ctx.lineWidth = 2.5; ctx.stroke();
         ctx.fillStyle = '#ffd23f'; ctx.font = '900 30px Arial';
-        ctx.fillText('RECORDS', W / 2, 208);
-        ctx.fillStyle = '#fff'; ctx.font = '700 24px Arial';
-        ctx.fillText(`Meilleur temps : ${fmtTime(records.bestTime)}`, W / 2, 248);
-        ctx.fillText(`Étoiles max : ${records.bestStars || 0} / 24`, W / 2, 284);
-        ctx.font = '700 20px Arial'; ctx.fillStyle = 'rgba(255,255,255,.85)';
-        ctx.fillText('GAS / Entrée : retour', W / 2, 344);
+        ctx.fillText('RECORDS', W / 2, 198);
+        ctx.fillStyle = '#fff'; ctx.font = '700 23px Arial';
+        ctx.fillText(`Meilleur temps : ${fmtTime(records.bestTime)}`, W / 2, 238);
+        ctx.fillText(`Meilleur tour : ${fmtTime(records.bestLap)}`, W / 2, 272);
+        ctx.fillText(`Meilleure position : ${records.bestPosition ?? '—'} / 6`, W / 2, 306);
+        footer(ctx, 'ENTER: OK · ESC: BACK');
+      } else if (mode === 'car') {
+        ctx.fillStyle = '#ffd23f'; ctx.font = '900 30px Arial';
+        ctx.fillText(CARS[carIndex].name, W / 2, 196);
+        ctx.fillStyle = '#fff'; ctx.font = '700 21px Arial';
+        ctx.fillText(`CAR ${carIndex + 1}/${CARS.length}`, W / 2, 228);
+        ctx.font = '900 44px Arial'; ctx.fillStyle = '#aef3ff';
+        ctx.fillText('◀', 86, 322); ctx.fillText('▶', W - 86, 322);
+        drawCar(ctx, W / 2, 356, 1.05, 0, false, CARS[carIndex].hue);
+        footer(ctx, '◀ ▶ PICK · AVANCER: START · ESC: BACK');
+      } else if (mode === 'idle') {
+        if (reduced || Math.floor(time * 1.6) % 2 === 0) {
+          ctx.fillStyle = '#fff'; ctx.font = '900 34px Arial';
+          ctx.shadowColor = 'rgba(0,0,0,.9)'; ctx.shadowBlur = 8;
+          ctx.fillText('PRESS START', W / 2, 240);
+          ctx.shadowBlur = 0;
+        }
+        footer(ctx, 'Assieds-toi devant la télé pour jouer');
       } else {
-        const items = ['START RACE', 'RECORDS', `SOUND ${soundOn ? 'ON' : 'OFF'}`];
-        menuList(ctx, items, mode === 'menu' ? menuIndex : 0, W / 2, 198, 43, 28);
-        ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.font = '700 20px Arial'; ctx.shadowColor = 'rgba(0,0,0,.9)'; ctx.shadowBlur = 7;
-        ctx.fillText(mode === 'idle' ? 'Assieds-toi devant la télé pour jouer' : '◀ ▶ choisir · GAS valider · en course : avance auto', W / 2, 362);
+        menuList(ctx, ['START RACE', 'RECORDS', `SOUND ${soundOn ? 'ON' : 'OFF'}`], menuIndex, W / 2, 198, 43, 28);
+        footer(ctx, 'ARROWS: PICK · ENTER: OK · ESC: BACK');
       }
       ctx.textAlign = 'left';
     } else if (mode === 'final') {
       drawRoad(ctx, Math.max(0, trackLength - SEG * 60), 0);
       ctx.fillStyle = 'rgba(4,6,26,.58)'; ctx.fillRect(0, 0, W, H);
-      // damier d'arrivée
       const cw = 26;
       for (let i = 0; i < W / cw; i++) for (let j = 0; j < 2; j++) {
         ctx.fillStyle = (i + j) % 2 ? '#f2f2f2' : '#141824';
@@ -657,34 +822,32 @@ export function createF1Game({ reduced = false, announce = () => {}, onFinal = (
       }
       ctx.textAlign = 'center';
       ctx.fillStyle = '#ffd23f'; ctx.font = '900 44px Arial';
-      ctx.fillText(skipped ? 'ARRIVÉE !' : '🏆 ARRIVÉE !', W / 2, 96);
-      rr(ctx, W / 2 - 250, 118, 500, 158, 16);
+      ctx.fillText(finished && finished.position === 1 && !skipped ? '🏆 VICTOIRE !' : 'ARRIVÉE !', W / 2, 92);
+      rr(ctx, W / 2 - 260, 110, 520, 176, 16);
       ctx.fillStyle = 'rgba(8,14,40,.94)'; ctx.fill();
       ctx.strokeStyle = '#ffb703'; ctx.lineWidth = 3; ctx.stroke();
-      ctx.fillStyle = '#fff'; ctx.font = '900 27px Arial';
-      ctx.fillText(`Temps ${fmtTime(finished?.time)} · ★ ${finished?.stars ?? starsGot}/24`, W / 2, 160);
+      ctx.fillStyle = '#fff'; ctx.font = '900 28px Arial';
+      ctx.fillText(`Position ${finished?.position ?? '—'}/6 · Temps ${fmtTime(finished?.time)}`, W / 2, 152);
       ctx.font = '700 22px Arial'; ctx.fillStyle = '#aef3ff';
-      ctx.fillText(`Meilleur temps : ${fmtTime(records.bestTime)}`, W / 2, 194);
+      ctx.fillText(`Meilleur tour : ${fmtTime(finished?.bestLap)} · ★ ${finished?.stars ?? starsGot}`, W / 2, 188);
       ctx.fillStyle = '#ffd23f'; ctx.font = '900 27px Arial';
-      ctx.fillText('STAGE UX/UI — 6 MOIS', W / 2, 234);
+      ctx.fillText('STAGE UX/UI — 6 MOIS', W / 2, 230);
       ctx.fillStyle = '#fff'; ctx.font = '700 22px Arial';
-      ctx.fillText('Février 2027 · Paris', W / 2, 264);
-      drawCar(ctx, W / 2, H - 4, 0.82, 0, false);
-      ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.font = '700 20px Arial'; ctx.shadowColor = 'rgba(0,0,0,.9)'; ctx.shadowBlur = 7;
-      ctx.fillText('Rejouer ou Contact, juste en dessous ↓', W / 2, 388);
+      ctx.fillText('Février 2027 · Paris', W / 2, 262);
+      drawCar(ctx, W / 2, H - 4, 0.82, 0, false, CARS[carIndex].hue);
+      footer(ctx, 'Rejouer ou Contact, juste en dessous ↓');
       ctx.textAlign = 'left';
     } else {
-      drawRoad(ctx, position, playerX);
+      drawRoad(ctx, position, playerX, true);
       const bounce = reduced ? 0 : Math.sin(time * 31) * (speed / MAX_SPEED) * 2.2;
       const shake = !reduced && Math.abs(playerX) > 1 && speed > 2500 ? Math.sin(time * 47) * 3 : 0;
-      drawCar(ctx, W / 2 + shake, H - 6 + bounce, 1, steer, input.gas && mode === 'racing');
+      drawCar(ctx, W / 2 + shake, H - 6 + bounce, 1, steer, input.gas && mode === 'racing', CARS[carIndex].hue);
       hud(ctx);
       bannerDraw(ctx);
       if (mode === 'countdown') {
         const n = Math.ceil(countdown);
         ctx.textAlign = 'center';
         ctx.fillStyle = 'rgba(4,6,26,.35)'; ctx.fillRect(0, 0, W, H);
-        // feux de départ
         for (let i = 0; i < 3; i++) {
           ctx.fillStyle = i < 4 - n ? '#ff2b2b' : '#2a2f3d';
           ctx.beginPath(); ctx.arc(W / 2 - 62 + i * 62, 118, 24, 0, 7); ctx.fill();
@@ -693,7 +856,9 @@ export function createF1Game({ reduced = false, announce = () => {}, onFinal = (
         ctx.fillStyle = '#fff'; ctx.font = '900 64px Arial';
         ctx.fillText(String(Math.max(1, n)), W / 2, 232);
         ctx.font = '900 24px Arial'; ctx.fillStyle = '#aef3ff';
-        ctx.fillText('BARCELONA · 4 CHECKPOINTS', W / 2, 272);
+        ctx.fillText('BARCELONA · 3 LAPS · 6 CARS', W / 2, 272);
+        ctx.font = '700 21px Arial'; ctx.fillStyle = '#fff';
+        ctx.fillText('Maintiens AVANCER pour partir !', W / 2, 306);
         ctx.textAlign = 'left';
       }
       if (mode === 'paused') {
@@ -701,18 +866,22 @@ export function createF1Game({ reduced = false, announce = () => {}, onFinal = (
         ctx.textAlign = 'center'; ctx.fillStyle = '#ffd23f'; ctx.font = '900 44px Arial';
         ctx.fillText('PAUSE', W / 2, 118); ctx.textAlign = 'left';
         menuList(ctx, PAUSE, pauseIndex, W / 2, 190, 50, 29);
+        footer(ctx, 'ARROWS: PICK · ENTER: OK · ESC: RESUME');
       }
     }
     scanlines(ctx);
   }
   return {
-    start, replay, skip, stop, setInput, update, draw, escape,
+    start, replay, skip, stop, setInput, update, draw, escape, pointer,
     snapshot: () => ({
-      mode, menuIndex, pauseIndex, position: Math.round(position),
-      speed: Math.round(speed), playerX: Math.round(playerX * 100) / 100,
-      raceTime: Math.round(raceTime * 100) / 100, starsGot, cpGot,
-      segments: segments.length, trackLength, soundOn,
+      mode, menuIndex, pauseIndex, carIndex,
+      position: Math.round(playerDist()), speed: Math.round(speed),
+      playerX: Math.round(playerX * 100) / 100,
+      raceTime: Math.round(raceTime * 100) / 100,
+      lap: lap(), racePosition: racePosition(),
+      starsGot, cpGot, segments: segments.length, trackLength, soundOn,
       bestTime: records.bestTime ?? null,
+      rivals: rivals.map(r => Math.round(r.dist)),
     }),
   };
 }

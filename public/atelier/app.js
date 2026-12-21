@@ -5,7 +5,7 @@ import { RoomTour } from './RoomTour.js';
 import { createAtelierWorld } from './AtelierWorld.js';
 import {loadPortfolio,createArtwork,palette,assetURL,drawImageFit} from './PortfolioContent.js';
 import {PortfolioUI,sections} from './PortfolioUI.js';
-import {createGrandPrix} from './MonGrandPrix.js';
+import {createF1Game} from './CynthiaF1.js';
 
 const $ = (id) => document.getElementById(id);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -46,7 +46,7 @@ function start(){
   function ensureInside(){if(entryState==='inside')return;clearTimeout(knockTimer);finishEntry();}
   function previewSection(id){cancelPending();ensureInside();ui.dismiss(false);backRoom();ui.hideWelcome();tour.focusObject(id);document.body.dataset.activeSection=id;}
   function navigateSection(id){if(id==='about'){sitDown();return;}standUp(false);previewSection(id);pendingOpen=setTimeout(()=>{if(id==='projects')openGallery();else ui.openSection(id);},reduced?0:1250);}
-  function sitDown(){cancelPending();ensureInside();ui.dismiss(false);ui.endGuide();backRoom();ui.hideWelcome();tour.focus('salon');seated=true;ui.startGame();quest.start();drawQuest();ui.announce('Mon Grand Prix. Nouveau circuit : dessine une boucle au doigt ou à la souris sur la télé. Ou Mes circuits pour courir.');}
+  function sitDown(){cancelPending();ensureInside();ui.dismiss(false);ui.endGuide();backRoom();ui.hideWelcome();tour.focus('salon');seated=true;ui.startGame();quest.start();drawQuest();ui.announce('Cynthia F1. Menu Start Race, Records, Sound. Choisis ta monoplace, puis Grand Prix de Barcelone, 3 tours. Maintiens AVANCER pour rouler.');}
   function standUp(announce){if(!seated)return;seated=false;ui.stopGame();quest.stop();drawQuest();tour.focus('salon');if(announce)ui.announce('Debout. Continue à explorer librement.');}
   function goHome(){cancelPending();standUp(false);ensureInside();ui.dismiss(false);backRoom();tour.focus('overview');ui.showWelcome();}
   function toggleLight(){night=!night;document.body.dataset.theme=night?'night':'day';ui.setLight(night);}
@@ -158,21 +158,21 @@ function start(){
     const shadow=new THREE.Mesh(new THREE.PlaneGeometry(size.x+.24,size.z+.24),shadowMaterial);shadow.rotation.x=-Math.PI/2;shadow.position.set(center.x,.002,center.z);shadow.userData.decorative=true;model.add(shadow);
   }
   function tagModel(model,type,zone,section){model.traverse(o=>{if(!o.isMesh||o.userData.decorative)return;o.userData={...o.userData,type,zone,section};hitTargets.push(o);for(const m of(Array.isArray(o.material)?o.material:[o.material]))materialActions.set(m,{type,zone});});}
-  /* --- Mon Grand Prix : dessine ton circuit, course vue de dessus dans la télé (texture 1080×600) --- */
+  /* --- Cynthia F1 : course rétro façon vibe2vibe dans la télé (texture 1080×600) --- */
   const tvCanvas=canvas(1080,600),tvContext=tvCanvas.getContext('2d');tvContext.scale(1.5,1.5);const tvTexture=tex(tvCanvas);tvTexture.anisotropy=4;
   const tvMaterial=new THREE.MeshStandardMaterial({map:tvTexture,emissiveMap:tvTexture,emissive:'#ffffff',emissiveIntensity:.95,roughness:.26});
   const tvGlow=new THREE.PointLight('#9bcbbd',.5,5,2);tvGlow.position.set(-3.25,2.0,1.45);scene.add(tvGlow);
-  const quest=createGrandPrix({reduced,announce:t=>ui.announce(t),onFinal:()=>ui.setGameFinal(true),onPlay:()=>ui.setGameFinal(false)});
+  const quest=createF1Game({reduced,announce:t=>ui.announce(t),onFinal:()=>ui.setGameFinal(true),onPlay:()=>ui.setGameFinal(false)});
   function drawQuest(){quest.draw(tvContext);tvTexture.needsUpdate=true;}
   drawQuest();
-  window.__monGrandPrix=quest;
+  window.__cynthiaF1=quest;
   tagModel(books,'section','bureau','skills');
   for(const [j,label] of ['PARCOURS','CHALLENGES'].entries()){
     const frame=group(.95+j*1.77,2.56,-4.30),c=canvas(480,650),ctx=c.getContext('2d');ctx.fillStyle=j?'#e3d5bd':'#f0e6d4';ctx.fillRect(0,0,480,650);text(ctx,label,30,62,24,'#2c2c28');text(ctx,j?'Créer.':'Grandir.',30,168,62,'#2c2c28','Georgia');ctx.strokeStyle=j?'#8a7a63':'#a67c52';ctx.lineWidth=5;for(let i=0;i<10;i++){ctx.beginPath();for(let x=45;x<440;x+=3){const y=370+Math.sin(x*.017+i*.13)*70+i*11;ctx.lineTo(x,y);}ctx.stroke();}text(ctx,j?'RENCONTRES & EXPÉRIENCES':'MADAGASCAR · MULTIMÉDIA',30,610,15);box(1.28,1.73,.045,black,0,0,0,frame);const art=new THREE.Mesh(new THREE.PlaneGeometry(1.20,1.65),new THREE.MeshBasicMaterial({map:tex(c)}));art.position.z=.026;frame.add(art);tagModel(frame,'section','chambre','parcours');assemble(frame,2.8+j*.25,.5,.04);
   }
   let tvPanel=null;
   function mountTelevision(model){model.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(model,true),size=b.getSize(new THREE.Vector3());const panel=new THREE.Mesh(new THREE.PlaneGeometry(size.x*.95,size.y*.91),tvMaterial);panel.position.set(0,b.min.y+size.y*.51,b.max.z+.006);model.add(panel);tvPanel=panel;}
-  // Pointeur assis -> coordonnées du canvas télé 720×400 (dessin du circuit au doigt/souris).
+  // Pointeur assis -> coordonnées du canvas télé 720×400 (tap sur les menus du jeu).
   function tvPointer(e,phase){if(!seated||!tvPanel)return false;pointer.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);scene.updateMatrixWorld(true);camera.updateMatrixWorld();raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObject(tvPanel,false)[0];if(!hit?.uv)return phase!=='down'&&quest.pointer(0,0,phase);const used=quest.pointer(hit.uv.x*720,(1-hit.uv.y)*400,phase);if(used)drawQuest();return used;}
   function explore(hit){if(hit.type==='door'){knockAndEnter();return;}if(hit.section){navigateSection(hit.section);return;}if(hit.type==='bed'){toggleLight();tour.focus('chambre');}else if(hit.zone){ui.endGuide();ui.hideWelcome();tour.focus(hit.zone);}hovered=null;pointerMoved=true;}
   /* --- Réveil table de chevet : heure réelle du visiteur, texture canvas légère --- */

@@ -321,7 +321,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--turq-light);outline
 .game-controls button{pointer-events:auto;border:2px solid rgba(99,199,209,.85);background:rgba(8,28,44,.78);color:#fff;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;font-family:inherit}
 .game-controls button.is-down,.game-controls button:active{background:#19c2d8;color:#06283d}
 .game-pad{display:flex;gap:10px}
-.game-pad[hidden],.game-jump[hidden]{display:none}
+.game-pad[hidden],.game-jump[hidden],.game-gas[hidden]{display:none}
 .game-pad button{width:72px;height:72px;border-radius:50%;font-size:1.5rem;display:grid;place-items:center}
 .game-jump{width:84px;height:84px;border-radius:50%;background:#d7263d;border-color:#fff;font-size:1.9rem;line-height:.9;display:grid;place-items:center}
 .game-jump small,.game-gas small{font-size:.58rem;font-weight:800;letter-spacing:.06em}
