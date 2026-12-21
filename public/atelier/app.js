@@ -182,7 +182,7 @@ function start(){
     ['apartment.glb',8,[0,0,0],0,.15,room],
     ['plant.glb',1.15,[-3.40,0,-2.28],.15,3.4,room],
     ['bed.glb.b64.txt',1.9,[2.03,0,-2.89],Math.PI,1.7,room], // tête de lit du modèle côté +z : 180° pour la mettre contre le mur du fond
-    ['sofa.glb',2.95,[1.38,.03,1.45],-Math.PI/2,2.15,room],
+    ['sofa.glb.b64.txt',2.6,[1.55,.03,1.45],-Math.PI/2,2.15,room], // nouveau canapé de Cynthia optimisé 184 Ko ; dossier modèle côté -z, -90° = assise face à la télé
     ['coffee-table.glb',1.8,[-.85,.05,1.45],Math.PI/2,2.65,room],
     ['tv.glb',2.15,[-3.86,1.50,1.45],Math.PI/2,2.35,room],
     ['desk.glb',3.8,[0,0,-1.03],0,1.85,workstation],
@@ -195,10 +195,10 @@ function start(){
     const gltf=file.endsWith('.b64.txt')?await loadBase64GLB(file):await loader.loadAsync(`./assets/${file}`);const model=normalize(gltf.scene,width,[file.startsWith('bed'),'plant.glb'===file].includes(true));
     const finishes={
       'apartment.glb':{walls:'#f0e6d4',painting:'#8a7a63'},
-      'sofa.glb':{FABRIC_BLUE:'#c8b096'}, // canapé beige chaud assorti crème/bois/noir
+      'sofa.glb.b64.txt':{pillows:'#e0d0b4',sits:'#c8b096',base:'#c8b096',legsbacks:'#35302a'}, // canapé beige/crème, pieds et dossier noir mat assortis
     }[file];
     if(finishes)model.traverse(o=>{if(o.isMesh)for(const m of(Array.isArray(o.material)?o.material:[o.material]))if(finishes[m.name]){m.color.set(finishes[m.name]);m.map=null;m.roughness=.88;m.needsUpdate=true;}});
-    if(file.startsWith('bed'))groundBed(model);if(file==='tv.glb')mountTelevision(model);const interaction={'bed.glb.b64.txt':['bed','chambre'],'tv.glb':['section','salon','about'],'sofa.glb':['section','salon','about'],'coffee-table.glb':['zone','salon'],'desk.glb':['zone','bureau'],'chair.glb':['zone','bureau'],'laptop.glb':['zone','bureau']}[file];if(interaction)tagModel(model,...interaction);model.name=file;model.position.set(...pos);model.rotation.y=rot;parent.add(model);
+    if(file.startsWith('bed'))groundBed(model);if(file==='tv.glb')mountTelevision(model);const interaction={'bed.glb.b64.txt':['bed','chambre'],'tv.glb':['section','salon','about'],'sofa.glb.b64.txt':['section','salon','about'],'coffee-table.glb':['zone','salon'],'desk.glb':['zone','bureau'],'chair.glb':['zone','bureau'],'laptop.glb':['zone','bureau']}[file];if(interaction)tagModel(model,...interaction);model.name=file;model.position.set(...pos);model.rotation.y=rot;parent.add(model);
     const availableAt=(performance.now()-clockStart)/500+.1;
     if(file==='apartment.glb'){
       let importedWall;model.traverse(o=>{if(o.isMesh&&o.material?.name==='walls')importedWall=o.material;});
