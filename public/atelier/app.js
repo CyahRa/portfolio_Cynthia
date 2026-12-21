@@ -122,7 +122,7 @@ function start(){
 
   // Keep the original interactive desk as one scaled workstation in the apartment.
   const workstation=group(-2.10,0,-2.66);workstation.scale.setScalar(.64);
-  monitorGlow.position.set(-2.10,1.5,-3.2);lampLight.position.set(3.24,.95,-3.88); // halo chaud des veilleuses IKEA des tables de chevet
+  monitorGlow.position.set(-2.10,1.5,-3.2);lampLight.position.set(3.24,.95,-3.88); // halo chaud de la veilleuse IKEA, table de chevet droite
   const deskTop=1.52;
   const shelf=group(0,deskTop+.13,-1.29);box(2.6,.075,.55,wood,0,0,0,shelf);box(.055,.24,.45,black,-1.12,-.14,0,shelf);box(.055,.24,.45,black,1.12,-.14,0,shelf);assemble(shelf,2.4,.8,.05);
   const computer=group(0,0,0);box(.54,.035,.35,black,0,deskTop+.19,-1.36,computer);box(.055,.34,.07,black,0,deskTop+.33,-1.48,computer);box(1.82,1.10,.075,black,0,2.35,-1.48,computer);box(.025,.025,.003,mat('#7d8d7f'),0,1.82,-1.438,computer);
@@ -184,14 +184,13 @@ function start(){
     ['bed.glb.b64.txt',1.9,[2.03,0,-2.89],Math.PI,1.7,room], // tête de lit du modèle côté +z : 180° pour la mettre contre le mur du fond
     ['side-table.glb.b64.txt',.48,[.82,0,-3.84],0,1.85,room], // table de chevet chêne de Cynthia optimisée 212 Ko, à gauche du lit
     ['side-table.glb.b64.txt',.48,[3.24,0,-3.84],0,1.95,room], // même table à droite du lit
-    ['night-lamp.glb.b64.txt',.21,[.82,.435,-3.88],0,2.05,room], // veilleuse IKEA de Cynthia optimisée 281 Ko, table de chevet gauche
-    ['night-lamp.glb.b64.txt',.21,[3.24,.435,-3.88],0,2.15,room], // même veilleuse, table de chevet droite
+    ['night-lamp.glb.b64.txt',.21,[3.24,.435,-3.88],0,2.15,room], // veilleuse IKEA de Cynthia optimisée 281 Ko, table de chevet droite
+    ['alarm-clock.glb.b64.txt',.30,[.82,.435,-3.88],0,2.05,room], // réveil de Cynthia optimisé 118 Ko, autre table de chevet (gauche), face à la pièce
     ['sofa.glb.b64.txt',2.6,[1.55,.03,1.45],-Math.PI/2,2.15,room], // nouveau canapé de Cynthia optimisé 184 Ko ; dossier modèle côté -z, -90° = assise face à la télé
     ['coffee-table.glb',1.8,[-.85,.05,1.45],Math.PI/2,2.65,room],
     ['tv.glb',2.15,[-3.86,1.50,1.45],Math.PI/2,2.35,room],
     ['desk.glb',3.8,[0,0,-1.03],0,1.85,workstation],
-    ['chair.glb',1.12,[.35,.035,.74],Math.PI+.15,3.2,workstation],
-    ['alarm-clock.glb.b64.txt',.42,[1.68,deskTop,-1.25],-.18,3.5,workstation] // réveil de Cynthia optimisé 118 Ko sur le bureau, face à la chaise ; laptop noir retiré à sa demande
+    ['chair.glb',1.12,[.35,.035,.74],Math.PI+.15,3.2,workstation] // laptop noir du bureau retiré à la demande de Cynthia
   ];
   async function loadBase64GLB(file){const text=await (await fetch(`./assets/${file}`)).text();const bin=atob(text.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return loader.parseAsync(bytes.buffer,'./assets/');} // lit optimisé 891 Ko encodé base64 (push GitHub texte uniquement)
   const modelInfo=[];
@@ -203,7 +202,7 @@ function start(){
     }[file];
     if(finishes)model.traverse(o=>{if(o.isMesh)for(const m of(Array.isArray(o.material)?o.material:[o.material]))if(finishes[m.name]){m.color.set(finishes[m.name]);m.map=null;m.roughness=.88;m.needsUpdate=true;}});
     if(file.startsWith('night-lamp'))model.traverse(o=>{if(o.isMesh)for(const m of(Array.isArray(o.material)?o.material:[o.material])){if(['emission','bulb.001'].includes(m.name)){m.emissive?.set('#ffc36a');m.emissiveIntensity=1.2;}else if(['White_material','Chalk.001'].includes(m.name)){m.emissive?.set('#ffdfae');m.emissiveIntensity=.35;}}}); // abat-jour et ampoule chauds
-    if(file.startsWith('bed'))groundBed(model);if(file==='tv.glb')mountTelevision(model);const interaction={'bed.glb.b64.txt':['bed','chambre'],'tv.glb':['section','salon','about'],'sofa.glb.b64.txt':['section','salon','about'],'coffee-table.glb':['zone','salon'],'desk.glb':['zone','bureau'],'chair.glb':['zone','bureau'],'alarm-clock.glb.b64.txt':['zone','bureau'],'night-lamp.glb.b64.txt':['bed','chambre']}[file];if(interaction)tagModel(model,...interaction);model.name=file;model.position.set(...pos);model.rotation.y=rot;parent.add(model);
+    if(file.startsWith('bed'))groundBed(model);if(file==='tv.glb')mountTelevision(model);const interaction={'bed.glb.b64.txt':['bed','chambre'],'tv.glb':['section','salon','about'],'sofa.glb.b64.txt':['section','salon','about'],'coffee-table.glb':['zone','salon'],'desk.glb':['zone','bureau'],'chair.glb':['zone','bureau'],'alarm-clock.glb.b64.txt':['bed','chambre'],'night-lamp.glb.b64.txt':['bed','chambre']}[file];if(interaction)tagModel(model,...interaction);model.name=file;model.position.set(...pos);model.rotation.y=rot;parent.add(model);
     const availableAt=(performance.now()-clockStart)/500+.1;
     if(file==='apartment.glb'){
       let importedWall;model.traverse(o=>{if(o.isMesh&&o.material?.name==='walls')importedWall=o.material;});
