@@ -182,6 +182,8 @@ function start(){
     ['apartment.glb',8,[0,0,0],0,.15,room],
     ['plant.glb',1.15,[-3.40,0,-2.28],.15,3.4,room],
     ['bed.glb.b64.txt',1.9,[2.03,0,-2.89],Math.PI,1.7,room], // tête de lit du modèle côté +z : 180° pour la mettre contre le mur du fond
+    ['side-table.glb.b64.txt',.48,[.82,0,-3.84],0,1.85,room], // table de chevet chêne de Cynthia optimisée 212 Ko, à gauche du lit
+    ['side-table.glb.b64.txt',.48,[3.24,0,-3.84],0,1.95,room], // même table à droite du lit
     ['sofa.glb.b64.txt',2.6,[1.55,.03,1.45],-Math.PI/2,2.15,room], // nouveau canapé de Cynthia optimisé 184 Ko ; dossier modèle côté -z, -90° = assise face à la télé
     ['coffee-table.glb',1.8,[-.85,.05,1.45],Math.PI/2,2.65,room],
     ['tv.glb',2.15,[-3.86,1.50,1.45],Math.PI/2,2.35,room],
